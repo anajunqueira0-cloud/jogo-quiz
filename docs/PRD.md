@@ -33,6 +33,7 @@ O **jogador** entra para **decifrar os emojis** e sai com **a pontuação, um t�
 - Recorde guardado no celular.
 - Som, com botão de silenciar.
 - Escolha de categoria: filmes, jogos, séries ou tudo misturado.
+- Botão "Joga de novo" no fim da partida, que volta para a escolha da categoria.
 
 **Fica pra depois.** A IA não deve construir nada desta lista.
 
@@ -113,7 +114,7 @@ Não há senha nem chave de API nesta versão. As respostas vão dentro do app, 
    Teste: errar no meio e ver o bônus zerar.
 3. **O final.** Aparecem a pontuação, o título, o recorde e o botão para jogar de novo. Aqui a tarefa principal já funciona.
    Teste: fechar o app, abrir de novo e o recorde continuar lá.
-4. **Categorias e banco de perguntas.** Entram a escolha de categoria, os quatro recordes e as perguntas criadas por IA.
+4. **Categorias e banco de perguntas.** Entram a escolha de categoria (o "Joga de novo" passa a voltar para ela), os quatro recordes e as perguntas criadas por IA.
    Teste: jogar duas partidas na mesma categoria sem repetir pergunta.
 5. **Visual e som.** O jogo ganha cara própria, efeitos sonoros e botão de silenciar.
    Teste: jogar no celular com uma mão só.
