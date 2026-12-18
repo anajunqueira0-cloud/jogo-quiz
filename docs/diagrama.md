@@ -28,9 +28,9 @@ flowchart TD
     ACERTOU --> FIM["Depois da 10ª pergunta<br/>mostra a pontuação e o título"]:::jogo
     ERROU --> FIM
     FIM --> RECORDE["Compara com o recorde da categoria<br/>só muda se ele superar"]:::jogo
-    RECORDE --> DENOVO["Joga de novo"]:::jogador
-    DENOVO --> CAT
+    RECORDE --> DENOVO["Joga de novo<br/>volta para a escolha da categoria"]:::jogador
 
+    style PERGUNTA fill:transparent,stroke:#878787,stroke-dasharray:5 4
     classDef jogador fill:#EEEDFE,stroke:#534AB7,color:#26215C
     classDef jogo fill:#E1F5EE,stroke:#0F6E56,color:#04342C
 ```
