@@ -1,0 +1,11 @@
+# Segredos: nunca sobem para o GitHub
+.env
+.env.local
+.env.*
+!.env.example
+.dev.vars
+
+# Dependências e arquivos do sistema
+node_modules/
+.DS_Store
+Thumbs.db
