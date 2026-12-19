@@ -80,7 +80,8 @@ h1 {
   justify-content: space-between;
   gap: 6px;
   padding: 0 4px;
-  font-size: 0.95rem;
+  /* Em tela estreita ou com letra ampliada, encolhe para os três caberem. */
+  font-size: min(0.95rem, 4.6vw);
   line-height: 1;
   white-space: nowrap;
 }
