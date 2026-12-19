@@ -4,7 +4,9 @@ O jogador entra para decifrar os emojis e sai com a pontuação, um título engr
 
 ## Como abrir
 
-[A DEFINIR: preencher quando existir o primeiro protótipo.]
+Dê dois cliques em `index.html`. O jogo abre no navegador, sem instalar nada.
+
+Os testes das regras rodam com `node --test`.
 
 ## Documentação
 

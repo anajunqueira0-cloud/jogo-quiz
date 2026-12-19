@@ -1,0 +1,123 @@
+/* Visual provisório. A cara própria do jogo vem na etapa 5. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #14141c;
+  color: #f4f4f8;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #b9b9c8;
+}
+
+#chamada {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Ocupa o espaço livre e empurra os botões para baixo. */
+#pistas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 72px;
+  font-size: 3rem;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+/* Altura fixa para duas linhas: os botões não pulam quando o resultado aparece. */
+#situacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+#situacao.acerto {
+  color: #6ee7a0;
+  font-weight: 700;
+}
+
+#situacao.erro {
+  color: #ff9d9d;
+  font-weight: 700;
+}
+
+#opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid #4a4a63;
+  border-radius: 12px;
+  background: #25253a;
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+  color: #9a9ab0;
+}
+
+button.certa:disabled {
+  border-color: #6ee7a0;
+  background: #173a29;
+  color: #f4f4f8;
+  font-weight: 700;
+}
+
+button.errada:disabled {
+  border-color: #ff9d9d;
+  background: #45202a;
+  color: #f4f4f8;
+}
+
+/* Espaço reservado: a lista de opções não se mexe quando o botão some. */
+#acao {
+  min-height: 52px;
+  margin-top: 12px;
+}
+
+#pedir-pista,
+#tentar-outra {
+  min-height: 52px;
+  border-color: #8b7cf6;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}

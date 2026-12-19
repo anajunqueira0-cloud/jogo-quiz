@@ -1,0 +1,90 @@
+// Mostra o jogo e recebe os toques. As regras ficam em jogo.js.
+(function () {
+  const CHAMADAS = {
+    filmes: "Que filme é esse?",
+    jogos: "Que jogo é esse?",
+    series: "Que série é essa?",
+  };
+
+  const chamada = document.getElementById("chamada");
+  const pistas = document.getElementById("pistas");
+  const situacao = document.getElementById("situacao");
+  const opcoes = document.getElementById("opcoes");
+  const pedirPista = document.getElementById("pedir-pista");
+  const tentarOutra = document.getElementById("tentar-outra");
+
+  let indice = 0;
+  let estado;
+
+  function pontosEmTexto(pontos) {
+    return pontos === 1 ? "1 ponto" : pontos + " pontos";
+  }
+
+  function mensagem() {
+    if (!Jogo.respondida(estado)) return "Vale " + pontosEmTexto(Jogo.pontosPossiveis(estado));
+    if (estado.acertou) return "Acertou! Valeu " + pontosEmTexto(estado.pontos) + ".";
+    return "Errou. 0 ponto. A resposta certa é " + estado.pergunta.resposta + ".";
+  }
+
+  function mostrarPergunta() {
+    estado = Jogo.novaPergunta(PERGUNTAS[indice]);
+    chamada.textContent = CHAMADAS[estado.pergunta.categoria];
+    opcoes.textContent = "";
+    for (const opcao of estado.opcoes) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "opcao";
+      botao.textContent = opcao;
+      botao.dataset.opcao = opcao;
+      botao.addEventListener("click", () => {
+        estado = Jogo.responder(estado, opcao);
+        atualizar();
+      });
+      opcoes.append(botao);
+    }
+    atualizar();
+  }
+
+  function atualizar() {
+    const acabou = Jogo.respondida(estado);
+
+    pistas.textContent = "";
+    for (const emoji of Jogo.pistasVisiveis(estado)) {
+      const pista = document.createElement("span");
+      pista.textContent = emoji;
+      pistas.append(pista);
+    }
+
+    situacao.textContent = mensagem();
+    situacao.className = !acabou ? "" : estado.acertou ? "acerto" : "erro";
+
+    for (const botao of opcoes.children) {
+      const opcao = botao.dataset.opcao;
+      botao.disabled = acabou;
+      // Marca em texto, para acerto e erro não dependerem só da cor.
+      if (acabou && opcao === estado.pergunta.resposta) {
+        botao.textContent = "✓ " + opcao;
+        botao.classList.add("certa");
+      } else if (acabou && opcao === estado.escolha) {
+        botao.textContent = "✗ " + opcao;
+        botao.classList.add("errada");
+      }
+    }
+
+    pedirPista.hidden = !Jogo.podePedirPista(estado);
+    tentarOutra.hidden = !acabou;
+  }
+
+  pedirPista.addEventListener("click", () => {
+    estado = Jogo.pedirPista(estado);
+    atualizar();
+  });
+
+  // Provisório: sai na etapa 2.
+  tentarOutra.addEventListener("click", () => {
+    indice = (indice + 1) % PERGUNTAS.length;
+    mostrarPergunta();
+  });
+
+  mostrarPergunta();
+})();

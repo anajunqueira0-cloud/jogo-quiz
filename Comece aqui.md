@@ -20,7 +20,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Ainda não existe código do app.
 
 ## Trabalho em andamento
-Nada reservado.
+- 18/12/2026, Claude (Sonnet): construindo a etapa 1 na branch `etapa-1-uma-pergunta`. Arquivos reservados: `index.html`, `estilo.css`, `perguntas.js`, `jogo.js`, `tela.js`, `testes/jogo.test.js`, `README.md` e este registro.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz

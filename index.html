@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Decifra rápido</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <h1>Decifra rápido</h1>
+    <p id="chamada"></p>
+    <div id="pistas" aria-live="polite"></div>
+    <p id="situacao" role="status"></p>
+
+    <!-- Os toques ficam embaixo, ao alcance do polegar. -->
+    <div id="opcoes"></div>
+    <div id="acao">
+      <button type="button" id="pedir-pista">Pedir pista</button>
+      <button type="button" id="tentar-outra" hidden>Tentar outra</button>
+    </div>
+  </main>
+
+  <script src="perguntas.js"></script>
+  <script src="jogo.js"></script>
+  <script src="tela.js"></script>
+</body>
+</html>
