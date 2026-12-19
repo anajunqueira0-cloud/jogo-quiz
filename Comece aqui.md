@@ -21,6 +21,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Sonnet): etapa 1 construída na branch `etapa-1-uma-pergunta` e aberta no [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Conferido: 9 testes passando, navegador em 375 x 812 e 320 x 568 sem erro no console, revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
 - Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
 - 18/12/2026, Claude (Sonnet): a Ana achou o emoji pequeno e o design fraco. Visual refeito no PR 2: fundo azul, emojis grandes num palco claro, medidor de pontos e botões de jogo. Conferido: 9 testes passando, sem vazamento nem rolagem lateral em tamanhos de celular e computador, revisor com 3 ajustes, todos feitos. Falta a opinião da Ana e o teste num celular de verdade. Se o design ainda não agradar, a próxima rodada vai para o Opus, em sessão nova.
+- 18/12/2026: a Ana viu o visual novo, ainda achou fraco e pediu o Opus. O Claude (Sonnet) parou de editar e passou o redesenho para uma sessão nova.
 
 ## Trabalho em andamento
 Nada reservado.
@@ -42,4 +43,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-A Ana testa abrindo `index.html` com dois cliques e, se estiver certo, faz o merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
+Redesenhar o visual com o Opus, na mesma branch (PR 2): mostrar direções diferentes, a Ana escolhe uma e só então aplicar. O merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2) espera o visual aprovado. Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
