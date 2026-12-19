@@ -2,6 +2,29 @@
 
 Só aprendizados reais. O mais novo fica no topo.
 
+## Etapa 4 (19/12/2026)
+
+**Na prova cega, acertar não basta: peça que marque a dúvida**
+- Um agente sem as respostas respondeu às 150 perguntas e acertou todas.
+- Mesmo assim, marcou 11 como ambíguas. Só o placar não mostraria isso.
+
+**A prova cega não pega erro de fato**
+- O revisor achou a bola de vôlei nas pistas de "Top Gun: Maverick". Ela é do primeiro filme.
+- Achou também nomes que não são os usados no Brasil.
+- Banco de perguntas pede as duas conferências: prova cega e revisão dos fatos e nomes.
+
+**O que o celular guarda: releia antes de gravar**
+- O `vistas.js` guardava a lista na memória. Duas abas abertas apagavam as vistas uma da outra.
+- Agora ele relê a cada vez.
+
+**Teste com armazém falso: use o mesmo do começo ao fim**
+- Um teste criava um armazém vazio a cada leitura e escondia o jeito real de guardar.
+
+**A trava barra "rm -rf" mesmo em pasta temporária**
+
+**O Python deste computador recusa `pip install`**
+- Ele é do `uv`. Para gerar o QR code, funcionou `uv run --with segno python`.
+
 ## Etapa 3 (19/12/2026)
 
 **Teste no celular: use uma porta nova e proíba guardar a tela**

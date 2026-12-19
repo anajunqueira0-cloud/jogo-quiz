@@ -47,6 +47,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Sonnet, com o banco escrito por um ajudante no Opus): etapa 4 construída na branch `etapa-4-categorias` e aberta no [PR 8](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/8). São 150 perguntas, 50 por categoria; tela de escolha com o recorde no botão; "Joga de novo" volta para a escolha; sem repetir pergunta enquanto houver nova. Conferido: 40 testes passando; prova cega das perguntas (um ajudante sem as respostas acertou tudo, e as ambíguas foram reescritas e testadas de novo); 1854 checagens no Chrome em 5 tamanhos de tela, com dois cliques e sem o navegador deixar guardar, sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
 - Sobra conhecida da etapa 4: em celular estreito, "Tudo misturado" ocupa duas linhas no botão. Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
 - 19/12/2026: a Ana testou a etapa 4 no celular, por um link na rede de casa: "deu tudo certo". Falta o merge do PR 8.
+- 19/12/2026: a Ana fez o merge do PR 8. A etapa 4 está na versão principal.
+- 19/12/2026, Claude (Sonnet): etapa 4 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), na branch `registro-etapa-4`, ainda sem PR. O plano da etapa 5 foi aberto em conversa própria, que espera a troca para o Opus.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -75,4 +77,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: fazer o merge do PR 8. Depois do merge: `@agent-registro` e o plano da etapa 5 (visual e som).
+Ana: na conversa "Planejar a etapa 5: visual e som", trocar o modelo para Opus e responder "pode seguir".
