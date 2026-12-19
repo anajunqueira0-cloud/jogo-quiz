@@ -15,7 +15,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
 - 18/12/2026, Claude (Opus): as 5 partes do PRD foram confirmadas pela Ana e estão em `docs/PRD.md`. Estrutura criada: `AGENTS.md`, `CLAUDE.md` (com as regras da tripulação), `README.md`, `.gitignore` e `.env.example`.
 - 18/12/2026, Claude (Opus): Git criado nesta pasta e repositório privado `anajunqueira0-cloud/jogo-quiz` criado no GitHub. Primeiro envio feito pela Ana e conferido. A trava não deixa a IA enviar para a versão principal: cada entrega vai numa branch, com PR para a Ana aprovar.
-- 18/12/2026, Claude (Opus): diagrama do caminho do jogador em `docs/diagrama.md`, enviado na branch `diagrama-do-app` para a Ana aprovar.
+- 18/12/2026, Claude (Opus): diagrama do caminho do jogador em `docs/diagrama.md`, aprovado pela Ana e já na versão principal.
+- 18/12/2026, Claude (Opus): plano da etapa 1 aprovado pela Ana e salvo em `docs/planos/etapa-1-uma-pergunta.md`, na branch `etapa-1-uma-pergunta`.
 - Ainda não existe código do app.
 
 ## Trabalho em andamento
@@ -25,6 +26,7 @@ Nada reservado.
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
+- Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
@@ -37,5 +39,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-1. A Ana aprova o PR do diagrama no GitHub.
-2. Apresentar o plano da etapa 1 (uma pergunta funcionando) e, com o ok da Ana, construir.
+Construir a etapa 1 com o Sonnet, em sessão nova, seguindo `docs/planos/etapa-1-uma-pergunta.md` na branch `etapa-1-uma-pergunta`. No fim, um PR para a Ana testar e aprovar.
