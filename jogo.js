@@ -72,10 +72,23 @@ const Jogo = (function () {
     return 1;
   }
 
+  // As 10 da partida. As novas vêm na frente, sorteadas. Se faltarem, completa
+  // com as vistas há mais tempo. "vistas" são respostas, da mais antiga para a
+  // mais recente. Na categoria "tudo" entra o banco inteiro.
+  function escolherPerguntas(banco, categoria = "tudo", vistas = [], sortear) {
+    const daCategoria = categoria === "tudo" ? banco : banco.filter((p) => p.categoria === categoria);
+    const quando = new Map(vistas.map((resposta, i) => [resposta, i]));
+    const novas = daCategoria.filter((p) => !quando.has(p.resposta));
+    const repetidas = daCategoria
+      .filter((p) => quando.has(p.resposta))
+      .sort((a, b) => quando.get(a.resposta) - quando.get(b.resposta));
+    return [...embaralhar(novas, sortear), ...repetidas].slice(0, PERGUNTAS_POR_PARTIDA);
+  }
+
   // A partida é um estado só: perguntas sorteadas, posição, pergunta atual,
   // sequência, pontos ganhos na pergunta e pontuação.
-  function novaPartida(banco, sortear) {
-    const perguntas = embaralhar(banco, sortear).slice(0, PERGUNTAS_POR_PARTIDA);
+  function novaPartida(banco, sortear, categoria, vistas) {
+    const perguntas = escolherPerguntas(banco, categoria, vistas, sortear);
     return {
       perguntas,
       posicao: 0,
@@ -151,6 +164,7 @@ const Jogo = (function () {
     podePedirPista,
     pedirPista,
     responder,
+    escolherPerguntas,
     novaPartida,
     bonus,
     valendo,
