@@ -22,7 +22,8 @@ HTML, CSS e JavaScript puros, sem instalar nada e sem servidor. O jogo abre com 
 | Arquivo | O que faz |
 |---|---|
 | `index.html` | A página. |
-| `estilo.css` | O visual provisório. |
+| `estilo.css` | O visual, na direção escolhida pela Ana. |
+| `visual/` | As 3 poses do personagem, a letra do jogo e a licença dela. |
 | `perguntas.js` | As 3 perguntas de teste. |
 | `jogo.js` | As regras, sem mexer na tela. |
 | `tela.js` | Mostra o jogo e recebe os toques. |

@@ -6,6 +6,7 @@
     series: "Que série é essa?",
   };
 
+  const jogo = document.getElementById("jogo");
   const chamada = document.getElementById("chamada");
   const pistas = document.getElementById("pistas");
   const situacao = document.getElementById("situacao");
@@ -25,6 +26,13 @@
     if (!Jogo.respondida(estado)) return "Vale " + pontosEmTexto(Jogo.pontosPossiveis(estado));
     if (estado.acertou) return "Acertou! Valeu " + pontosEmTexto(estado.pontos) + ".";
     return "Errou. 0 ponto. A resposta certa é " + estado.pergunta.resposta + ".";
+  }
+
+  function marcar(botao, sinal) {
+    const marca = document.createElement("span");
+    marca.className = "marca";
+    marca.textContent = sinal + " ";
+    botao.prepend(marca);
   }
 
   function mostrarPergunta() {
@@ -66,17 +74,18 @@
     });
 
     situacao.textContent = mensagem();
-    situacao.className = !acabou ? "" : estado.acertou ? "acerto" : "erro";
+    // Muda a pose do personagem e a cor da etiqueta.
+    jogo.dataset.reacao = !acabou ? "nenhuma" : estado.acertou ? "acerto" : "erro";
 
     for (const botao of opcoes.children) {
       const opcao = botao.dataset.opcao;
       botao.disabled = acabou;
       // Marca em texto, para acerto e erro não dependerem só da cor.
       if (acabou && opcao === estado.pergunta.resposta) {
-        botao.textContent = "✓ " + opcao;
+        marcar(botao, "✓");
         botao.classList.add("certa");
       } else if (acabou && opcao === estado.escolha) {
-        botao.textContent = "✗ " + opcao;
+        marcar(botao, "✗");
         botao.classList.add("errada");
       }
     }

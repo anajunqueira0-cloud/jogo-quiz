@@ -11,6 +11,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: sem etapa de conferência das perguntas pela Ana. A IA cria e responde por elas.
 - 18/12/2026: "Joga de novo" volta para a escolha da categoria.
 - 18/12/2026: o emoji precisa ser grande e o design não pode ser fraco, já na etapa 1 (a etapa 5 continua para som e acabamento).
+- 18/12/2026: visual escolhido entre 3 direções: "O viciado em tela", o personagem com cabeça de TV que mostra as pistas e reage à resposta. Letra Caprasimo, gratuita, com download autorizado.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -22,6 +23,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
 - 18/12/2026, Claude (Sonnet): a Ana achou o emoji pequeno e o design fraco. Visual refeito no PR 2: fundo azul, emojis grandes num palco claro, medidor de pontos e botões de jogo. Conferido: 9 testes passando, sem vazamento nem rolagem lateral em tamanhos de celular e computador, revisor com 3 ajustes, todos feitos. Falta a opinião da Ana e o teste num celular de verdade. Se o design ainda não agradar, a próxima rodada vai para o Opus, em sessão nova.
 - 18/12/2026: a Ana viu o visual novo, ainda achou fraco e pediu o Opus. O Claude (Sonnet) parou de editar e passou o redesenho para uma sessão nova.
+- 18/12/2026, Claude (Opus): direção "O viciado em tela" aplicada no PR 2 (`index.html`, `estilo.css`, `tela.js` e a pasta `visual/`). As regras do jogo não mudaram. Conferido: 9 testes passando, partida jogada no Chrome em 5 tamanhos de tela e também com dois cliques, sem erro no console, revisor aprovou. Falta a opinião da Ana no jogo aberto e o teste num celular de verdade.
+- Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
 Nada reservado.
@@ -43,4 +46,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Redesenhar o visual com o Opus, na mesma branch (PR 2): mostrar direções diferentes, a Ana escolhe uma e só então aplicar. O merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2) espera o visual aprovado. Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
+A Ana abre o `index.html`, joga e diz se o visual está aprovado. Se estiver, ela faz o merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).

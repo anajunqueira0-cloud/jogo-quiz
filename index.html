@@ -3,30 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2f1fbf">
+  <meta name="theme-color" content="#fdaa0e">
   <title>Decifra rápido</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <main>
+  <main id="jogo">
     <header>
       <h1>Decifra rápido</h1>
       <p id="chamada"></p>
     </header>
+
+    <!-- O personagem: uma TV viciada em tela. As pistas aparecem na tela dele. -->
     <div id="palco">
-      <div id="pistas" aria-live="polite"></div>
-    </div>
-    <div id="placar">
-      <span id="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <p id="situacao" role="status"></p>
+      <div id="personagem">
+        <img class="neutra" src="visual/tv-neutra.webp" alt="">
+        <img class="acerto" src="visual/tv-acerto.webp" alt="">
+        <img class="erro" src="visual/tv-erro.webp" alt="">
+        <div id="pistas" aria-live="polite"></div>
+      </div>
     </div>
 
     <!-- Os toques ficam embaixo, ao alcance do polegar. -->
-    <div id="opcoes"></div>
-    <div id="acao">
-      <button type="button" id="pedir-pista">Pedir pista <small>custa 1 ponto</small></button>
-      <button type="button" id="tentar-outra" hidden>Tentar outra</button>
+    <div id="controle">
+      <div id="placar">
+        <div id="etiqueta">
+          <span id="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <p id="situacao" role="status"></p>
+        </div>
+      </div>
+      <div id="opcoes"></div>
+      <div id="acao">
+        <button type="button" id="pedir-pista">Pedir pista <small>custa 1 ponto</small></button>
+        <button type="button" id="tentar-outra" hidden>Tentar outra</button>
+      </div>
     </div>
   </main>
 
