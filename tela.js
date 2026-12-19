@@ -6,6 +6,9 @@
     series: "Que série é essa?",
   };
 
+  // Desenhos na TV na tela de escolha: filmes, jogos, séries e tudo misturado.
+  const EMOJIS_DA_ESCOLHA = ["🎬", "🎮", "📺", "🎲"];
+
   // Tempo em que o botão de baixo ignora toques, para o toque duplo não passar.
   const ESPERA_MS = 600;
 
@@ -21,12 +24,21 @@
   const pedirPista = document.getElementById("pedir-pista");
   const custo = pedirPista.querySelector("small");
   const proxima = document.getElementById("proxima");
+  const categorias = document.querySelectorAll("#categorias button");
 
-  const recordes = Recorde.criar(() => localStorage, Jogo.PONTUACAO_MAXIMA);
+  const vistas = Vistas.criar(() => localStorage);
+  // Um recorde por categoria. Cada um é criado uma vez só, para lembrar o valor
+  // até fechar quando o navegador não deixa guardar.
+  const recordes = {};
+  for (const { dataset } of categorias) {
+    recordes[dataset.categoria] = Recorde.criar(() => localStorage, Jogo.PONTUACAO_MAXIMA, dataset.categoria);
+  }
 
-  let partida;
+  let partida; // vazia na tela de escolha
+  let categoria;
   let botaoDeBaixo; // o que o botão de baixo está mostrando
   let livreEm = 0;
+  let opcoesLivresEm = 0;
 
   function pontosEmTexto(pontos) {
     return pontos === 1 ? "1 ponto" : pontos + " pontos";
@@ -63,6 +75,8 @@
 
   function mostrarPergunta() {
     const estado = partida.atual;
+    // Conta como vista quando aparece: sair no meio não gasta as outras.
+    vistas.marcar(estado.pergunta.resposta);
     chamada.textContent = CHAMADAS[estado.pergunta.categoria];
     pistas.textContent = "";
     opcoes.textContent = "";
@@ -73,6 +87,8 @@
       botao.textContent = opcao;
       botao.dataset.opcao = opcao;
       botao.addEventListener("click", () => {
+        // Toque duplo na categoria não responde a primeira pergunta.
+        if (performance.now() < opcoesLivresEm) return;
         partida = Jogo.responderNaPartida(partida, opcao);
         atualizar();
       });
@@ -92,7 +108,9 @@
   // Sempre que o botão de baixo muda de função ou mostra uma pista, ele espera.
   // Não usa "disabled", para não piscar nem mudar de cor.
   function esperarSeMudou() {
-    const agora = [partida.fim, partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join();
+    const agora = partida
+      ? [partida.fim, partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join()
+      : "escolha";
     if (botaoDeBaixo !== undefined && agora !== botaoDeBaixo) livreEm = performance.now() + ESPERA_MS;
     botaoDeBaixo = agora;
   }
@@ -151,8 +169,9 @@
 
   // Compara com o recorde e guarda se superou. Chamar uma vez por partida.
   function fecharRecorde() {
-    const resultado = Jogo.compararRecorde(recordes.ler(), partida.pontuacao);
-    if (resultado.superou) recordes.guardar(resultado.recorde);
+    const recorde = recordes[categoria];
+    const resultado = Jogo.compararRecorde(recorde.ler(), partida.pontuacao);
+    if (resultado.superou) recorde.guardar(resultado.recorde);
     return resultado;
   }
 
@@ -189,9 +208,40 @@
     esperarSeMudou();
   }
 
-  function comecar() {
-    partida = Jogo.novaPartida(PERGUNTAS);
+  // Escolha da categoria: a TV mostra os quatro desenhos e cada botão, o recorde.
+  function mostrarEscolha() {
+    partida = undefined;
+    jogo.dataset.tela = "escolha";
+    jogo.dataset.reacao = "nenhuma";
+    chamada.textContent = "Escolhe a categoria";
+
+    pistas.textContent = "";
+    pistas.dataset.total = EMOJIS_DA_ESCOLHA.length;
+    for (const emoji of EMOJIS_DA_ESCOLHA) {
+      const desenho = document.createElement("span");
+      desenho.setAttribute("aria-hidden", "true");
+      desenho.textContent = emoji;
+      centralizar(desenho);
+      pistas.append(desenho);
+    }
+
+    for (const botao of categorias) {
+      const recorde = recordes[botao.dataset.categoria].ler();
+      botao.querySelector("small").textContent = recorde ? "· " + recorde : "";
+      botao.setAttribute("aria-label", botao.firstChild.textContent.trim() + (recorde ? ", recorde " + recorde : ""));
+    }
+    esperarSeMudou();
+  }
+
+  function comecar(escolhida) {
+    categoria = escolhida;
+    partida = Jogo.novaPartida(PERGUNTAS, Math.random, categoria, vistas.ler());
     mostrarPergunta();
+    opcoesLivresEm = livreEm;
+  }
+
+  for (const botao of categorias) {
+    aoTocarEmbaixo(botao, () => comecar(botao.dataset.categoria));
   }
 
   aoTocarEmbaixo(pedirPista, () => {
@@ -200,11 +250,11 @@
   });
 
   aoTocarEmbaixo(proxima, () => {
-    if (partida.fim) return comecar();
+    if (partida.fim) return mostrarEscolha();
     partida = Jogo.avancar(partida);
     if (partida.fim) mostrarFim();
     else mostrarPergunta();
   });
 
-  comecar();
+  mostrarEscolha();
 })();
