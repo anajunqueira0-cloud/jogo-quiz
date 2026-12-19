@@ -2,6 +2,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const Jogo = require("../jogo.js");
 const PERGUNTAS = require("../perguntas.js");
+const Recorde = require("../recorde.js");
 
 const pergunta = PERGUNTAS[0];
 const errada = pergunta.outras[0];
@@ -193,4 +194,75 @@ test("a partida nova começa do zero", () => {
   );
   assert.equal(nova.atual.pistasNaTela, 1);
   assert.equal(Jogo.respondida(nova.atual), false);
+});
+
+// Título e recorde
+
+test("o título muda nas bordas das faixas do PRD", () => {
+  const esperado = [
+    [0, "Dormiu no trailer"],
+    [9, "Dormiu no trailer"],
+    [10, "Figurante sem fala"],
+    [24, "Figurante sem fala"],
+    [25, "Coadjuvante carismático"],
+    [44, "Coadjuvante carismático"],
+    [45, "Roubou a cena"],
+    [69, "Roubou a cena"],
+    [70, "Oscar de viciado em tela"],
+    [92, "Oscar de viciado em tela"],
+  ];
+  for (const [pontos, titulo] of esperado) assert.equal(Jogo.titulo(pontos), titulo, `${pontos} pontos`);
+});
+
+test("o recorde só muda quando a pontuação é maior", () => {
+  assert.deepEqual(Jogo.compararRecorde(56, 70), { recorde: 70, superou: true });
+  assert.deepEqual(Jogo.compararRecorde(70, 70), { recorde: 70, superou: false });
+  assert.deepEqual(Jogo.compararRecorde(70, 56), { recorde: 70, superou: false });
+});
+
+test("a primeira partida vira recorde a partir de 1 ponto", () => {
+  assert.deepEqual(Jogo.compararRecorde(0, 1), { recorde: 1, superou: true });
+  assert.deepEqual(Jogo.compararRecorde(0, 0), { recorde: 0, superou: false });
+});
+
+// Imita o localStorage do navegador.
+function armazem(guardado = {}) {
+  return {
+    guardado,
+    getItem: (chave) => (chave in guardado ? guardado[chave] : null),
+    setItem: (chave, valor) => {
+      guardado[chave] = String(valor);
+    },
+  };
+}
+
+const CHAVE = "decifra-rapido.recorde.tudo";
+const novoRecorde = (celular) => Recorde.criar(() => celular, Jogo.PONTUACAO_MAXIMA);
+
+test("guarda só o número, e ele continua lá ao abrir de novo", () => {
+  const celular = armazem();
+  assert.equal(novoRecorde(celular).ler(), 0);
+  novoRecorde(celular).guardar(56);
+  assert.deepEqual(celular.guardado, { [CHAVE]: "56" });
+  assert.equal(novoRecorde(celular).ler(), 56);
+});
+
+test("número guardado inválido vale como sem recorde", () => {
+  for (const valor of ["", "abc", "-3", "93", "12.5", "1e1"]) {
+    assert.equal(novoRecorde(armazem({ [CHAVE]: valor })).ler(), 0, `"${valor}"`);
+  }
+  assert.equal(novoRecorde(armazem({ [CHAVE]: "92" })).ler(), 92);
+});
+
+test("se o navegador não deixar guardar, o recorde vale até fechar", () => {
+  const recusar = () => {
+    throw new Error("bloqueado");
+  };
+  const semAcesso = Recorde.criar(recusar, Jogo.PONTUACAO_MAXIMA);
+  const semGravar = novoRecorde({ getItem: () => null, setItem: recusar });
+  for (const recorde of [semAcesso, semGravar]) {
+    assert.equal(recorde.ler(), 0);
+    recorde.guardar(40);
+    assert.equal(recorde.ler(), 40);
+  }
 });

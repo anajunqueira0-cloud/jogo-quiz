@@ -34,10 +34,11 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Sonnet): etapa 2 construída na branch `etapa-2-partida-completa`, com PR aberto. São 10 perguntas sorteadas, placar no topo, bônus da sequência, "Próxima", proteção do toque duplo e fim com os pontos na TV. Conferido: 20 testes passando; partida jogada no Chrome em 5 tamanhos de tela e com dois cliques, sem erro no console e com a TV do mesmo tamanho de antes; revisor aprovou. No fim da revisão, o placar ganhou folga em tela estreita. Sobra conhecida: a lua sozinha fica 3 pontos de tela fora do centro da TV. Aguarda o teste e o merge da Ana.
 - 19/12/2026: a Ana testou a etapa 2, conferiu no celular ("tudo ok") e fez o merge do PR 4. A etapa 2 está na versão principal. Fica encerrada a pendência de testar num celular de verdade.
 - 19/12/2026, Claude (Sonnet): etapa 2 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram por um PR só de documentos.
+- 19/12/2026, Claude (Sonnet): plano da etapa 3 aprovado pela Ana e salvo em `docs/planos/etapa-3-o-final.md`. Nada do jogo mudou. O plano e este registro estão só no computador, sem commit: entram no primeiro commit da branch `etapa-3-o-final`. O registro da etapa 2 está no [PR 5](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/5), esperando o merge da Ana.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado.
+19/12/2026, Claude (Sonnet): construindo a etapa 3 na branch `etapa-3-o-final` (criada a partir de `registro-etapa-2`, porque o PR 5 ainda não teve merge). Arquivos: `jogo.js`, `recorde.js` (novo), `tela.js`, `index.html`, `estilo.css`, `testes/jogo.test.js` e este registro.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -45,6 +46,7 @@ Nada reservado.
 - Diagrama: `docs/diagrama.md`
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
 - Plano da etapa 2: `docs/planos/etapa-2-partida-completa.md`
+- Plano da etapa 3: `docs/planos/etapa-3-o-final.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
@@ -59,4 +61,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Planejar a etapa 3 (título, recorde e fim, ver `docs/PRD.md`), em modo de plano, com o Opus, em conversa nova.
+Ana: aprovar o merge do PR 5. Depois, construir a etapa 3 pelo plano `docs/planos/etapa-3-o-final.md`, começando pela entrega 1, com o Sonnet, em conversa nova.
