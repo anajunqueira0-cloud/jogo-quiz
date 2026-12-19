@@ -112,7 +112,7 @@ h1 {
     justify-content: center;
     align-items: center;
     gap: 4cqw;
-    font-size: min(56cqh, 17cqw);
+    font-size: min(56cqh, 15cqw);
   }
 }
 
@@ -134,7 +134,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 54px;
+  min-height: 58px;
 }
 
 #medidor {
@@ -262,10 +262,6 @@ button.errada {
     font-size: 1.45rem;
   }
 
-  #placar {
-    min-height: 48px;
-  }
-
   #opcoes {
     grid-template-columns: 1fr 1fr;
   }
@@ -273,6 +269,16 @@ button.errada {
   #opcoes .opcao:last-child {
     grid-column: 1 / -1;
   }
+
+  /* Nome em duas linhas não aumenta o botão. */
+  .opcao {
+    padding-block: 4px;
+  }
+}
+
+#pedir-pista:active,
+#tentar-outra:active {
+  box-shadow: 0 1px 0 #b98a00;
 }
 
 @media (prefers-reduced-motion: reduce) {

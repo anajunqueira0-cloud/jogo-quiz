@@ -10,6 +10,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: mecânica aprovada: pistas que se revelam (cada nova pista vale menos pontos), sequência de acertos que multiplica os pontos e título engraçado no fim. Pontos, bônus e títulos estão no dicionário do PRD.
 - 18/12/2026: sem etapa de conferência das perguntas pela Ana. A IA cria e responde por elas.
 - 18/12/2026: "Joga de novo" volta para a escolha da categoria.
+- 18/12/2026: o emoji precisa ser grande e o design não pode ser fraco, já na etapa 1 (a etapa 5 continua para som e acabamento).
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -19,9 +20,10 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Opus): plano da etapa 1 aprovado pela Ana e salvo em `docs/planos/etapa-1-uma-pergunta.md`, na branch `etapa-1-uma-pergunta`.
 - 18/12/2026, Claude (Sonnet): etapa 1 construída na branch `etapa-1-uma-pergunta` e aberta no [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Conferido: 9 testes passando, navegador em 375 x 812 e 320 x 568 sem erro no console, revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
 - Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
+- 18/12/2026, Claude (Sonnet): a Ana achou o emoji pequeno e o design fraco. Visual refeito no PR 2: fundo azul, emojis grandes num palco claro, medidor de pontos e botões de jogo. Conferido: 9 testes passando, sem vazamento nem rolagem lateral em tamanhos de celular e computador, revisor com 3 ajustes, todos feitos. Falta a opinião da Ana e o teste num celular de verdade. Se o design ainda não agradar, a próxima rodada vai para o Opus, em sessão nova.
 
 ## Trabalho em andamento
-- 18/12/2026, Claude (Sonnet): refazendo o visual e aumentando o emoji, a pedido da Ana, na branch `etapa-1-uma-pergunta` (PR 2). Arquivos reservados: `index.html`, `estilo.css`, `tela.js` e este registro.
+Nada reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
