@@ -1,0 +1,393 @@
+/* O viciado em tela: um personagem com cabeça de TV mostra as pistas e reage
+   à resposta. As opções ficam no controle remoto, embaixo.
+   O som e o acabamento final vêm na etapa 5. */
+@font-face {
+  font-family: "Caprasimo";
+  src: url("visual/Caprasimo-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --mostarda: #fdaa0e; /* o mesmo amarelo do fundo da ilustração */
+  --tinta: #2b1030;
+  --creme: #fdeccb;
+  --creme-baixo: #d9b98c;
+  --verde: #56c2aa;
+  --verde-baixo: #2f8a77;
+  --rosa: #ff93a6;
+  --rosa-baixo: #cf5a72;
+  --vermelho: #d0234c;
+  --vermelho-baixo: #8d1433;
+  --apagado: #65426a;
+  --medidor: #e8335c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--mostarda);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--tinta);
+  font-family: "Caprasimo", "Cooper Black", Georgia, serif;
+}
+
+#jogo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  max-height: 860px;
+  text-align: center;
+}
+
+header {
+  padding: 14px 12px 0;
+}
+
+h1 {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+#chamada {
+  font-size: clamp(1.75rem, 9vw, 2.2rem);
+  line-height: 1.05;
+}
+
+/* O palco ocupa o espaço livre e a TV cresce junto com ele. */
+#palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container: palco / size;
+}
+
+#personagem {
+  /* A TV ocupa a largura toda. O sofá continua por trás do controle. */
+  --lado: min(128cqw, 172cqh);
+  position: absolute;
+  left: calc(50% - var(--lado) * 0.485);
+  width: var(--lado);
+  aspect-ratio: 1;
+  transform-origin: 48.5% 5%;
+  animation: respirar 2.8s ease-in-out infinite;
+}
+
+/* As 3 poses já ficam carregadas, para a troca não piscar. */
+#personagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+#jogo[data-reacao="nenhuma"] .neutra,
+#jogo[data-reacao="acerto"] img.acerto,
+#jogo[data-reacao="erro"] img.erro {
+  visibility: visible;
+}
+
+/* Na reação a cena recua: aparecem os braços e sobra lugar para a etiqueta maior. */
+#jogo[data-reacao="acerto"] #personagem {
+  transform: scale(0.88);
+  animation: vibrar 0.6s ease-out;
+}
+
+#jogo[data-reacao="erro"] #personagem {
+  transform: scale(0.9);
+  animation: negar 0.6s ease-out;
+}
+
+@keyframes respirar {
+  50% {
+    transform: scale(1.008, 0.988);
+  }
+}
+
+@keyframes vibrar {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: translateY(-5%) scale(0.86, 0.94);
+  }
+  60% {
+    transform: scale(0.92, 0.84);
+  }
+}
+
+@keyframes negar {
+  0% {
+    transform: scale(1);
+  }
+  25%,
+  65% {
+    transform: scale(0.9) rotate(-2deg);
+  }
+  45%,
+  85% {
+    transform: scale(0.9) rotate(2deg);
+  }
+}
+
+/* A área das pistas acompanha a tela desenhada na TV. */
+#pistas {
+  position: absolute;
+  top: 16.5%;
+  left: 21%;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  place-content: center;
+  place-items: center;
+  width: 51%;
+  height: 40%;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: calc(var(--lado) * 0.18);
+  line-height: 1.06;
+}
+
+/* Quanto menos pistas, maior cada uma. */
+#pistas[data-total="1"] {
+  grid-template-columns: auto;
+  font-size: calc(var(--lado) * 0.35);
+}
+
+#pistas[data-total="2"] {
+  font-size: calc(var(--lado) * 0.185);
+}
+
+/* Com 3 pistas, a última fica centralizada embaixo. */
+#pistas[data-total="3"] span:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Cada pista entra como uma TV antiga ligando. */
+#pistas span {
+  position: relative; /* tela.js desloca cada emoji para o centro exato */
+  animation: ligar 0.35s ease-out both;
+}
+
+@keyframes ligar {
+  from {
+    transform: scale(1.4, 0.03);
+    filter: brightness(4);
+  }
+}
+
+#controle {
+  position: relative;
+  padding: 0 18px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 34px 34px 0 0;
+  background: var(--tinta);
+}
+
+/* Altura fixa: a etiqueta cresce para cima e os botões não pulam. */
+#placar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 38px;
+  margin-bottom: 10px;
+}
+
+#etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  max-width: 100%;
+  padding: 6px 16px;
+  border: 4px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--creme);
+  transform: rotate(-2deg);
+}
+
+#medidor {
+  display: flex;
+  gap: 4px;
+}
+
+#medidor i {
+  width: 13px;
+  height: 20px;
+  border: 3px solid var(--tinta);
+  border-radius: 5px;
+}
+
+#medidor i.cheio {
+  background: var(--medidor);
+}
+
+#situacao {
+  font-size: clamp(1.1rem, 5.6vw, 1.3rem);
+  line-height: 1.15;
+}
+
+#jogo[data-reacao="acerto"] #etiqueta {
+  background: var(--verde);
+}
+
+#jogo[data-reacao="erro"] #etiqueta {
+  background: var(--rosa);
+}
+
+#jogo[data-reacao="erro"] #situacao {
+  font-size: 1.05rem;
+}
+
+#opcoes {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 12px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--creme);
+  box-shadow: inset 0 -5px 0 var(--creme-baixo);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px 0 var(--creme-baixo);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--mostarda);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.opcao:disabled {
+  background: var(--apagado);
+  box-shadow: none;
+  color: #f1dff2;
+}
+
+.opcao.certa {
+  background: var(--verde);
+  box-shadow: inset 0 -5px 0 var(--verde-baixo);
+  color: var(--tinta);
+}
+
+.opcao.errada {
+  background: var(--rosa);
+  box-shadow: inset 0 -5px 0 var(--rosa-baixo);
+  color: var(--tinta);
+}
+
+.marca {
+  font-family: system-ui, sans-serif;
+  font-weight: 900;
+  line-height: 0; /* não deixa o botão crescer */
+}
+
+/* Espaço reservado: a lista de opções não se mexe quando o botão some. */
+#acao {
+  min-height: 56px;
+  margin-top: 12px;
+}
+
+#pedir-pista,
+#tentar-outra {
+  min-height: 56px;
+  background: var(--vermelho);
+  box-shadow: inset 0 -6px 0 var(--vermelho-baixo);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+#pedir-pista:active,
+#tentar-outra:active {
+  box-shadow: inset 0 -2px 0 var(--vermelho-baixo);
+}
+
+#pedir-pista small {
+  margin-left: 6px;
+  font-size: 0.95rem;
+}
+
+/* Tela baixa: opções em duas colunas, para sobrar espaço para a TV. */
+@media (max-height: 720px) {
+  header {
+    padding-top: 8px;
+  }
+
+  #opcoes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #opcoes .opcao:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .opcao {
+    padding-inline: 6px;
+    font-size: 1.02rem;
+  }
+
+  #controle {
+    padding-inline: 14px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Celular: o sofá não passa da tela e o controle encosta embaixo. */
+@media (max-width: 479px) {
+  #jogo {
+    overflow: hidden;
+    max-height: none;
+  }
+}
+
+/* Computador: o controle remoto fica inteiro, na frente do sofá. */
+@media (min-width: 480px) {
+  #jogo {
+    padding-bottom: 16px;
+  }
+
+  #controle {
+    border-radius: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #jogo #personagem,
+  #pistas span {
+    animation: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}

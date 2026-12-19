@@ -10,13 +10,23 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: mecânica aprovada: pistas que se revelam (cada nova pista vale menos pontos), sequência de acertos que multiplica os pontos e título engraçado no fim. Pontos, bônus e títulos estão no dicionário do PRD.
 - 18/12/2026: sem etapa de conferência das perguntas pela Ana. A IA cria e responde por elas.
 - 18/12/2026: "Joga de novo" volta para a escolha da categoria.
+- 18/12/2026: o emoji precisa ser grande e o design não pode ser fraco, já na etapa 1 (a etapa 5 continua para som e acabamento).
+- 18/12/2026: visual escolhido entre 3 direções: "O viciado em tela", o personagem com cabeça de TV que mostra as pistas e reage à resposta. Letra Caprasimo, gratuita, com download autorizado.
+- 18/12/2026: visual da etapa 1 aprovado pela Ana, com o jogo aberto.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
 - 18/12/2026, Claude (Opus): as 5 partes do PRD foram confirmadas pela Ana e estão em `docs/PRD.md`. Estrutura criada: `AGENTS.md`, `CLAUDE.md` (com as regras da tripulação), `README.md`, `.gitignore` e `.env.example`.
 - 18/12/2026, Claude (Opus): Git criado nesta pasta e repositório privado `anajunqueira0-cloud/jogo-quiz` criado no GitHub. Primeiro envio feito pela Ana e conferido. A trava não deixa a IA enviar para a versão principal: cada entrega vai numa branch, com PR para a Ana aprovar.
-- 18/12/2026, Claude (Opus): diagrama do caminho do jogador em `docs/diagrama.md`, enviado na branch `diagrama-do-app` para a Ana aprovar.
-- Ainda não existe código do app.
+- 18/12/2026, Claude (Opus): diagrama do caminho do jogador em `docs/diagrama.md`, aprovado pela Ana e já na versão principal.
+- 18/12/2026, Claude (Opus): plano da etapa 1 aprovado pela Ana e salvo em `docs/planos/etapa-1-uma-pergunta.md`, na branch `etapa-1-uma-pergunta`.
+- 18/12/2026, Claude (Sonnet): etapa 1 construída na branch `etapa-1-uma-pergunta` e aberta no [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Conferido: 9 testes passando, navegador em 375 x 812 e 320 x 568 sem erro no console, revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
+- Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
+- 18/12/2026, Claude (Sonnet): a Ana achou o emoji pequeno e o design fraco. Visual refeito no PR 2: fundo azul, emojis grandes num palco claro, medidor de pontos e botões de jogo. Conferido: 9 testes passando, sem vazamento nem rolagem lateral em tamanhos de celular e computador, revisor com 3 ajustes, todos feitos. Falta a opinião da Ana e o teste num celular de verdade. Se o design ainda não agradar, a próxima rodada vai para o Opus, em sessão nova.
+- 18/12/2026: a Ana viu o visual novo, ainda achou fraco e pediu o Opus. O Claude (Sonnet) parou de editar e passou o redesenho para uma sessão nova.
+- 18/12/2026, Claude (Opus): direção "O viciado em tela" aplicada no PR 2 (`index.html`, `estilo.css`, `tela.js` e a pasta `visual/`). As regras do jogo não mudaram. Conferido: 9 testes passando, partida jogada no Chrome em 5 tamanhos de tela e também com dois cliques, sem erro no console, revisor aprovou. Falta o teste num celular de verdade.
+- 18/12/2026, Claude (Opus): a pedido da Ana, cada emoji agora fica no centro da TV. O jogo mede o desenho do emoji na hora, porque a sobra em volta muda de um para outro e de celular para celular. Conferido nos 5 tamanhos de tela.
+- Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
 Nada reservado.
@@ -25,6 +35,7 @@ Nada reservado.
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
+- Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
@@ -37,5 +48,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-1. A Ana aprova o PR do diagrama no GitHub.
-2. Apresentar o plano da etapa 1 (uma pergunta funcionando) e, com o ok da Ana, construir.
+O visual está aprovado. A Ana faz o merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
