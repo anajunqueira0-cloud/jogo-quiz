@@ -55,7 +55,7 @@ const Som = (function () {
 
     // Os navegadores só deixam tocar depois de um toque: o áudio nasce no
     // primeiro e é retomado se o celular o pausou, por exemplo ao sair do jogo.
-    function acordar() {
+    function retomar() {
       if (!ligado) return;
       try {
         if (!audio || audio.state === "closed") {
@@ -69,10 +69,17 @@ const Som = (function () {
       } catch {}
     }
 
+    // Chamado a cada toque. Com o áudio parado, o que ficou marcado nos toques
+    // anteriores é descartado, para não sair tudo junto quando ele voltar.
+    function acordar() {
+      if (audio && audio.state !== "running") calar();
+      retomar();
+    }
+
     // "dados" são os que o efeito pede: a contagem leva os pontos e o tempo.
     function tocar(efeito, atraso = 0, ...dados) {
       if (!ligado) return;
-      acordar();
+      retomar();
       try {
         if (!saida) {
           saida = audio.createGain();

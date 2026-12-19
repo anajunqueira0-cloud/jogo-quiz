@@ -544,9 +544,28 @@ test("cada momento do jogo tem o seu som, curto", () => {
     assert.ok(audio.notas.length > 0, efeito);
     assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1.4, efeito);
   }
+  const notas = {
+    pista: [330, 494],
+    acerto: [587, 740, 880, 1175],
+    erro: [311, 262, 208, 156],
+    bonus: [440, 554, 659, 880, 1109, 1319],
+    recorde: [523, 523, 698, 587, 698, 880, 261.5, 261.5, 349, 293.5, 349, 440],
+    toque: [660],
+    fim: [523, 659, 587],
+  };
+  for (const efeito of EFEITOS) {
+    const { som, audio } = somDeTeste();
+    som.tocar(efeito);
+    assert.deepEqual(audio.notas.map((n) => n.hertz), notas[efeito], efeito);
+  }
+});
+
+test("com o áudio parado, um toque novo descarta o que ficou marcado", () => {
   const { som, audio } = somDeTeste();
-  som.tocar("acerto");
-  assert.deepEqual(audio.notas.map((n) => n.hertz), [587, 740, 880, 1175]);
+  som.tocar("erro");
+  audio.state = "interrupted";
+  som.acordar();
+  assert.equal(audio.saidas[0].cortado, true);
 });
 
 test("o som do bônus vem depois do som do acerto, sem embolar", () => {
@@ -611,7 +630,7 @@ test("se o celular não deixar tocar ou guardar, não dá erro", async () => {
 test("a contagem tem no máximo 15 bipes que sobem, dentro de 1 segundo", () => {
   for (const pontos of [1, 4, 15, 31, 92]) {
     const { som, audio } = somDeTeste();
-    const segundos = Math.min(0.9, 0.15 + pontos * 0.015); // o mesmo tempo da tela
+    const segundos = 0.9; // o mesmo tempo da tela
     som.tocar("contagem", 0, pontos, segundos);
     assert.equal(audio.notas.length, Math.min(15, pontos), `${pontos} pontos`);
     assert.ok(audio.notas.every((n, i) => !i || n.hertz > audio.notas[i - 1].hertz));

@@ -11,6 +11,10 @@
 
   // Tempo em que o botão de baixo ignora toques, para o toque duplo não passar.
   const ESPERA_MS = 600;
+  // No fim a espera é menor, para dar para tocar em "Joga de novo" no meio da
+  // contagem. Ainda é mais longa do que um toque duplo.
+  const ESPERA_NO_FIM_MS = 400;
+  const CONTAGEM_MS = 900;
 
   // Cada pipoca: distância da esquerda (%), tamanho, giro, atraso e queda (s).
   const PIPOCAS = [
@@ -133,11 +137,11 @@
 
   // Sempre que o botão de baixo muda de função ou mostra uma pista, ele espera.
   // Não usa "disabled", para não piscar nem mudar de cor.
-  function esperarSeMudou() {
+  function esperarSeMudou(espera = ESPERA_MS) {
     const agora = partida
       ? [partida.fim, partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join()
       : "escolha";
-    if (botaoDeBaixo !== undefined && agora !== botaoDeBaixo) livreEm = performance.now() + ESPERA_MS;
+    if (botaoDeBaixo !== undefined && agora !== botaoDeBaixo) livreEm = performance.now() + espera;
     botaoDeBaixo = agora;
   }
 
@@ -207,11 +211,11 @@
   }
 
   // Os pontos sobem de 0 até o total.
-  function contar(numeroNaTV, pontos, duracao) {
+  function contar(numeroNaTV, pontos) {
     const inicio = performance.now();
     function passo() {
-      const parte = Math.min(1, (performance.now() - inicio) / duracao);
-      numeroNaTV.textContent = Math.floor(pontos * parte);
+      const parte = Math.min(1, (performance.now() - inicio) / CONTAGEM_MS);
+      numeroNaTV.textContent = Math.round(pontos * parte);
       if (parte < 1) quadro = requestAnimationFrame(passo);
     }
     passo();
@@ -262,12 +266,12 @@
     pistas.append(resultado);
 
     proxima.textContent = "Joga de novo";
-    esperarSeMudou();
+    esperarSeMudou(ESPERA_NO_FIM_MS);
 
     // Primeiro a contagem (no máximo 1 s). Depois o som do fim e, no recorde, a pipoca.
-    const duracao = pontos > 0 && !menosMovimento.matches ? Math.min(900, 150 + pontos * 15) : 0;
+    const duracao = pontos > 0 && !menosMovimento.matches ? CONTAGEM_MS : 0;
     if (duracao) {
-      contar(total, pontos, duracao);
+      contar(total, pontos);
       som.tocar("contagem", 0, pontos, duracao / 1000);
     }
     const depois = duracao ? duracao / 1000 + 0.1 : 0;
@@ -322,8 +326,8 @@
   });
 
   aoTocarEmbaixo(proxima, () => {
+    som.calar(); // o bônus ou a comemoração não passam para a tela seguinte
     if (partida.fim) {
-      som.calar(); // interrompe a comemoração
       mostrarEscolha();
       som.tocar("toque");
       return;
@@ -343,8 +347,12 @@
     som.alternar();
     mostrarSom();
   });
-  // Cada toque retoma o áudio, caso o celular o tenha pausado.
+  // Cada toque retoma o áudio, caso o celular o tenha pausado. Ao sair do jogo,
+  // o que estava tocando é descartado, para não voltar depois.
   document.addEventListener("click", som.acordar, true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) som.calar();
+  });
 
   mostrarSom();
   mostrarEscolha();

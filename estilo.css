@@ -528,8 +528,11 @@ button:disabled {
   top: max(0px, calc(50% - var(--lado) * 0.48));
 }
 
-/* Uma folga, para a antena não passar por cima do título. */
+/* Uma folga, para a antena não passar por cima do título. O título fica na
+   frente da pipoca. */
 #jogo[data-tela="fim"] header {
+  position: relative;
+  z-index: 1;
   padding-bottom: 6px;
 }
 
@@ -593,7 +596,7 @@ button:disabled {
 /* Chuva de pipoca: cai uma vez, por trás da TV, sem atrapalhar os toques. */
 #chuva {
   position: absolute;
-  inset: 0;
+  inset: -130px 0 0; /* começa lá no alto, por trás do título */
   overflow: hidden;
   pointer-events: none;
 }
@@ -615,7 +618,7 @@ button:disabled {
   }
   to {
     opacity: 1;
-    transform: translateY(calc(100cqh + 80px)) rotate(calc(var(--giro) + 200deg));
+    transform: translateY(calc(100cqh + 210px)) rotate(calc(var(--giro) + 200deg));
   }
 }
 
