@@ -180,6 +180,7 @@ h1 {
 
 /* Cada pista entra como uma TV antiga ligando. */
 #pistas span {
+  position: relative; /* tela.js desloca cada emoji para o centro exato */
   animation: ligar 0.35s ease-out both;
 }
 

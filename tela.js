@@ -28,6 +28,21 @@
     return "Errou. 0 ponto. A resposta certa é " + estado.pergunta.resposta + ".";
   }
 
+  // Cada emoji tem uma sobra diferente em volta, que muda também entre celulares.
+  // Mede o desenho e devolve quanto falta, em "em", para ele ficar no centro.
+  const regua = document.createElement("canvas").getContext("2d");
+  function centralizar(pista) {
+    regua.font = "100px " + getComputedStyle(pistas).fontFamily;
+    const m = regua.measureText(pista.textContent);
+    const x = (m.width + m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2;
+    const y =
+      (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 -
+      (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    if (!Number.isFinite(x + y)) return; // navegador antigo: fica sem o ajuste
+    pista.style.left = x / 100 + "em";
+    pista.style.top = y / 100 + "em";
+  }
+
   function marcar(botao, sinal) {
     const marca = document.createElement("span");
     marca.className = "marca";
@@ -63,6 +78,7 @@
     for (const emoji of visiveis.slice(pistas.children.length)) {
       const pista = document.createElement("span");
       pista.textContent = emoji;
+      centralizar(pista);
       pistas.append(pista);
     }
     pistas.dataset.total = visiveis.length;
