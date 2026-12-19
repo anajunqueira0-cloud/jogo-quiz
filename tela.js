@@ -22,6 +22,8 @@
   const custo = pedirPista.querySelector("small");
   const proxima = document.getElementById("proxima");
 
+  const recordes = Recorde.criar(() => localStorage, Jogo.PONTUACAO_MAXIMA);
+
   let partida;
   let botaoDeBaixo; // o que o botão de baixo está mostrando
   let livreEm = 0;
@@ -147,11 +149,30 @@
     esperarSeMudou();
   }
 
-  // Fim da partida: a TV mostra os pontos. Título e recorde entram na etapa 3.
+  // Compara com o recorde e guarda se superou. Chamar uma vez por partida.
+  function fecharRecorde() {
+    const resultado = Jogo.compararRecorde(recordes.ler(), partida.pontuacao);
+    if (resultado.superou) recordes.guardar(resultado.recorde);
+    return resultado;
+  }
+
+  function fraseDoRecorde({ recorde, superou }) {
+    if (recorde === Jogo.PONTUACAO_MAXIMA) return "Recorde máximo: " + recorde;
+    return superou ? "Novo recorde!" : "Recorde para superar: " + recorde;
+  }
+
+  // Fim da partida: título no alto, pontos na TV e o recorde na etiqueta.
   function mostrarFim() {
+    const recorde = fecharRecorde();
     jogo.dataset.tela = "fim";
+    chamada.textContent = Jogo.titulo(partida.pontuacao);
+    situacao.textContent = fraseDoRecorde(recorde);
+    // Desliga a reação da última pergunta antes, para a comemoração tocar de novo.
     jogo.dataset.reacao = "nenhuma";
-    chamada.textContent = "Fim da partida";
+    if (recorde.superou) {
+      void jogo.offsetWidth;
+      jogo.dataset.reacao = "acerto";
+    }
 
     const total = document.createElement("strong");
     total.textContent = partida.pontuacao;

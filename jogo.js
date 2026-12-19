@@ -4,6 +4,16 @@ const Jogo = (function () {
   // Posição 0 = 1 pista na tela, posição 3 = 4 pistas (tabela do PRD).
   const PONTOS = [4, 3, 2, 1];
   const PERGUNTAS_POR_PARTIDA = 10;
+  // 10 acertos sem pista, com o bônus da sequência.
+  const PONTUACAO_MAXIMA = 92;
+  // Faixas do PRD, da mais alta para a mais baixa: pontuação mínima e título.
+  const TITULOS = [
+    [70, "Oscar de viciado em tela"],
+    [45, "Roubou a cena"],
+    [25, "Coadjuvante carismático"],
+    [10, "Figurante sem fala"],
+    [0, "Dormiu no trailer"],
+  ];
 
   // Embaralha uma cópia (Fisher-Yates). A lista original fica como está.
   function embaralhar(lista, sortear = Math.random) {
@@ -118,7 +128,21 @@ const Jogo = (function () {
     return { ...partida, posicao, atual, ganhos: 0 };
   }
 
+  // O apelido do fim, conforme a pontuação.
+  function titulo(pontos) {
+    return TITULOS.find(([minimo]) => pontos >= minimo)[1];
+  }
+
+  // O recorde só muda quando a pontuação é maior. Sem recorde, o anterior é 0.
+  function compararRecorde(anterior, pontos) {
+    const superou = pontos > anterior;
+    return { recorde: superou ? pontos : anterior, superou };
+  }
+
   return {
+    PONTUACAO_MAXIMA,
+    titulo,
+    compararRecorde,
     embaralhar,
     novaPergunta,
     respondida,

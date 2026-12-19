@@ -395,19 +395,20 @@ button:disabled {
   }
 }
 
-/* Fim da partida: volta o nome, saem o placar e as opções, a TV mostra os pontos. */
+/* Fim da partida: volta o nome, saem o placar e as opções, a TV mostra os pontos.
+   A etiqueta fica, agora com o recorde e sem o medidor (já escondido). */
 #jogo[data-tela="fim"] h1 {
   opacity: 1;
 }
 
 #jogo[data-tela="fim"] #andamento,
-#jogo[data-tela="fim"] #placar,
 #jogo[data-tela="fim"] #opcoes {
   display: none;
 }
 
-#jogo[data-tela="fim"] #controle {
-  padding-top: 12px;
+/* O título mais comprido quebra em duas linhas parecidas. */
+#jogo[data-tela="fim"] #chamada {
+  text-wrap: balance;
 }
 
 #jogo[data-tela="fim"] #acao {
