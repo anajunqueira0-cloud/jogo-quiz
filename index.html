@@ -11,7 +11,15 @@
 <body>
   <main id="jogo">
     <header>
-      <h1>Decifra rápido</h1>
+      <!-- O placar fica por cima do nome e ocupa a mesma altura dele. -->
+      <div id="topo">
+        <h1>Decifra rápido</h1>
+        <p id="andamento">
+          <span id="numero"></span>
+          <b id="sequencia"></b>
+          <span id="pontuacao"></span>
+        </p>
+      </div>
       <p id="chamada"></p>
     </header>
 
@@ -35,8 +43,8 @@
       </div>
       <div id="opcoes"></div>
       <div id="acao">
-        <button type="button" id="pedir-pista">Pedir pista <small>custa 1 ponto</small></button>
-        <button type="button" id="tentar-outra" hidden>Tentar outra</button>
+        <button type="button" id="pedir-pista">Pedir pista <small></small></button>
+        <button type="button" id="proxima" hidden>Próxima</button>
       </div>
     </div>
   </main>
