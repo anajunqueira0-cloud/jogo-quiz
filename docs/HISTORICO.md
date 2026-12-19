@@ -2,6 +2,34 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
+## 19/12/2026 · Etapa 4: categorias e banco de perguntas
+
+PR 8, na versão principal em 19/12/2026 (merge b3ddd92). A Ana testou no celular antes do merge: "deu tudo certo".
+
+**O que mudou**
+- São 150 perguntas: 50 de filmes, 50 de jogos e 50 de séries. Antes eram 10.
+- O jogo abre numa tela de escolha: "Filmes", "Jogos", "Séries" e "Tudo misturado".
+- Cada botão mostra o recorde da categoria. Sem recorde, só o nome.
+- São quatro recordes. O que já estava no celular vale para "Tudo misturado".
+- "Joga de novo" volta para a escolha.
+- A pergunta não se repete enquanto houver nova. Ela conta como vista quando aparece.
+- A lista de vistas é uma só para as quatro opções e fica no celular.
+- Logo depois de escolher a categoria, as opções ignoram toques por 0,6 segundo.
+- Arquivo novo: `vistas.js`, que lê e guarda a lista de vistas.
+- Os testes passaram de 26 para 40.
+
+**Por quê**
+- Com 10 perguntas, toda partida era igual. Pergunta nova e um recorde por categoria dão motivo para voltar.
+
+**Conferido**
+- 40 testes, 1854 checagens no Chrome e revisor aprovou.
+- Prova cega: um agente sem as respostas acertou tudo, mas marcou 11 perguntas ambíguas. Elas foram reescritas e testadas de novo.
+- A revisão achou erros de fato e de nome, e uma falha com duas abas abertas. Tudo corrigido antes do PR.
+
+**Sobras conhecidas**
+- Em celular estreito, "Tudo misturado" ocupa duas linhas no botão.
+- Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
+
 ## 19/12/2026 · Etapa 3: o final da partida
 
 PR 6, na versão principal em 19/12/2026 (merge f34048a). A Ana testou no celular: título, pontos, "Novo recorde!" e a comemoração apareceram.
