@@ -44,10 +44,12 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Sonnet): plano da etapa 4 aprovado pela Ana e salvo em `docs/planos/etapa-4-categorias.md`, na branch `etapa-4-categorias`, criada a partir de `registro-etapa-3` porque o PR 7 ainda não tinha merge. O plano está sem commit: entra no primeiro da construção. Nada do jogo mudou.
 - 19/12/2026: a Ana fez o merge do PR 7 (registro da etapa 3). Não há PR aberto.
 - 19/12/2026, Claude (Opus), passagem: encerrada a conversa que criou o PRD, o diagrama e o plano da etapa 1. Nenhum arquivo do jogo reservado por ela. A etapa 4 segue na conversa "Construir a etapa 4 do Decifra rápido".
+- 19/12/2026, Claude (Sonnet, com o banco escrito por um ajudante no Opus): etapa 4 construída na branch `etapa-4-categorias`, com PR aberto. São 150 perguntas, 50 por categoria; tela de escolha com o recorde no botão; "Joga de novo" volta para a escolha; sem repetir pergunta enquanto houver nova. Conferido: 40 testes passando; prova cega das perguntas (um ajudante sem as respostas acertou tudo, e as ambíguas foram reescritas e testadas de novo); 1854 checagens no Chrome em 5 tamanhos de tela, com dois cliques e sem o navegador deixar guardar, sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
+- Sobra conhecida da etapa 4: em celular estreito, "Tudo misturado" ocupa duas linhas no botão. Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-- 19/12/2026, Claude (Sonnet, com o banco escrito por um ajudante no Opus): construindo a etapa 4 na branch `etapa-4-categorias`. Arquivos reservados: `perguntas.js`, `jogo.js`, `recorde.js`, `vistas.js`, `tela.js`, `index.html`, `estilo.css`, `testes/`.
+Nada reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -61,6 +63,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
 - Roteiro que confere o fim da partida e o recorde no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_4f14d67c-e70a-402a-9be3-1b22f68fda80\conferir-etapa-3.cjs`. Para comparar a tela da partida, recebe em `ANTES` uma pasta com a versão anterior.
+- Roteiro que confere a escolha de categoria, os recordes e o que cabe na tela, no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_f063995a-c88d-43fc-8ffe-f52d0560f76c\conferir-etapa-4.cjs`. Substitui os das etapas 2 e 3, que esperam o jogo abrir direto na pergunta. Recebe em `ANTES` uma pasta com a versão anterior.
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
 - Exemplo de PRD preenchido: `PRD-exemplo-jogo.md`
@@ -71,6 +74,4 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Terminar a etapa 4 na conversa "Construir a etapa 4 do Decifra rápido", pelo plano `docs/planos/etapa-4-categorias.md`, na branch `etapa-4-categorias`. Quando o PR abrir, a Ana testa e faz o merge. Depois: `@agent-registro` e o plano da etapa 5 (visual e som).
-
-Se essa conversa parar no meio, colar numa nova: "Leia `Comece aqui.md`, `AGENTS.md` e `docs/planos/etapa-4-categorias.md`, confira a branch `etapa-4-categorias` com `git status` e continue a etapa 4 de onde parou."
+Ana: testar a etapa 4 e fazer o merge do PR. Teste: jogar duas partidas de filmes sem ver pergunta repetida, ver o recorde no botão, jogar outra categoria e ver que o de filmes não mudou, fechar, abrir e conferir os recordes. Depois do merge: `@agent-registro` e o plano da etapa 5 (visual e som).
