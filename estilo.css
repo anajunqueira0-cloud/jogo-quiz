@@ -528,6 +528,11 @@ button:disabled {
   top: max(0px, calc(50% - var(--lado) * 0.48));
 }
 
+/* Uma folga, para a antena não passar por cima do título. */
+#jogo[data-tela="fim"] header {
+  padding-bottom: 6px;
+}
+
 /* No fim, o sofá encosta no painel. O tamanho respeita também a altura, para a
    TV não cobrir o título. */
 #jogo[data-tela="fim"] #personagem {
