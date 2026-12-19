@@ -90,7 +90,7 @@
   // Sempre que o botão de baixo muda de função ou mostra uma pista, ele espera.
   // Não usa "disabled", para não piscar nem mudar de cor.
   function esperarSeMudou() {
-    const agora = [partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join();
+    const agora = [partida.fim, partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join();
     if (botaoDeBaixo !== undefined && agora !== botaoDeBaixo) livreEm = performance.now() + ESPERA_MS;
     botaoDeBaixo = agora;
   }
@@ -104,6 +104,7 @@
   function atualizar() {
     const estado = partida.atual;
     const acabou = Jogo.respondida(estado);
+    jogo.dataset.tela = "partida";
 
     // Só entram as pistas que faltam, para a animação tocar apenas na nova.
     const visiveis = Jogo.pistasVisiveis(estado);
@@ -141,7 +142,29 @@
     mostrarPlacar();
     pedirPista.hidden = !Jogo.podePedirPista(estado);
     custo.textContent = "custa " + pontosEmTexto(Jogo.custoDaPista(partida));
+    proxima.textContent = Jogo.ultimaPergunta(partida) ? "Ver pontuação" : "Próxima";
     proxima.hidden = !acabou;
+    esperarSeMudou();
+  }
+
+  // Fim da partida: a TV mostra os pontos. Título e recorde entram na etapa 3.
+  function mostrarFim() {
+    jogo.dataset.tela = "fim";
+    jogo.dataset.reacao = "nenhuma";
+    chamada.textContent = "Fim da partida";
+
+    const total = document.createElement("strong");
+    total.textContent = partida.pontuacao;
+    const palavra = document.createElement("small");
+    palavra.textContent = partida.pontuacao === 1 ? "ponto" : "pontos";
+    const resultado = document.createElement("span");
+    resultado.append(total, " ", palavra);
+
+    delete pistas.dataset.total;
+    pistas.textContent = "";
+    pistas.append(resultado);
+
+    proxima.textContent = "Joga de novo";
     esperarSeMudou();
   }
 
@@ -156,8 +179,9 @@
   });
 
   aoTocarEmbaixo(proxima, () => {
+    if (partida.fim) return comecar();
     partida = Jogo.avancar(partida);
-    if (partida.fim) comecar();
+    if (partida.fim) mostrarFim();
     else mostrarPergunta();
   });
 
