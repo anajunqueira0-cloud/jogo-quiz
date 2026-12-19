@@ -13,6 +13,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: o emoji precisa ser grande e o design não pode ser fraco, já na etapa 1 (a etapa 5 continua para som e acabamento).
 - 18/12/2026: visual escolhido entre 3 direções: "O viciado em tela", o personagem com cabeça de TV que mostra as pistas e reage à resposta. Letra Caprasimo, gratuita, com download autorizado.
 - 18/12/2026: visual da etapa 1 aprovado pela Ana, com o jogo aberto.
+- 19/12/2026: na partida, o placar (pergunta, sequência e pontuação) ocupa a linha do nome do jogo, que passa a aparecer no fim. Depois da 10ª pergunta, a TV mostra os pontos e o botão "Joga de novo", até a etapa 3 completar essa tela.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -27,16 +28,19 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Opus): direção "O viciado em tela" aplicada no PR 2 (`index.html`, `estilo.css`, `tela.js` e a pasta `visual/`). As regras do jogo não mudaram. Conferido: 9 testes passando, partida jogada no Chrome em 5 tamanhos de tela e também com dois cliques, sem erro no console, revisor aprovou. Falta o teste num celular de verdade.
 - 18/12/2026, Claude (Opus): a pedido da Ana, cada emoji agora fica no centro da TV. O jogo mede o desenho do emoji na hora, porque a sobra em volta muda de um para outro e de celular para celular. Conferido nos 5 tamanhos de tela.
 - 18/12/2026: a Ana fez o merge do PR 2. A etapa 1 está na versão principal. O Claude registrou a entrega em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram por um PR só de documentos.
+- 19/12/2026: a Ana fez o merge do PR 3 (só documentos).
+- 19/12/2026, Claude (Opus): plano da etapa 2 aprovado pela Ana e salvo em `docs/planos/etapa-2-partida-completa.md`, na branch `etapa-2-partida-completa`. Nada do jogo mudou ainda. O placar foi medido num rascunho em 5 tamanhos de tela e cabe.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado.
+Nada reservado. A branch `etapa-2-partida-completa` está pronta para a construção.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
+- Plano da etapa 2: `docs/planos/etapa-2-partida-completa.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
@@ -51,4 +55,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Fazer o plano da etapa 2 (a partida completa: 10 perguntas, pontos e bônus da sequência) com o Opus, em conversa nova, e esperar a aprovação da Ana antes de construir. Ver também o cuidado com o toque duplo, anotado na Situação atual.
+Construir a etapa 2 pelo plano salvo, na branch `etapa-2-partida-completa`, com o Sonnet, em conversa nova. Uma entrega por vez e um PR só no fim.
