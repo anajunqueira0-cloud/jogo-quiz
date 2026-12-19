@@ -355,10 +355,27 @@ test("5 partidas por categoria e 15 em tudo misturado sem repetir", () => {
   }
 });
 
-test("sem perguntas novas, volta a partida vista há mais tempo, sem repetir dentro dela", () => {
-  const partidas = partidasSeguidas("filmes", 7);
-  assert.deepEqual(respostas(partidas[5]), respostas(partidas[0]));
-  assert.deepEqual(respostas(partidas[6]), respostas(partidas[1]));
+test("sem perguntas novas, sorteia 10 entre as 20 vistas há mais tempo", () => {
+  const filmes = respostas(PERGUNTAS.filter((p) => p.categoria === "filmes"));
+  const sortear = sorteio();
+  for (let i = 0; i < 20; i++) {
+    const escolhidas = respostas(Jogo.escolherPerguntas(PERGUNTAS, "filmes", filmes, sortear));
+    assert.equal(new Set(escolhidas).size, 10);
+    assert.ok(escolhidas.every((nome) => filmes.slice(0, 20).includes(nome)), "as 30 recentes ficam de fora");
+  }
+});
+
+test("com todas vistas, duas partidas seguidas não vêm na mesma ordem", () => {
+  for (const [categoria, quantas] of [["filmes", 5], ["jogos", 5], ["series", 5], ["tudo", 15]]) {
+    const partidas = partidasSeguidas(categoria, quantas * 4).map(respostas);
+    for (let i = quantas; i < partidas.length; i++) {
+      assert.equal(new Set(partidas[i]).size, 10, categoria);
+      assert.notDeepEqual(partidas[i], partidas[i - 1], categoria);
+      // A volta seguinte também não repete a ordem da volta anterior.
+      assert.notDeepEqual(partidas[i], partidas[i - quantas], categoria);
+      assert.ok(partidas[i].every((nome) => !partidas[i - 1].includes(nome)), categoria);
+    }
+  }
 });
 
 test("com poucas novas, elas vêm na frente e o resto é o mais antigo", () => {

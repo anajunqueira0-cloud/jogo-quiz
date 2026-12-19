@@ -4,6 +4,8 @@ const Jogo = (function () {
   // Posição 0 = 1 pista na tela, posição 3 = 4 pistas (tabela do PRD).
   const PONTOS = [4, 3, 2, 1];
   const PERGUNTAS_POR_PARTIDA = 10;
+  // Sem perguntas novas, o sorteio é entre as vistas há mais tempo.
+  const SORTEAR_ENTRE = 20;
   // 10 acertos sem pista, com o bônus da sequência.
   const PONTUACAO_MAXIMA = 92;
   // Faixas do PRD, da mais alta para a mais baixa: pontuação mínima e título.
@@ -73,8 +75,10 @@ const Jogo = (function () {
   }
 
   // As 10 da partida. As novas vêm na frente, sorteadas. Se faltarem, completa
-  // com as vistas há mais tempo. "vistas" são respostas, da mais antiga para a
-  // mais recente. Na categoria "tudo" entra o banco inteiro.
+  // com as vistas há mais tempo. Sem nenhuma nova, sorteia 10 entre as 20 vistas
+  // há mais tempo, para as partidas não voltarem na mesma ordem. "vistas" são
+  // respostas, da mais antiga para a mais recente. Na categoria "tudo" entra o
+  // banco inteiro.
   function escolherPerguntas(banco, categoria = "tudo", vistas = [], sortear) {
     const daCategoria = categoria === "tudo" ? banco : banco.filter((p) => p.categoria === categoria);
     const quando = new Map(vistas.map((resposta, i) => [resposta, i]));
@@ -82,7 +86,10 @@ const Jogo = (function () {
     const repetidas = daCategoria
       .filter((p) => quando.has(p.resposta))
       .sort((a, b) => quando.get(a.resposta) - quando.get(b.resposta));
-    return [...embaralhar(novas, sortear), ...repetidas].slice(0, PERGUNTAS_POR_PARTIDA);
+    const fila = novas.length
+      ? [...embaralhar(novas, sortear), ...repetidas]
+      : embaralhar(repetidas.slice(0, SORTEAR_ENTRE), sortear);
+    return fila.slice(0, PERGUNTAS_POR_PARTIDA);
   }
 
   // A partida é um estado só: perguntas sorteadas, posição, pergunta atual,
