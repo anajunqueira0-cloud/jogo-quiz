@@ -30,6 +30,17 @@ const Som = (function () {
     toque: () => notas([[660, 0, 0.05]], 0.06),
     // Fim sem recorde: três notas, sem tom de derrota.
     fim: () => notas([[523, 0, 0.1], [659, 0.13, 0.1], [587, 0.26, 0.22]], 0.11),
+    // Contagem dos pontos: até 15 bipes que sobem, dentro do tempo dela.
+    contagem: (pontos, segundos) => {
+      const total = Math.min(15, pontos);
+      const passo = segundos / total;
+      const bipes = Array.from({ length: total }, (_, i) => [
+        Math.round(392 + (655 * i) / Math.max(1, total - 1)),
+        i * passo,
+        Math.min(0.045, passo * 0.8),
+      ]);
+      return notas(bipes, 0.08);
+    },
   };
 
   // Recebe o armazém e o áudio por função, como o recorde.js. Qualquer erro
@@ -58,7 +69,8 @@ const Som = (function () {
       } catch {}
     }
 
-    function tocar(efeito, atraso = 0) {
+    // "dados" são os que o efeito pede: a contagem leva os pontos e o tempo.
+    function tocar(efeito, atraso = 0, ...dados) {
       if (!ligado) return;
       acordar();
       try {
@@ -67,7 +79,7 @@ const Som = (function () {
           saida.connect(audio.destination);
         }
         const agora = audio.currentTime + 0.03 + atraso;
-        for (const nota of EFEITOS[efeito]()) {
+        for (const nota of EFEITOS[efeito](...dados)) {
           const inicio = agora + nota.inicio;
           const fim = inicio + nota.duracao;
           const oscilador = audio.createOscillator();

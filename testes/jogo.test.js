@@ -590,3 +590,14 @@ test("se o celular não deixar tocar ou guardar, não dá erro", async () => {
   }
   await new Promise((pronto) => setImmediate(pronto));
 });
+
+test("a contagem tem no máximo 15 bipes que sobem, dentro de 1 segundo", () => {
+  for (const pontos of [1, 4, 15, 31, 92]) {
+    const { som, audio } = somDeTeste();
+    const segundos = Math.min(0.9, 0.15 + pontos * 0.015); // o mesmo tempo da tela
+    som.tocar("contagem", 0, pontos, segundos);
+    assert.equal(audio.notas.length, Math.min(15, pontos), `${pontos} pontos`);
+    assert.ok(audio.notas.every((n, i) => !i || n.hertz > audio.notas[i - 1].hertz));
+    assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1, `${pontos} pontos`);
+  }
+});

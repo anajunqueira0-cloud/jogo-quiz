@@ -263,7 +263,7 @@ h1 {
 }
 
 /* Cada pista entra como uma TV antiga ligando. */
-#pistas span {
+#pistas > span {
   position: relative; /* tela.js desloca cada emoji para o centro exato */
   animation: ligar 0.35s ease-out both;
 }
@@ -537,6 +537,15 @@ button:disabled {
   transform-origin: 48.5% 96%;
 }
 
+#pistas .so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 #jogo[data-tela="fim"] #pistas {
   grid-template-columns: auto;
   font-family: inherit;
@@ -565,6 +574,46 @@ button:disabled {
   }
 }
 
+/* A sequência pulsa quando o bônus sobe, junto com o som dele. */
+#sequencia.pulsa {
+  animation: pulsar 0.35s ease-in-out 0.5s 2;
+}
+
+@keyframes pulsar {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* Chuva de pipoca: cai uma vez, por trás da TV, sem atrapalhar os toques. */
+#chuva {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#chuva i {
+  position: absolute;
+  top: -40px;
+  aspect-ratio: 40 / 36;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M9 22C2 21 2 11 10 11 11 3 22 2 24 9c8-3 14 6 8 12 3 8-7 13-12 8-5 5-13 1-11-7z' fill='%23fdeccb' stroke='%232b1030' stroke-width='3'/%3E%3Cpath d='M15 17c2 3 6 3 8 0M25 16c1 2 3 3 5 2' fill='none' stroke='%23e0a83a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0; /* só aparece enquanto cai */
+  animation: cair linear;
+}
+
+@keyframes cair {
+  from {
+    opacity: 1;
+    transform: rotate(var(--giro));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(calc(100cqh + 80px)) rotate(calc(var(--giro) + 200deg));
+  }
+}
+
 /* Computador: o controle remoto fica inteiro, na frente do sofá. */
 @media (min-width: 480px) {
   #jogo {
@@ -578,7 +627,8 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   #jogo #personagem,
-  #pistas span {
+  #sequencia.pulsa,
+  #pistas > span {
     animation: none;
   }
 }

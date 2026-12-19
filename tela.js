@@ -12,6 +12,14 @@
   // Tempo em que o botão de baixo ignora toques, para o toque duplo não passar.
   const ESPERA_MS = 600;
 
+  // Cada pipoca: distância da esquerda (%), tamanho, giro, atraso e queda (s).
+  const PIPOCAS = [
+    [4, 34, -20, 0, 1.9], [84, 30, 25, 0.1, 2.1], [26, 26, 60, 0.25, 1.8], [64, 34, -35, 0.15, 2],
+    [94, 26, 10, 0.45, 1.8], [1, 28, 40, 0.6, 2], [46, 24, 0, 0.35, 2.2], [12, 24, 15, 0.8, 1.9],
+    [76, 22, 50, 0.7, 1.8], [36, 30, -10, 0.9, 2], [56, 22, 30, 0.55, 2.1], [18, 32, -45, 0.4, 1.7],
+    [70, 26, 70, 0.95, 1.9], [90, 32, -60, 0.85, 2.2],
+  ];
+
   const jogo = document.getElementById("jogo");
   const numero = document.getElementById("numero");
   const sequencia = document.getElementById("sequencia");
@@ -26,6 +34,9 @@
   const proxima = document.getElementById("proxima");
   const categorias = document.querySelectorAll("#categorias button");
   const botaoSom = document.getElementById("som");
+  const chuva = document.getElementById("chuva");
+  // Quem pede menos movimento não vê a contagem nem a pipoca (o pulso sai no CSS).
+  const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const som = Som.criar(
     () => localStorage,
@@ -44,6 +55,7 @@
   let botaoDeBaixo; // o que o botão de baixo está mostrando
   let livreEm = 0;
   let opcoesLivresEm = 0;
+  let quadro; // a contagem dos pontos em andamento
 
   function pontosEmTexto(pontos) {
     return pontos === 1 ? "1 ponto" : pontos + " pontos";
@@ -83,6 +95,7 @@
     // Conta como vista quando aparece: sair no meio não gasta as outras.
     vistas.marcar(estado.pergunta.resposta);
     chamada.textContent = CHAMADAS[estado.pergunta.categoria];
+    sequencia.classList.remove("pulsa");
     pistas.textContent = "";
     opcoes.textContent = "";
     for (const opcao of estado.opcoes) {
@@ -99,7 +112,11 @@
         if (partida === antes) return;
         atualizar();
         som.tocar(partida.atual.acertou ? "acerto" : "erro");
-        if (Jogo.bonus(partida) > Jogo.bonus(antes)) som.tocar("bonus", Som.DEPOIS_DO_ACERTO);
+        // O bônus subiu: som depois do acerto e a sequência pulsa junto.
+        if (Jogo.bonus(partida) > Jogo.bonus(antes)) {
+          som.tocar("bonus", Som.DEPOIS_DO_ACERTO);
+          sequencia.classList.add("pulsa");
+        }
       });
       opcoes.append(botao);
     }
@@ -189,6 +206,30 @@
     return superou ? "Novo recorde!" : "Recorde para superar: " + recorde;
   }
 
+  // Os pontos sobem de 0 até o total.
+  function contar(numeroNaTV, pontos, duracao) {
+    const inicio = performance.now();
+    function passo() {
+      const parte = Math.min(1, (performance.now() - inicio) / duracao);
+      numeroNaTV.textContent = Math.floor(pontos * parte);
+      if (parte < 1) quadro = requestAnimationFrame(passo);
+    }
+    passo();
+  }
+
+  // A pipoca cai uma vez e some por baixo, sem repetir.
+  function chover(atraso) {
+    for (const [esquerda, tamanho, giro, espera, queda] of PIPOCAS) {
+      const pipoca = document.createElement("i");
+      pipoca.style.left = esquerda + "%";
+      pipoca.style.width = tamanho + "px";
+      pipoca.style.setProperty("--giro", giro + "deg");
+      pipoca.style.animationDelay = atraso + espera + "s";
+      pipoca.style.animationDuration = queda + "s";
+      chuva.append(pipoca);
+    }
+  }
+
   // Fim da partida: título no alto, pontos na TV e o recorde na etiqueta.
   function mostrarFim() {
     const recorde = fecharRecorde();
@@ -202,12 +243,19 @@
       jogo.dataset.reacao = "acerto";
     }
 
+    const pontos = partida.pontuacao;
     const total = document.createElement("strong");
-    total.textContent = partida.pontuacao;
+    total.textContent = pontos;
     const palavra = document.createElement("small");
-    palavra.textContent = partida.pontuacao === 1 ? "ponto" : "pontos";
+    palavra.textContent = pontos === 1 ? "ponto" : "pontos";
+    // O leitor de tela lê só o total pronto, não cada número da contagem.
+    total.setAttribute("aria-hidden", "true");
+    palavra.setAttribute("aria-hidden", "true");
+    const lido = document.createElement("b");
+    lido.className = "so-leitor";
+    lido.textContent = pontosEmTexto(pontos);
     const resultado = document.createElement("span");
-    resultado.append(total, " ", palavra);
+    resultado.append(total, " ", palavra, lido);
 
     delete pistas.dataset.total;
     pistas.textContent = "";
@@ -215,11 +263,23 @@
 
     proxima.textContent = "Joga de novo";
     esperarSeMudou();
-    som.tocar(recorde.superou ? "recorde" : "fim");
+
+    // Primeiro a contagem (no máximo 1 s). Depois o som do fim e, no recorde, a pipoca.
+    const duracao = pontos > 0 && !menosMovimento.matches ? Math.min(900, 150 + pontos * 15) : 0;
+    if (duracao) {
+      contar(total, pontos, duracao);
+      som.tocar("contagem", 0, pontos, duracao / 1000);
+    }
+    const depois = duracao ? duracao / 1000 + 0.1 : 0;
+    som.tocar(recorde.superou ? "recorde" : "fim", depois);
+    if (recorde.superou && !menosMovimento.matches) chover(duracao / 1000);
   }
 
   // Escolha da categoria: a TV mostra os quatro desenhos e cada botão, o recorde.
   function mostrarEscolha() {
+    cancelAnimationFrame(quadro);
+    chuva.textContent = "";
+    sequencia.classList.remove("pulsa");
     partida = undefined;
     jogo.dataset.tela = "escolha";
     jogo.dataset.reacao = "nenhuma";
