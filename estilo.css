@@ -40,9 +40,10 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
   min-height: 72px;
-  font-size: 3rem;
+  font-size: min(3rem, 13vw); /* encolhe em tela estreita, para os 4 caberem */
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 
