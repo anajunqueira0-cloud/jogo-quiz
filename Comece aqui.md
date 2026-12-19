@@ -21,7 +21,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
 
 ## Trabalho em andamento
-Nada reservado.
+- 18/12/2026, Claude (Sonnet): refazendo o visual e aumentando o emoji, a pedido da Ana, na branch `etapa-1-uma-pergunta` (PR 2). Arquivos reservados: `index.html`, `estilo.css`, `tela.js` e este registro.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz

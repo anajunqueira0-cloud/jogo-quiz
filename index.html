@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f1fbf">
   <title>Decifra rápido</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <main>
-    <h1>Decifra rápido</h1>
-    <p id="chamada"></p>
-    <div id="pistas" aria-live="polite"></div>
-    <p id="situacao" role="status"></p>
+    <header>
+      <h1>Decifra rápido</h1>
+      <p id="chamada"></p>
+    </header>
+    <div id="palco">
+      <div id="pistas" aria-live="polite"></div>
+    </div>
+    <div id="placar">
+      <span id="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p id="situacao" role="status"></p>
+    </div>
 
     <!-- Os toques ficam embaixo, ao alcance do polegar. -->
     <div id="opcoes"></div>
     <div id="acao">
-      <button type="button" id="pedir-pista">Pedir pista</button>
+      <button type="button" id="pedir-pista">Pedir pista <small>custa 1 ponto</small></button>
       <button type="button" id="tentar-outra" hidden>Tentar outra</button>
     </div>
   </main>

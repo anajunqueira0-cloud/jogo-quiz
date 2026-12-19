@@ -9,6 +9,7 @@
   const chamada = document.getElementById("chamada");
   const pistas = document.getElementById("pistas");
   const situacao = document.getElementById("situacao");
+  const medidor = document.getElementById("medidor");
   const opcoes = document.getElementById("opcoes");
   const pedirPista = document.getElementById("pedir-pista");
   const tentarOutra = document.getElementById("tentar-outra");
@@ -29,6 +30,7 @@
   function mostrarPergunta() {
     estado = Jogo.novaPergunta(PERGUNTAS[indice]);
     chamada.textContent = CHAMADAS[estado.pergunta.categoria];
+    pistas.textContent = "";
     opcoes.textContent = "";
     for (const opcao of estado.opcoes) {
       const botao = document.createElement("button");
@@ -48,12 +50,20 @@
   function atualizar() {
     const acabou = Jogo.respondida(estado);
 
-    pistas.textContent = "";
-    for (const emoji of Jogo.pistasVisiveis(estado)) {
+    // Só entram as pistas que faltam, para a animação tocar apenas na nova.
+    const visiveis = Jogo.pistasVisiveis(estado);
+    for (const emoji of visiveis.slice(pistas.children.length)) {
       const pista = document.createElement("span");
       pista.textContent = emoji;
       pistas.append(pista);
     }
+    pistas.dataset.total = visiveis.length;
+
+    // O medidor esvazia a cada pista e dá lugar ao resultado.
+    medidor.hidden = acabou;
+    [...medidor.children].forEach((barra, i) => {
+      barra.classList.toggle("cheio", i < Jogo.pontosPossiveis(estado));
+    });
 
     situacao.textContent = mensagem();
     situacao.className = !acabou ? "" : estado.acertou ? "acerto" : "erro";
