@@ -17,10 +17,11 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Opus): Git criado nesta pasta e repositório privado `anajunqueira0-cloud/jogo-quiz` criado no GitHub. Primeiro envio feito pela Ana e conferido. A trava não deixa a IA enviar para a versão principal: cada entrega vai numa branch, com PR para a Ana aprovar.
 - 18/12/2026, Claude (Opus): diagrama do caminho do jogador em `docs/diagrama.md`, aprovado pela Ana e já na versão principal.
 - 18/12/2026, Claude (Opus): plano da etapa 1 aprovado pela Ana e salvo em `docs/planos/etapa-1-uma-pergunta.md`, na branch `etapa-1-uma-pergunta`.
-- Ainda não existe código do app.
+- 18/12/2026, Claude (Sonnet): etapa 1 construída na branch `etapa-1-uma-pergunta` e aberta no [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Conferido: 9 testes passando, navegador em 375 x 812 e 320 x 568 sem erro no console, revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
+- Para a etapa 2: o botão de avançar fica no lugar de "Pedir pista", então um toque duplo pode pedir uma pista sem querer. Evitar isso.
 
 ## Trabalho em andamento
-- 18/12/2026, Claude (Sonnet): construindo a etapa 1 na branch `etapa-1-uma-pergunta`. Arquivos reservados: `index.html`, `estilo.css`, `perguntas.js`, `jogo.js`, `tela.js`, `testes/jogo.test.js`, `README.md` e este registro.
+Nada reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -39,4 +40,4 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Construir a etapa 1 com o Sonnet, em sessão nova, seguindo `docs/planos/etapa-1-uma-pergunta.md` na branch `etapa-1-uma-pergunta`. No fim, um PR para a Ana testar e aprovar.
+A Ana testa abrindo `index.html` com dois cliques e, se estiver certo, faz o merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
