@@ -2,6 +2,22 @@
 
 Só aprendizados reais. O mais novo fica no topo.
 
+## Etapa 2 (19/12/2026)
+
+**Para nada mudar de tamanho, ponha o novo por cima do que já existe**
+- O placar fica por cima da linha do nome. A altura continua igual sem precisar de conta.
+- O nome fica invisível, mas continua para o leitor de tela.
+
+**A trava lê a linha de comando inteira**
+- Um `rm -f` na mesma linha de um `git push` foi barrado como envio forçado.
+- Rodar o envio num comando separado.
+
+**Compare com a versão anterior pelo GitHub**
+- A `main` do computador pode estar atrasada. Usar o commit que está no GitHub.
+
+**Teste automático com toque: espere antes da foto**
+- O realce do toque fica na tela por um instante e entra na comparação.
+
 ## Etapa 1 (18/12/2026)
 
 **Visual recusado duas vezes: mostre direções, não uma aposta**
