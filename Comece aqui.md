@@ -32,11 +32,12 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Opus): plano da etapa 2 aprovado pela Ana e salvo em `docs/planos/etapa-2-partida-completa.md`, na branch `etapa-2-partida-completa`. Nada do jogo mudou ainda. O placar foi medido num rascunho em 5 tamanhos de tela e cabe.
 - 19/12/2026, Claude (Opus), passagem: sessão do redesenho encerrada, sem nada solto. Branch igual à do GitHub, conferida. A construção da etapa 2 não começou.
 - 19/12/2026, Claude (Sonnet): etapa 2 construída na branch `etapa-2-partida-completa`, com PR aberto. São 10 perguntas sorteadas, placar no topo, bônus da sequência, "Próxima", proteção do toque duplo e fim com os pontos na TV. Conferido: 20 testes passando; partida jogada no Chrome em 5 tamanhos de tela e com dois cliques, sem erro no console e com a TV do mesmo tamanho de antes; revisor aprovou. No fim da revisão, o placar ganhou folga em tela estreita. Sobra conhecida: a lua sozinha fica 3 pontos de tela fora do centro da TV. Aguarda o teste e o merge da Ana.
-- Depois do merge: chamar o `registro`, que também atualiza `docs/tutoriais/como-jogar.md` (ainda fala em "Tentar outra").
+- 19/12/2026: a Ana testou a etapa 2, conferiu no celular ("tudo ok") e fez o merge do PR 4. A etapa 2 está na versão principal. Fica encerrada a pendência de testar num celular de verdade.
+- 19/12/2026, Claude (Sonnet): etapa 2 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram por um PR só de documentos.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado. A etapa 2 espera o teste da Ana no PR.
+Nada reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -53,10 +54,9 @@ Nada reservado. A etapa 2 espera o teste da Ana no PR.
 - Regras da tripulação: `kit-tripulacao-claude-code/CLAUDE-tripulacao.md`
 
 ## Pendências [A DEFINIR]
-- Testar o jogo num celular de verdade.
 - Nome definitivo do app.
 - Tamanho do banco de perguntas (sugestão da IA: 50 por categoria, 150 no total).
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-A Ana testa a etapa 2 (abrir `index.html` com dois cliques, acertar 3 seguidas e ver o "×2", errar a próxima e ver a sequência voltar a 0 com os pontos mantidos) e faz o merge do PR. Depois, o `registro`.
+Planejar a etapa 3 (título, recorde e fim, ver `docs/PRD.md`), em modo de plano, com o Opus, em conversa nova.

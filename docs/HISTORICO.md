@@ -2,6 +2,32 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
+## 19/12/2026 · Etapa 2: a partida completa
+
+PR 4, na versão principal em 19/12/2026 (merge d3b184a). A Ana testou e conferiu no celular: "tudo ok".
+
+**O que mudou**
+- A partida tem 10 perguntas sorteadas, sem repetir.
+- O topo mostra a pergunta atual ("4 de 10"), a sequência de acertos e a pontuação. O nome do jogo aparece no fim.
+- Bônus: do 3º ao 5º acerto seguido vale o dobro, do 6º em diante vale o triplo. O "×2" aparece logo depois do 2º acerto, porque avisa quanto vale o próximo.
+- O aviso "Vale X pontos" e o botão de pista já mostram o valor com o bônus.
+- Errar zera a sequência. Os pontos já feitos continuam. Pedir pista não quebra a sequência.
+- Depois de responder aparece "Próxima". Na 10ª, "Ver pontuação". No fim, a TV mostra os pontos e "Joga de novo" começa do zero.
+- O botão de baixo ignora toques por 0,6 segundo quando muda, para um toque duplo não pedir pista nem pular o fim.
+- Entraram 7 perguntas novas. São 10 no total: 4 filmes, 3 jogos e 3 séries.
+- "Tentar outra" saiu.
+- Os testes das regras passaram a cobrir a partida (20 testes).
+
+**Por quê**
+- O bônus da sequência dá vontade de não errar.
+- O placar entrou na linha do nome para a TV e os emojis ficarem do mesmo tamanho.
+- O fim é provisório. A etapa 3 completa essa tela.
+
+**Ainda não feito**
+- Título e recorde (etapa 3). Fechar o jogo perde a partida.
+- Só existem 10 perguntas, então toda partida usa as mesmas, em outra ordem.
+- O emoji da lua sozinho fica um pouco fora do centro da TV. Vem da etapa 1 e quase não se nota.
+
 ## 18/12/2026 · Etapa 1: uma pergunta funcionando
 
 PR 2, na versão principal em 18/12/2026 (merge 9f677e3).
