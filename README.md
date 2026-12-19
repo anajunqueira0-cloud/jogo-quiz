@@ -1,4 +1,4 @@
-# Decifra rápido
+# Sem spoiler
 
 O jogador entra para decifrar os emojis e sai com a pontuação, um título engraçado e o recorde dele para superar.
 

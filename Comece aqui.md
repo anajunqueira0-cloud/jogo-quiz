@@ -1,4 +1,4 @@
-# Decifra rápido: jogo quiz (Hangar Dev)
+# Sem spoiler: jogo quiz (Hangar Dev)
 
 ## Objetivo
 Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries, para meninos de 18 a 23 anos jogarem sozinhos no celular. As regras completas estão em `docs/PRD.md`.

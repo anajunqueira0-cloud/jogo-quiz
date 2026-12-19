@@ -1,4 +1,4 @@
-# Diagrama do Decifra rápido
+# Diagrama do Sem spoiler
 
 Desenhado a partir de `docs/PRD.md`. Se os dois discordarem, vale o PRD.
 
