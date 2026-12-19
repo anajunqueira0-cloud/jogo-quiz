@@ -125,7 +125,7 @@ const PERGUNTAS = [
     categoria: "filmes",
     pistas: ["🍼", "🏃", "👪", "🦸"],
     resposta: "Os Incríveis",
-    outras: ["Megamente", "Big Hero 6", "Hancock", "Quarteto Fantástico"],
+    outras: ["Megamente", "Operação Big Hero", "Hancock", "Quarteto Fantástico"],
   },
   {
     categoria: "filmes",
@@ -161,7 +161,7 @@ const PERGUNTAS = [
     categoria: "filmes",
     pistas: ["🎓", "🚓", "🎯", "💀"],
     resposta: "Tropa de Elite",
-    outras: ["Carandiru", "Bacurau", "Dois Coelhos", "Busca Implacável"],
+    outras: ["Carandiru", "Bacurau", "2 Coelhos", "Busca Implacável"],
   },
   {
     categoria: "filmes",
@@ -237,7 +237,7 @@ const PERGUNTAS = [
   },
   {
     categoria: "filmes",
-    pistas: ["🏐", "🏍️", "🕶️", "✈️"],
+    pistas: ["🏈", "🏍️", "🕶️", "✈️"],
     resposta: "Top Gun: Maverick",
     outras: ["Pearl Harbor", "Dunkirk", "Capitã Marvel", "Sully"],
   },
@@ -375,7 +375,7 @@ const PERGUNTAS = [
   },
   {
     categoria: "jogos",
-    pistas: ["👵", "🍫", "🍭", "🍬"],
+    pistas: ["❤️", "🍫", "🍭", "🍬"],
     resposta: "Candy Crush",
     outras: ["Bejeweled", "FarmVille", "Cookie Clicker", "Hay Day"],
   },

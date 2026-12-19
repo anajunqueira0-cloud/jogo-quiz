@@ -128,5 +128,4 @@ As etapas 1 a 3 usam poucas perguntas de teste. O banco inteiro só é criado na
 ## Pontos [A DEFINIR]
 
 - Nome definitivo do app ("Decifra rápido" é provisório).
-- Quantas perguntas terá o banco? Sugestão da IA: 50 por categoria, 150 no total.
 - As faixas de pontuação dos títulos são estimativa: conferir no primeiro teste com jogador.

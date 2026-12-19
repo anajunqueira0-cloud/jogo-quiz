@@ -5,15 +5,16 @@ const Vistas = (function () {
 
   // Recebe o armazém por uma função, como o recorde.js.
   function criar(pegarArmazem) {
-    // A lista fica na memória: se o navegador não deixar guardar, vale até fechar.
-    let lista;
+    // Se o navegador não deixar guardar, vale a lista da memória, até fechar.
+    let lista = [];
+    let soNaMemoria = false;
 
+    // Lê de novo a cada vez, para não apagar o que outra aba marcou.
     function ler() {
-      if (!lista) {
-        lista = [];
+      if (!soNaMemoria) {
         try {
           const guardada = JSON.parse(pegarArmazem().getItem(CHAVE));
-          if (Array.isArray(guardada)) lista = guardada.filter((item) => typeof item === "string");
+          lista = Array.isArray(guardada) ? guardada.filter((item) => typeof item === "string") : [];
         } catch {}
       }
       return [...lista];
@@ -24,7 +25,10 @@ const Vistas = (function () {
       lista = [...ler().filter((item) => item !== resposta), resposta];
       try {
         pegarArmazem().setItem(CHAVE, JSON.stringify(lista));
-      } catch {}
+        soNaMemoria = false;
+      } catch {
+        soNaMemoria = true;
+      }
     }
 
     return { ler, marcar };

@@ -323,7 +323,9 @@ function sorteio(semente = 1) {
 }
 
 // Joga partidas seguidas, marcando como vista cada pergunta que apareceu.
-function partidasSeguidas(categoria, quantas, vistas = Vistas.criar(() => armazem())) {
+function partidasSeguidas(categoria, quantas) {
+  const celular = armazem();
+  const vistas = Vistas.criar(() => celular);
   const sortear = sorteio();
   const partidas = [];
   for (let i = 0; i < quantas; i++) {
@@ -381,6 +383,16 @@ test("as vistas continuam ao abrir de novo, sem nome repetido e da antiga à rec
   for (const resposta of ["Shrek", "Frozen", "Shrek"]) vistas.marcar(resposta);
   assert.deepEqual(celular.guardado, { "decifra-rapido.vistas": '["Frozen","Shrek"]' });
   assert.deepEqual(Vistas.criar(() => celular).ler(), ["Frozen", "Shrek"]);
+});
+
+test("duas abas abertas não apagam as vistas uma da outra", () => {
+  const celular = armazem();
+  const uma = Vistas.criar(() => celular);
+  const outra = Vistas.criar(() => celular);
+  uma.marcar("Shrek");
+  outra.marcar("Frozen");
+  uma.marcar("Duna");
+  assert.deepEqual(outra.ler(), ["Shrek", "Frozen", "Duna"]);
 });
 
 test("lista de vistas estragada vale como vazia", () => {
