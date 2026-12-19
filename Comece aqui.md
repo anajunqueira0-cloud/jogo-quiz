@@ -48,7 +48,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Sobra conhecida da etapa 4: em celular estreito, "Tudo misturado" ocupa duas linhas no botão. Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
 - 19/12/2026: a Ana testou a etapa 4 no celular, por um link na rede de casa: "deu tudo certo". Falta o merge do PR 8.
 - 19/12/2026: a Ana fez o merge do PR 8. A etapa 4 está na versão principal.
-- 19/12/2026, Claude (Sonnet): etapa 4 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), na branch `registro-etapa-4`, ainda sem PR. O plano da etapa 5 foi aberto em conversa própria, que espera a troca para o Opus.
+- 19/12/2026, Claude (Sonnet): etapa 4 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram pelo [PR 9](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/9), só de documentos. O plano da etapa 5 foi aberto em conversa própria, que espera a troca para o Opus.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
