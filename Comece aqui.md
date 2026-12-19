@@ -16,6 +16,9 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: na partida, o placar (pergunta, sequência e pontuação) ocupa a linha do nome do jogo, que passa a aparecer no fim. Depois da 10ª pergunta, a TV mostra os pontos e o botão "Joga de novo", até a etapa 3 completar essa tela.
 - 19/12/2026: banco da etapa 4 com 150 perguntas, 50 por categoria.
 - 19/12/2026: a tela de escolha mostra o recorde no botão de cada categoria.
+- 19/12/2026: som de videogame antigo, escolhido entre 3 estilos que a Ana ouviu. O jogo já abre com som.
+- 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
+- 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos entra na construção da etapa 5. Até lá, o jogo mostra "Decifra rápido".
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -49,10 +52,15 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: a Ana testou a etapa 4 no celular, por um link na rede de casa: "deu tudo certo". Falta o merge do PR 8.
 - 19/12/2026: a Ana fez o merge do PR 8. A etapa 4 está na versão principal.
 - 19/12/2026, Claude (Sonnet): etapa 4 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram pelo [PR 9](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/9), só de documentos. O plano da etapa 5 foi aberto em conversa própria, que espera a troca para o Opus.
+- 19/12/2026, Claude (Sonnet), passagem: cinco conversas antigas do jogo arquivadas a pedido da Ana (etapas 1 a 3). PR 9 aberto, aguardando o merge. Sem commit: esta nota no `Comece aqui.md`. O plano da etapa 5 não começou.
+- 19/12/2026: a Ana fez o merge do PR 9 (registro da etapa 4). Não há PR aberto.
+- 19/12/2026, Claude (Opus): plano da etapa 5 escrito em `docs/planos/etapa-5-visual-e-som.md`, aguardando a aprovação da Ana. O visual foi testado num rascunho fora do projeto, em 375 x 812 e 320 x 568. Nada do jogo mudou. Sem commit: o plano, a imagem aprovada e este arquivo, na branch `registro-etapa-4`.
+- 19/12/2026, Claude (Opus), passagem: conversa do plano da etapa 5 encerrada. Nenhum arquivo do jogo reservado. Falta a Ana aprovar o plano. Sem commit: `Comece aqui.md`, `docs/planos/etapa-5-visual-e-som.md` e `docs/planos/etapa-5-visual-aprovado.webp`.
+- 19/12/2026: a Ana aprovou o plano da etapa 5. A construção vai para uma conversa nova, no Sonnet.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado.
+- 19/12/2026, Claude (Sonnet): construção da etapa 5, na branch `etapa-5-visual-e-som`. Reservados: os arquivos do jogo e os documentos citados no plano.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -62,6 +70,8 @@ Nada reservado.
 - Plano da etapa 2: `docs/planos/etapa-2-partida-completa.md`
 - Plano da etapa 3: `docs/planos/etapa-3-o-final.md`
 - Plano da etapa 4: `docs/planos/etapa-4-categorias.md`
+- Plano da etapa 5: `docs/planos/etapa-5-visual-e-som.md`, com a imagem aprovada em `docs/planos/etapa-5-visual-aprovado.webp`
+- Rascunhos da etapa 5 (sons de teste, telas e nomes), fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_523c1371-902e-4fa6-b5b8-5a28d675845c`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
@@ -73,8 +83,7 @@ Nada reservado.
 - Regras da tripulação: `kit-tripulacao-claude-code/CLAUDE-tripulacao.md`
 
 ## Pendências [A DEFINIR]
-- Nome definitivo do app.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: na conversa "Planejar a etapa 5: visual e som", trocar o modelo para Opus e responder "pode seguir".
+Claude (Sonnet): construir a etapa 5, na conversa "Construir a etapa 5 do Sem spoiler". Se ela não estiver aberta, a Ana abre uma nova no Sonnet e cola: "Leia `Comece aqui.md`, `AGENTS.md`, `docs/PRD.md` e `docs/planos/etapa-5-visual-e-som.md`, confira a branch com `git status` e construa a etapa 5. O plano foi aprovado pela Ana. Leve os arquivos sem commit para a branch nova `etapa-5-visual-e-som`, criada a partir de `origin/main`."

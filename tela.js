@@ -25,7 +25,12 @@
   const custo = pedirPista.querySelector("small");
   const proxima = document.getElementById("proxima");
   const categorias = document.querySelectorAll("#categorias button");
+  const botaoSom = document.getElementById("som");
 
+  const som = Som.criar(
+    () => localStorage,
+    () => new (window.AudioContext || window.webkitAudioContext)()
+  );
   const vistas = Vistas.criar(() => localStorage);
   // Um recorde por categoria. Cada um é criado uma vez só, para lembrar o valor
   // até fechar quando o navegador não deixa guardar.
@@ -89,8 +94,12 @@
       botao.addEventListener("click", () => {
         // Toque duplo na categoria não responde a primeira pergunta.
         if (performance.now() < opcoesLivresEm) return;
+        const antes = partida;
         partida = Jogo.responderNaPartida(partida, opcao);
+        if (partida === antes) return;
         atualizar();
+        som.tocar(partida.atual.acertou ? "acerto" : "erro");
+        if (Jogo.bonus(partida) > Jogo.bonus(antes)) som.tocar("bonus", Som.DEPOIS_DO_ACERTO);
       });
       opcoes.append(botao);
     }
@@ -206,6 +215,7 @@
 
     proxima.textContent = "Joga de novo";
     esperarSeMudou();
+    som.tocar(recorde.superou ? "recorde" : "fim");
   }
 
   // Escolha da categoria: a TV mostra os quatro desenhos e cada botão, o recorde.
@@ -238,6 +248,7 @@
     partida = Jogo.novaPartida(PERGUNTAS, Math.random, categoria, vistas.ler());
     mostrarPergunta();
     opcoesLivresEm = livreEm;
+    som.tocar("toque");
   }
 
   for (const botao of categorias) {
@@ -247,14 +258,34 @@
   aoTocarEmbaixo(pedirPista, () => {
     partida = Jogo.pedirPistaNaPartida(partida);
     atualizar();
+    som.tocar("pista");
   });
 
   aoTocarEmbaixo(proxima, () => {
-    if (partida.fim) return mostrarEscolha();
+    if (partida.fim) {
+      som.calar(); // interrompe a comemoração
+      mostrarEscolha();
+      som.tocar("toque");
+      return;
+    }
     partida = Jogo.avancar(partida);
-    if (partida.fim) mostrarFim();
-    else mostrarPergunta();
+    if (partida.fim) return mostrarFim(); // o fim tem os sons dele
+    mostrarPergunta();
+    som.tocar("toque");
   });
 
+  // O desenho do botão e o nome dele para o leitor de tela.
+  function mostrarSom() {
+    botaoSom.dataset.ligado = som.ligado() ? "sim" : "nao";
+    botaoSom.setAttribute("aria-label", som.ligado() ? "Silenciar" : "Ligar o som");
+  }
+  botaoSom.addEventListener("click", () => {
+    som.alternar();
+    mostrarSom();
+  });
+  // Cada toque retoma o áudio, caso o celular o tenha pausado.
+  document.addEventListener("click", som.acordar, true);
+
+  mostrarSom();
   mostrarEscolha();
 })();

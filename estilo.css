@@ -1,6 +1,6 @@
 /* O viciado em tela: um personagem com cabeça de TV mostra as pistas e reage
    à resposta. As opções ficam no controle remoto, embaixo.
-   O som e o acabamento final vêm na etapa 5. */
+   O silenciar fica na própria TV. */
 @font-face {
   font-family: "Caprasimo";
   src: url("visual/Caprasimo-Regular.ttf") format("truetype");
@@ -209,6 +209,57 @@ h1 {
 /* Com 3 pistas, a última fica centralizada embaixo. */
 #pistas[data-total="3"] span:last-child {
   grid-column: 1 / -1;
+}
+
+/* Silenciar: fica na TV, no lugar do botão giratório de cima. */
+#som {
+  position: absolute;
+  top: 18.2%;
+  left: 73.2%;
+  display: grid;
+  place-items: center;
+  width: 11%;
+  height: 11%;
+  min-height: 0;
+  padding: 0;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* Na reação a TV encolhe: a área de toque segue com pelo menos 44 pontos. */
+#som::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 54px);
+  height: max(100%, 54px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#som svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#som .caixa {
+  fill: currentColor;
+}
+
+#som .corte,
+#som[data-ligado="nao"] .ondas {
+  display: none;
+}
+
+#som[data-ligado="nao"] .corte {
+  display: inline;
 }
 
 /* Cada pista entra como uma TV antiga ligando. */

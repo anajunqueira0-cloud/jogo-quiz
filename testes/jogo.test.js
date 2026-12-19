@@ -4,6 +4,7 @@ const Jogo = require("../jogo.js");
 const PERGUNTAS = require("../perguntas.js");
 const Recorde = require("../recorde.js");
 const Vistas = require("../vistas.js");
+const Som = require("../som.js");
 
 const pergunta = PERGUNTAS[0];
 const errada = pergunta.outras[0];
@@ -437,4 +438,155 @@ test("cada categoria tem o seu recorde, e o antigo continua valendo", () => {
     "decifra-rapido.recorde.series",
     "decifra-rapido.recorde.tudo",
   ]);
+});
+
+// Som
+
+// Imita o áudio do navegador e anota cada nota marcada para tocar.
+function audioFalso(estado = "suspended") {
+  const audio = {
+    state: estado,
+    currentTime: 0,
+    destination: {},
+    retomadas: 0,
+    notas: [],
+    saidas: [],
+    resume() {
+      audio.retomadas++;
+      audio.state = "running";
+      return Promise.resolve();
+    },
+    createGain() {
+      const no = {
+        cortado: false,
+        gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+        connect(destino) {
+          if (destino === audio.destination) audio.saidas.push(no);
+        },
+        disconnect() {
+          no.cortado = true;
+        },
+      };
+      return no;
+    },
+    createOscillator() {
+      const nota = {
+        frequency: {
+          setValueAtTime(valor) {
+            nota.hertz = valor;
+          },
+        },
+        connect() {},
+        start(quando) {
+          nota.inicio = quando;
+          audio.notas.push(nota);
+        },
+        stop(quando) {
+          nota.fim = quando;
+        },
+      };
+      return nota;
+    },
+  };
+  return audio;
+}
+
+// Um som ligado a um celular e a um áudio de mentira.
+function somDeTeste(celular = armazem()) {
+  const audio = audioFalso();
+  let criados = 0;
+  const som = Som.criar(
+    () => celular,
+    () => {
+      criados++;
+      return audio;
+    }
+  );
+  return { som, audio, celular, criados: () => criados };
+}
+
+const CHAVE_DO_SOM = "decifra-rapido.som";
+const EFEITOS = ["pista", "acerto", "erro", "bonus", "recorde", "toque", "fim"];
+
+test("o jogo abre com som, e a escolha continua depois de fechar", () => {
+  const celular = armazem();
+  const { som } = somDeTeste(celular);
+  assert.equal(som.ligado(), true);
+  assert.equal(som.alternar(), false);
+  assert.deepEqual(celular.guardado, { [CHAVE_DO_SOM]: "desligado" });
+  const reaberto = somDeTeste(celular).som;
+  assert.equal(reaberto.ligado(), false);
+  assert.equal(reaberto.alternar(), true);
+  assert.equal(somDeTeste(celular).som.ligado(), true);
+});
+
+test("cada momento do jogo tem o seu som, curto", () => {
+  for (const efeito of EFEITOS) {
+    const { som, audio } = somDeTeste();
+    som.tocar(efeito);
+    assert.ok(audio.notas.length > 0, efeito);
+    assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1.4, efeito);
+  }
+  const { som, audio } = somDeTeste();
+  som.tocar("acerto");
+  assert.deepEqual(audio.notas.map((n) => n.hertz), [587, 740, 880, 1175]);
+});
+
+test("o som do bônus vem depois do som do acerto, sem embolar", () => {
+  const { som, audio } = somDeTeste();
+  som.tocar("acerto");
+  const fimDoAcerto = Math.max(...audio.notas.map((n) => n.fim));
+  const doAcerto = audio.notas.length;
+  som.tocar("bonus", Som.DEPOIS_DO_ACERTO);
+  assert.ok(audio.notas[doAcerto].inicio >= fimDoAcerto);
+});
+
+test("sem som, nada é criado nem toca", () => {
+  const { som, audio, criados } = somDeTeste(armazem({ [CHAVE_DO_SOM]: "desligado" }));
+  som.acordar();
+  for (const efeito of EFEITOS) som.tocar(efeito);
+  assert.equal(criados(), 0);
+  assert.equal(audio.notas.length, 0);
+});
+
+test("silenciar corta na hora, e religar dá um bipe", () => {
+  const { som, audio } = somDeTeste();
+  som.tocar("recorde");
+  const tocando = audio.notas.length;
+  som.alternar();
+  assert.equal(audio.saidas[0].cortado, true);
+  assert.equal(audio.notas.length, tocando);
+  som.alternar();
+  assert.equal(audio.notas.length, tocando + 1);
+  assert.equal(audio.saidas[1].cortado, false);
+});
+
+test("o áudio é retomado se o celular pausar, e refeito se fechar", () => {
+  const { som, audio, criados } = somDeTeste();
+  som.tocar("toque");
+  assert.equal(audio.retomadas, 1);
+  audio.state = "interrupted";
+  som.acordar();
+  assert.equal(audio.retomadas, 2);
+  audio.state = "closed";
+  som.tocar("toque");
+  assert.equal(criados(), 2);
+});
+
+test("se o celular não deixar tocar ou guardar, não dá erro", async () => {
+  const recusar = () => {
+    throw new Error("bloqueado");
+  };
+  const semAudio = Som.criar(recusar, recusar);
+  const semRetomar = Som.criar(recusar, () => ({ state: "suspended", resume: () => Promise.reject(new Error("não")) }));
+  const semGravar = somDeTeste({ getItem: () => null, setItem: recusar }).som;
+  for (const som of [semAudio, semRetomar, semGravar]) {
+    assert.equal(som.ligado(), true);
+    som.acordar();
+    som.tocar("acerto");
+    som.calar();
+    assert.equal(som.alternar(), false);
+    assert.equal(som.alternar(), true);
+  }
+  await new Promise((pronto) => setImmediate(pronto));
 });
