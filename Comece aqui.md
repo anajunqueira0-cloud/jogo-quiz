@@ -26,6 +26,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: a Ana viu o visual novo, ainda achou fraco e pediu o Opus. O Claude (Sonnet) parou de editar e passou o redesenho para uma sessão nova.
 - 18/12/2026, Claude (Opus): direção "O viciado em tela" aplicada no PR 2 (`index.html`, `estilo.css`, `tela.js` e a pasta `visual/`). As regras do jogo não mudaram. Conferido: 9 testes passando, partida jogada no Chrome em 5 tamanhos de tela e também com dois cliques, sem erro no console, revisor aprovou. Falta o teste num celular de verdade.
 - 18/12/2026, Claude (Opus): a pedido da Ana, cada emoji agora fica no centro da TV. O jogo mede o desenho do emoji na hora, porque a sobra em volta muda de um para outro e de celular para celular. Conferido nos 5 tamanhos de tela.
+- 18/12/2026: a Ana fez o merge do PR 2. A etapa 1 está na versão principal. O Claude registrou a entrega em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram por um PR só de documentos.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -36,6 +37,7 @@ Nada reservado.
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
+- Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
@@ -43,9 +45,10 @@ Nada reservado.
 - Regras da tripulação: `kit-tripulacao-claude-code/CLAUDE-tripulacao.md`
 
 ## Pendências [A DEFINIR]
+- Testar o jogo num celular de verdade.
 - Nome definitivo do app.
 - Tamanho do banco de perguntas (sugestão da IA: 50 por categoria, 150 no total).
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-O visual está aprovado. A Ana faz o merge do [PR 2](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/2). Depois do merge: `@agent-registro`, e então o plano da etapa 2 (a partida completa).
+Fazer o plano da etapa 2 (a partida completa: 10 perguntas, pontos e bônus da sequência) com o Opus, em conversa nova, e esperar a aprovação da Ana antes de construir. Ver também o cuidado com o toque duplo, anotado na Situação atual.
