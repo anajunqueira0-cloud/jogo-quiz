@@ -46,6 +46,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Opus), passagem: encerrada a conversa que criou o PRD, o diagrama e o plano da etapa 1. Nenhum arquivo do jogo reservado por ela. A etapa 4 segue na conversa "Construir a etapa 4 do Decifra rápido".
 - 19/12/2026, Claude (Sonnet, com o banco escrito por um ajudante no Opus): etapa 4 construída na branch `etapa-4-categorias` e aberta no [PR 8](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/8). São 150 perguntas, 50 por categoria; tela de escolha com o recorde no botão; "Joga de novo" volta para a escolha; sem repetir pergunta enquanto houver nova. Conferido: 40 testes passando; prova cega das perguntas (um ajudante sem as respostas acertou tudo, e as ambíguas foram reescritas e testadas de novo); 1854 checagens no Chrome em 5 tamanhos de tela, com dois cliques e sem o navegador deixar guardar, sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
 - Sobra conhecida da etapa 4: em celular estreito, "Tudo misturado" ocupa duas linhas no botão. Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
+- 19/12/2026: a Ana testou a etapa 4 no celular, por um link na rede de casa: "deu tudo certo". Falta o merge do PR 8.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -74,4 +75,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: testar a etapa 4 e fazer o merge do PR 8. Teste: jogar duas partidas de filmes sem ver pergunta repetida, ver o recorde no botão, jogar outra categoria e ver que o de filmes não mudou, fechar, abrir e conferir os recordes. Depois do merge: `@agent-registro` e o plano da etapa 5 (visual e som).
+Ana: fazer o merge do PR 8. Depois do merge: `@agent-registro` e o plano da etapa 5 (visual e som).
