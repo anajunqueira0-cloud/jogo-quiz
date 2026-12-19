@@ -2,6 +2,21 @@
 
 Só aprendizados reais. O mais novo fica no topo.
 
+## Etapa 3 (19/12/2026)
+
+**Teste no celular: use uma porta nova e proíba guardar a tela**
+- O celular mostrou a versão antiga. O servidor não recebeu nenhum pedido do aparelho.
+- O endereço (porta) era o mesmo de um teste anterior, servido sem instrução sobre guardar a tela. É provável que a tela antiga fosse do teste da etapa 2, mas isso não foi comprovado.
+- O que resolveu: porta nova e a instrução `Cache-Control: no-store`, que manda o navegador não guardar nada.
+- Atenção: o recorde fica preso ao endereço. Em porta nova, ele começa do zero.
+
+**Os testes das regras não leem a tela**
+- `node --test` não abre o `tela.js`. Um nome repetido lá passou nos 26 testes e só o navegador pegou.
+- Mexeu no `tela.js`? Abra o jogo no navegador antes de dar por pronto.
+
+**A trava barra até comando que só lê**
+- Qualquer comando com "git merge" no nome é barrado, como o `git merge-base`, que só consulta.
+
 ## Etapa 2 (19/12/2026)
 
 **Para nada mudar de tamanho, ponha o novo por cima do que já existe**

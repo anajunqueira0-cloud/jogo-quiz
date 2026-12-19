@@ -2,6 +2,33 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
+## 19/12/2026 · Etapa 3: o final da partida
+
+PR 6, na versão principal em 19/12/2026 (merge f34048a). A Ana testou no celular: título, pontos, "Novo recorde!" e a comemoração apareceram.
+
+**O que mudou**
+- O fim mostra o título no alto, os pontos na TV, o recorde na etiqueta e "Joga de novo".
+- O título depende dos pontos: de "Dormiu no trailer" a "Oscar de viciado em tela".
+- O recorde só muda quando a pontuação é maior. Empate não conta.
+- Recorde novo: aparece "Novo recorde!", a TV comemora e a etiqueta fica verde.
+- Sem recorde novo: aparece "Recorde para superar" com o número.
+- Ao chegar em 92, o máximo, a etiqueta já diz "Recorde máximo: 92".
+- O recorde fica guardado no celular. Só o número, e nada vai para a internet.
+- Se o navegador não deixar guardar, o jogo funciona igual e o recorde vale até fechar.
+- Arquivo novo: `recorde.js`, que lê e guarda o recorde.
+- Os testes passaram de 20 para 26.
+
+**Por quê**
+- O título engraçado e o recorde para superar fazem o jogador voltar.
+- A tela do fim usa só peças que já existiam, para o visual aprovado não mudar.
+
+**Conferido**
+- 26 testes, 963 checagens no Chrome e revisor aprovou.
+
+**Ainda não feito**
+- A Ana ainda não relatou o teste de fechar o jogo no celular, abrir de novo e ver o recorde.
+- O recorde é um só, o de tudo misturado. A escolha de categoria fica para a etapa 4.
+
 ## 19/12/2026 · Etapa 2: a partida completa
 
 PR 4, na versão principal em 19/12/2026 (merge d3b184a). A Ana testou e conferiu no celular: "tudo ok".
