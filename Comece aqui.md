@@ -13,6 +13,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: o emoji precisa ser grande e o design não pode ser fraco, já na etapa 1 (a etapa 5 continua para som e acabamento).
 - 18/12/2026: visual escolhido entre 3 direções: "O viciado em tela", o personagem com cabeça de TV que mostra as pistas e reage à resposta. Letra Caprasimo, gratuita, com download autorizado.
 - 18/12/2026: visual da etapa 1 aprovado pela Ana, com o jogo aberto.
+- 19/12/2026: na partida, o placar (pergunta, sequência e pontuação) ocupa a linha do nome do jogo, que passa a aparecer no fim. Depois da 10ª pergunta, a TV mostra os pontos e o botão "Joga de novo", até a etapa 3 completar essa tela.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -27,18 +28,25 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026, Claude (Opus): direção "O viciado em tela" aplicada no PR 2 (`index.html`, `estilo.css`, `tela.js` e a pasta `visual/`). As regras do jogo não mudaram. Conferido: 9 testes passando, partida jogada no Chrome em 5 tamanhos de tela e também com dois cliques, sem erro no console, revisor aprovou. Falta o teste num celular de verdade.
 - 18/12/2026, Claude (Opus): a pedido da Ana, cada emoji agora fica no centro da TV. O jogo mede o desenho do emoji na hora, porque a sobra em volta muda de um para outro e de celular para celular. Conferido nos 5 tamanhos de tela.
 - 18/12/2026: a Ana fez o merge do PR 2. A etapa 1 está na versão principal. O Claude registrou a entrega em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram por um PR só de documentos.
+- 19/12/2026: a Ana fez o merge do PR 3 (só documentos).
+- 19/12/2026, Claude (Opus): plano da etapa 2 aprovado pela Ana e salvo em `docs/planos/etapa-2-partida-completa.md`, na branch `etapa-2-partida-completa`. Nada do jogo mudou ainda. O placar foi medido num rascunho em 5 tamanhos de tela e cabe.
+- 19/12/2026, Claude (Opus), passagem: sessão do redesenho encerrada, sem nada solto. Branch igual à do GitHub, conferida. A construção da etapa 2 não começou.
+- 19/12/2026, Claude (Sonnet): etapa 2 construída na branch `etapa-2-partida-completa`, com PR aberto. São 10 perguntas sorteadas, placar no topo, bônus da sequência, "Próxima", proteção do toque duplo e fim com os pontos na TV. Conferido: 20 testes passando; partida jogada no Chrome em 5 tamanhos de tela e com dois cliques, sem erro no console e com a TV do mesmo tamanho de antes; revisor aprovou. No fim da revisão, o placar ganhou folga em tela estreita. Sobra conhecida: a lua sozinha fica 3 pontos de tela fora do centro da TV. Aguarda o teste e o merge da Ana.
+- Depois do merge: chamar o `registro`, que também atualiza `docs/tutoriais/como-jogar.md` (ainda fala em "Tentar outra").
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado.
+Nada reservado. A etapa 2 espera o teste da Ana no PR.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
+- Plano da etapa 2: `docs/planos/etapa-2-partida-completa.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
+- Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
 - Exemplo de PRD preenchido: `PRD-exemplo-jogo.md`
@@ -51,4 +59,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Fazer o plano da etapa 2 (a partida completa: 10 perguntas, pontos e bônus da sequência) com o Opus, em conversa nova, e esperar a aprovação da Ana antes de construir. Ver também o cuidado com o toque duplo, anotado na Situação atual.
+A Ana testa a etapa 2 (abrir `index.html` com dois cliques, acertar 3 seguidas e ver o "×2", errar a próxima e ver a sequência voltar a 0 com os pontos mantidos) e faz o merge do PR. Depois, o `registro`.

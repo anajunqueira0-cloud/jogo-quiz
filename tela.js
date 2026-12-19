@@ -6,25 +6,34 @@
     series: "Que série é essa?",
   };
 
+  // Tempo em que o botão de baixo ignora toques, para o toque duplo não passar.
+  const ESPERA_MS = 600;
+
   const jogo = document.getElementById("jogo");
+  const numero = document.getElementById("numero");
+  const sequencia = document.getElementById("sequencia");
+  const pontuacao = document.getElementById("pontuacao");
   const chamada = document.getElementById("chamada");
   const pistas = document.getElementById("pistas");
   const situacao = document.getElementById("situacao");
   const medidor = document.getElementById("medidor");
   const opcoes = document.getElementById("opcoes");
   const pedirPista = document.getElementById("pedir-pista");
-  const tentarOutra = document.getElementById("tentar-outra");
+  const custo = pedirPista.querySelector("small");
+  const proxima = document.getElementById("proxima");
 
-  let indice = 0;
-  let estado;
+  let partida;
+  let botaoDeBaixo; // o que o botão de baixo está mostrando
+  let livreEm = 0;
 
   function pontosEmTexto(pontos) {
     return pontos === 1 ? "1 ponto" : pontos + " pontos";
   }
 
   function mensagem() {
-    if (!Jogo.respondida(estado)) return "Vale " + pontosEmTexto(Jogo.pontosPossiveis(estado));
-    if (estado.acertou) return "Acertou! Valeu " + pontosEmTexto(estado.pontos) + ".";
+    const estado = partida.atual;
+    if (!Jogo.respondida(estado)) return "Vale " + pontosEmTexto(Jogo.valendo(partida));
+    if (estado.acertou) return "Acertou! Valeu " + pontosEmTexto(partida.ganhos) + ".";
     return "Errou. 0 ponto. A resposta certa é " + estado.pergunta.resposta + ".";
   }
 
@@ -51,7 +60,7 @@
   }
 
   function mostrarPergunta() {
-    estado = Jogo.novaPergunta(PERGUNTAS[indice]);
+    const estado = partida.atual;
     chamada.textContent = CHAMADAS[estado.pergunta.categoria];
     pistas.textContent = "";
     opcoes.textContent = "";
@@ -62,7 +71,7 @@
       botao.textContent = opcao;
       botao.dataset.opcao = opcao;
       botao.addEventListener("click", () => {
-        estado = Jogo.responder(estado, opcao);
+        partida = Jogo.responderNaPartida(partida, opcao);
         atualizar();
       });
       opcoes.append(botao);
@@ -70,8 +79,32 @@
     atualizar();
   }
 
+  function mostrarPlacar() {
+    const bonus = Jogo.bonus(partida);
+    numero.textContent = partida.posicao + 1 + " de " + partida.perguntas.length;
+    sequencia.textContent = "Sequência " + partida.sequencia + (bonus > 1 ? " ×" + bonus : "");
+    sequencia.classList.toggle("ativo", bonus > 1);
+    pontuacao.textContent = pontosEmTexto(partida.pontuacao);
+  }
+
+  // Sempre que o botão de baixo muda de função ou mostra uma pista, ele espera.
+  // Não usa "disabled", para não piscar nem mudar de cor.
+  function esperarSeMudou() {
+    const agora = [partida.fim, partida.posicao, partida.atual.pistasNaTela, Jogo.respondida(partida.atual)].join();
+    if (botaoDeBaixo !== undefined && agora !== botaoDeBaixo) livreEm = performance.now() + ESPERA_MS;
+    botaoDeBaixo = agora;
+  }
+
+  function aoTocarEmbaixo(botao, fazer) {
+    botao.addEventListener("click", () => {
+      if (performance.now() >= livreEm) fazer();
+    });
+  }
+
   function atualizar() {
+    const estado = partida.atual;
     const acabou = Jogo.respondida(estado);
+    jogo.dataset.tela = "partida";
 
     // Só entram as pistas que faltam, para a animação tocar apenas na nova.
     const visiveis = Jogo.pistasVisiveis(estado);
@@ -106,20 +139,51 @@
       }
     }
 
+    mostrarPlacar();
     pedirPista.hidden = !Jogo.podePedirPista(estado);
-    tentarOutra.hidden = !acabou;
+    custo.textContent = "custa " + pontosEmTexto(Jogo.custoDaPista(partida));
+    proxima.textContent = Jogo.ultimaPergunta(partida) ? "Ver pontuação" : "Próxima";
+    proxima.hidden = !acabou;
+    esperarSeMudou();
   }
 
-  pedirPista.addEventListener("click", () => {
-    estado = Jogo.pedirPista(estado);
+  // Fim da partida: a TV mostra os pontos. Título e recorde entram na etapa 3.
+  function mostrarFim() {
+    jogo.dataset.tela = "fim";
+    jogo.dataset.reacao = "nenhuma";
+    chamada.textContent = "Fim da partida";
+
+    const total = document.createElement("strong");
+    total.textContent = partida.pontuacao;
+    const palavra = document.createElement("small");
+    palavra.textContent = partida.pontuacao === 1 ? "ponto" : "pontos";
+    const resultado = document.createElement("span");
+    resultado.append(total, " ", palavra);
+
+    delete pistas.dataset.total;
+    pistas.textContent = "";
+    pistas.append(resultado);
+
+    proxima.textContent = "Joga de novo";
+    esperarSeMudou();
+  }
+
+  function comecar() {
+    partida = Jogo.novaPartida(PERGUNTAS);
+    mostrarPergunta();
+  }
+
+  aoTocarEmbaixo(pedirPista, () => {
+    partida = Jogo.pedirPistaNaPartida(partida);
     atualizar();
   });
 
-  // Provisório: sai na etapa 2.
-  tentarOutra.addEventListener("click", () => {
-    indice = (indice + 1) % PERGUNTAS.length;
-    mostrarPergunta();
+  aoTocarEmbaixo(proxima, () => {
+    if (partida.fim) return comecar();
+    partida = Jogo.avancar(partida);
+    if (partida.fim) mostrarFim();
+    else mostrarPergunta();
   });
 
-  mostrarPergunta();
+  comecar();
 })();

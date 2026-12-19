@@ -60,9 +60,42 @@ header {
   padding: 14px 12px 0;
 }
 
+#topo {
+  position: relative;
+}
+
+/* Na partida o nome some da vista, mas continua para o leitor de tela. */
 h1 {
   font-size: 0.95rem;
   font-weight: 400;
+  opacity: 0;
+}
+
+/* Placar: pergunta, sequência e pontuação, na linha do nome. */
+#andamento {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 4px;
+  /* Em tela estreita ou com letra ampliada, encolhe para os três caberem. */
+  font-size: min(0.95rem, 4.6vw);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#sequencia {
+  padding: 1px 8px 2px;
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+/* Com bônus, a sequência ganha destaque. */
+#sequencia.ativo {
+  background: var(--tinta);
+  color: var(--creme);
 }
 
 #chamada {
@@ -319,7 +352,7 @@ button:disabled {
 }
 
 #pedir-pista,
-#tentar-outra {
+#proxima {
   min-height: 56px;
   background: var(--vermelho);
   box-shadow: inset 0 -6px 0 var(--vermelho-baixo);
@@ -328,7 +361,7 @@ button:disabled {
 }
 
 #pedir-pista:active,
-#tentar-outra:active {
+#proxima:active {
   box-shadow: inset 0 -2px 0 var(--vermelho-baixo);
 }
 
@@ -360,6 +393,50 @@ button:disabled {
     padding-inline: 14px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
+}
+
+/* Fim da partida: volta o nome, saem o placar e as opções, a TV mostra os pontos. */
+#jogo[data-tela="fim"] h1 {
+  opacity: 1;
+}
+
+#jogo[data-tela="fim"] #andamento,
+#jogo[data-tela="fim"] #placar,
+#jogo[data-tela="fim"] #opcoes {
+  display: none;
+}
+
+#jogo[data-tela="fim"] #controle {
+  padding-top: 12px;
+}
+
+#jogo[data-tela="fim"] #acao {
+  margin-top: 0;
+}
+
+/* Sem as opções sobra altura: a TV fica no meio. */
+#jogo[data-tela="fim"] #personagem {
+  top: max(0px, calc(50% - var(--lado) * 0.48));
+}
+
+#jogo[data-tela="fim"] #pistas {
+  grid-template-columns: auto;
+  font-family: inherit;
+  line-height: 1;
+}
+
+#pistas strong,
+#pistas small {
+  display: block;
+  font-weight: 400;
+}
+
+#pistas strong {
+  font-size: calc(var(--lado) * 0.2);
+}
+
+#pistas small {
+  font-size: calc(var(--lado) * 0.07);
 }
 
 /* Celular: o sofá não passa da tela e o controle encosta embaixo. */
