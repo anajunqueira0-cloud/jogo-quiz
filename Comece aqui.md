@@ -18,7 +18,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: a tela de escolha mostra o recorde no botão de cada categoria.
 - 19/12/2026: som de videogame antigo, escolhido entre 3 estilos que a Ana ouviu. O jogo já abre com som.
 - 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
-- 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos entra na construção da etapa 5. Até lá, o jogo mostra "Decifra rápido".
+- 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos foi feita na etapa 5. As chaves guardadas no celular continuam `decifra-rapido.*`, para os recordes não se perderem.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -57,10 +57,12 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Opus): plano da etapa 5 escrito em `docs/planos/etapa-5-visual-e-som.md`, aguardando a aprovação da Ana. O visual foi testado num rascunho fora do projeto, em 375 x 812 e 320 x 568. Nada do jogo mudou. Sem commit: o plano, a imagem aprovada e este arquivo, na branch `registro-etapa-4`.
 - 19/12/2026, Claude (Opus), passagem: conversa do plano da etapa 5 encerrada. Nenhum arquivo do jogo reservado. Falta a Ana aprovar o plano. Sem commit: `Comece aqui.md`, `docs/planos/etapa-5-visual-e-som.md` e `docs/planos/etapa-5-visual-aprovado.webp`.
 - 19/12/2026: a Ana aprovou o plano da etapa 5. A construção vai para uma conversa nova, no Sonnet.
+- 19/12/2026, Claude (Sonnet): etapa 5 construída na branch `etapa-5-visual-e-som`, a partir do plano aprovado. Som de videogame criado no próprio celular (`som.js`), silenciar na TV, abertura e fim como na imagem, contagem dos pontos, chuva de pipoca, pulso do bônus, sorteio das já vistas e nome "Sem spoiler". Conferido: 50 testes passando; 3242 checagens no Chrome em 5 tamanhos de tela e com dois cliques, sem erro no console; o revisor pediu correções, elas foram feitas e ele aprovou. Ninguém ouviu os sons e nada foi testado em celular de verdade.
+- Escolhas feitas na construção, para a Ana saber: no fim, o "Joga de novo" ignora toques por 0,4 s (antes 0,6 s), para funcionar durante a contagem, que dura 0,9 s. O bônus que sobe na última pergunta ainda toca, porque o placar mostra o aumento.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-- 19/12/2026, Claude (Sonnet): construção da etapa 5, na branch `etapa-5-visual-e-som`. Reservados: os arquivos do jogo e os documentos citados no plano.
+Nada em andamento. Nenhum arquivo reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
@@ -72,6 +74,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Plano da etapa 4: `docs/planos/etapa-4-categorias.md`
 - Plano da etapa 5: `docs/planos/etapa-5-visual-e-som.md`, com a imagem aprovada em `docs/planos/etapa-5-visual-aprovado.webp`
 - Rascunhos da etapa 5 (sons de teste, telas e nomes), fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_523c1371-902e-4fa6-b5b8-5a28d675845c`
+- Roteiro da etapa 5, que confere som, telas e movimento no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_fd8d07de-a94e-4c98-924d-3cb0243e9c86\conferir-etapa-5.cjs`. Substitui o da etapa 4. Recebe em `ANTES` uma pasta com a versão anterior.
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
@@ -86,4 +89,4 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Claude (Sonnet): construir a etapa 5, na conversa "Construir a etapa 5 do Sem spoiler". Se ela não estiver aberta, a Ana abre uma nova no Sonnet e cola: "Leia `Comece aqui.md`, `AGENTS.md`, `docs/PRD.md` e `docs/planos/etapa-5-visual-e-som.md`, confira a branch com `git status` e construa a etapa 5. O plano foi aprovado pela Ana. Leve os arquivos sem commit para a branch nova `etapa-5-visual-e-som`, criada a partir de `origin/main`."
+Ana: testar a etapa 5 no celular e, se gostar, fazer o merge do PR. O teste: jogar uma partida inteira com uma mão só; ouvir pista, acerto, erro e o fim; silenciar no meio, fechar, abrir e ver que continua em silêncio; bater um recorde e ver a pipoca. Se não sair som, conferir o volume e, no iPhone, a chave de silencioso. Se um som não agradar, o ajuste vai para o Opus. Depois do merge, Claude: `@agent-registro`.
