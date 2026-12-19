@@ -37,6 +37,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Sonnet): plano da etapa 3 aprovado pela Ana e salvo em `docs/planos/etapa-3-o-final.md`. Nada do jogo tinha mudado ainda.
 - 19/12/2026: a Ana fez o merge do PR 5 (registro da etapa 2).
 - 19/12/2026, Claude (Sonnet): etapa 3 construída na branch `etapa-3-o-final`, com PR aberto. O fim mostra pontos, título, recorde e "Joga de novo"; o recorde fica guardado no celular e a TV comemora quando é novo. Ao chegar em 92, a etiqueta já diz "Recorde máximo: 92". Conferido: 26 testes passando; partidas jogadas no Chrome em 5 tamanhos de tela e com dois cliques, também com o navegador sem deixar guardar, 963 checagens sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
+- 19/12/2026: a Ana fez o merge do PR 6 e testou no celular: título, pontos, "Novo recorde!" e a comemoração apareceram. A etapa 3 está na versão principal. Ainda não relatou o teste de fechar, abrir de novo e ver o recorde.
+- 19/12/2026, Claude (Sonnet): etapa 3 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), na branch `registro-etapa-3`, ainda sem PR.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -64,4 +66,4 @@ Nada reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: testar a etapa 3 e aprovar o merge do PR. Teste: jogar até o fim e ver o título e o "Novo recorde!"; fechar o navegador, abrir de novo, errar de propósito e ver "Recorde para superar". Depois do merge, registrar a entrega com o `@agent-registro`.
+Ana: liberar o PR do registro da etapa 3. Depois, planejar a etapa 4 (categorias e banco de perguntas) com o Opus, em conversa nova, porque pede decisões.
