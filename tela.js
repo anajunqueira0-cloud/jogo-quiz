@@ -237,7 +237,7 @@
 
     for (const botao of categorias) {
       const recorde = recordes[botao.dataset.categoria].ler();
-      botao.querySelector("small").textContent = recorde ? "· " + recorde : "";
+      botao.querySelector("small").textContent = recorde ? "recorde " + recorde : "";
       botao.setAttribute("aria-label", botao.firstChild.textContent.trim() + (recorde ? ", recorde " + recorde : ""));
     }
     esperarSeMudou();
