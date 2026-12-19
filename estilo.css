@@ -345,6 +345,17 @@ button:disabled {
   line-height: 0; /* não deixa o botão crescer */
 }
 
+/* Os botões de categoria só aparecem na tela de escolha. */
+#categorias {
+  display: none;
+  gap: 8px;
+}
+
+#categorias small {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
 /* Espaço reservado: a lista de opções não se mexe quando o botão some. */
 #acao {
   min-height: 56px;
@@ -376,7 +387,8 @@ button:disabled {
     padding-top: 8px;
   }
 
-  #opcoes {
+  #opcoes,
+  #categorias {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -384,7 +396,8 @@ button:disabled {
     grid-column: 1 / -1;
   }
 
-  .opcao {
+  .opcao,
+  #categorias button {
     padding-inline: 6px;
     font-size: 1.02rem;
   }
@@ -393,6 +406,26 @@ button:disabled {
     padding-inline: 14px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
+}
+
+/* Escolha da categoria: nome do jogo, a TV com os quatro desenhos e os botões. */
+#jogo[data-tela="escolha"] h1 {
+  opacity: 1;
+}
+
+#jogo[data-tela="escolha"] #andamento,
+#jogo[data-tela="escolha"] #placar,
+#jogo[data-tela="escolha"] #opcoes,
+#jogo[data-tela="escolha"] #acao {
+  display: none;
+}
+
+#jogo[data-tela="escolha"] #categorias {
+  display: grid;
+}
+
+#jogo[data-tela="escolha"] #controle {
+  padding-top: 18px;
 }
 
 /* Fim da partida: volta o nome, saem o placar e as opções, a TV mostra os pontos.
@@ -416,6 +449,7 @@ button:disabled {
 }
 
 /* Sem as opções sobra altura: a TV fica no meio. */
+#jogo[data-tela="escolha"] #personagem,
 #jogo[data-tela="fim"] #personagem {
   top: max(0px, calc(50% - var(--lado) * 0.48));
 }

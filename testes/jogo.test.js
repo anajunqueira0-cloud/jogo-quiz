@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const Jogo = require("../jogo.js");
 const PERGUNTAS = require("../perguntas.js");
 const Recorde = require("../recorde.js");
+const Vistas = require("../vistas.js");
 
 const pergunta = PERGUNTAS[0];
 const errada = pergunta.outras[0];
@@ -106,9 +107,56 @@ test("a partida tem 10 perguntas diferentes, em ordem sorteada", () => {
   assert.deepEqual(PERGUNTAS, banco);
 });
 
-test("as perguntas de teste são 4 filmes, 3 jogos e 3 séries", () => {
+// Banco de perguntas
+
+const nomes = (p) => [p.resposta, ...p.outras];
+
+test("o banco tem 50 perguntas por categoria", () => {
   const total = (categoria) => PERGUNTAS.filter((p) => p.categoria === categoria).length;
-  assert.deepEqual([total("filmes"), total("jogos"), total("series")], [4, 3, 3]);
+  assert.deepEqual([total("filmes"), total("jogos"), total("series")], [50, 50, 50]);
+  assert.equal(PERGUNTAS.length, 150);
+});
+
+test("nenhuma resposta se repete no banco inteiro", () => {
+  const vistas = new Set();
+  for (const { resposta } of PERGUNTAS) {
+    assert.ok(!vistas.has(resposta.toLowerCase()), resposta);
+    vistas.add(resposta.toLowerCase());
+  }
+});
+
+test("os nomes são curtos o bastante para o botão do celular", () => {
+  for (const nome of PERGUNTAS.flatMap(nomes)) {
+    assert.ok(nome.length <= 28, nome);
+    assert.ok(nome.split(" ").every((palavra) => palavra.length <= 13), nome);
+  }
+});
+
+// Emojis criados de 2019 em diante: em celular antigo viram quadrado.
+const EMOJI_NOVO =
+  /[\u{1F6D5}-\u{1F6DF}\u{1F6FA}-\u{1F6FF}\u{1F7E0}-\u{1F7FF}\u{1F90D}-\u{1F90F}\u{1F93F}\u{1F971}\u{1F972}\u{1F977}-\u{1F979}\u{1F97B}\u{1F9A3}\u{1F9A4}\u{1F9A5}-\u{1F9AF}\u{1F9BA}-\u{1F9BF}\u{1F9C3}-\u{1F9CF}\u{1FA00}-\u{1FAFF}]/u;
+
+// Um desenho só, sem bandeira, tom de pele, tecla ou emoji composto. Os que
+// nascem como texto precisam do seletor de emoji (U+FE0F).
+function emojiSimples(pista) {
+  const [sinal, seletor, ...resto] = [...pista];
+  if (resto.length || !/\p{Extended_Pictographic}/u.test(sinal) || EMOJI_NOVO.test(sinal)) return false;
+  if (seletor !== undefined) return seletor === "\uFE0F";
+  return /\p{Emoji_Presentation}/u.test(sinal);
+}
+
+test("as pistas são emojis simples e antigos, sem repetir na pergunta", () => {
+  for (const { resposta, pistas } of PERGUNTAS) {
+    assert.equal(new Set(pistas).size, 4, resposta);
+    for (const pista of pistas) assert.ok(emojiSimples(pista), resposta + ": " + pista);
+  }
+});
+
+test("a regra de emoji recusa bandeira, composto, novo e sem seletor", () => {
+  for (const ruim of ["🇧🇷", "👨‍👩‍👧", "👍🏽", "1️⃣", "🪐", "🧋", "🕷", "🏴‍☠️", "a"]) {
+    assert.equal(emojiSimples(ruim), false, ruim);
+  }
+  for (const bom of ["🕷️", "☂️", "⚡", "🦖", "👪"]) assert.equal(emojiSimples(bom), true, bom);
 });
 
 test("10 acertos sem pista somam 92", () => {
@@ -265,4 +313,128 @@ test("se o navegador não deixar guardar, o recorde vale até fechar", () => {
     recorde.guardar(40);
     assert.equal(recorde.ler(), 40);
   }
+});
+
+// Sorteio por categoria, sem repetir
+
+// Sorteio repetível, para o teste dar sempre o mesmo resultado.
+function sorteio(semente = 1) {
+  return () => (semente = (semente * 48271) % 2147483647) / 2147483647;
+}
+
+// Joga partidas seguidas, marcando como vista cada pergunta que apareceu.
+function partidasSeguidas(categoria, quantas) {
+  const celular = armazem();
+  const vistas = Vistas.criar(() => celular);
+  const sortear = sorteio();
+  const partidas = [];
+  for (let i = 0; i < quantas; i++) {
+    const { perguntas } = Jogo.novaPartida(PERGUNTAS, sortear, categoria, vistas.ler());
+    for (const p of perguntas) vistas.marcar(p.resposta);
+    partidas.push(perguntas);
+  }
+  return partidas;
+}
+
+const respostas = (perguntas) => perguntas.map((p) => p.resposta);
+
+test("a partida de uma categoria só tem perguntas dela", () => {
+  for (const categoria of ["filmes", "jogos", "series"]) {
+    for (const perguntas of partidasSeguidas(categoria, 5)) {
+      assert.equal(perguntas.length, 10);
+      assert.ok(perguntas.every((p) => p.categoria === categoria), categoria);
+    }
+  }
+});
+
+test("5 partidas por categoria e 15 em tudo misturado sem repetir", () => {
+  for (const [categoria, quantas] of [["filmes", 5], ["jogos", 5], ["series", 5], ["tudo", 15]]) {
+    const todas = partidasSeguidas(categoria, quantas).flatMap(respostas);
+    assert.equal(new Set(todas).size, quantas * 10, categoria);
+  }
+});
+
+test("sem perguntas novas, volta a partida vista há mais tempo, sem repetir dentro dela", () => {
+  const partidas = partidasSeguidas("filmes", 7);
+  assert.deepEqual(respostas(partidas[5]), respostas(partidas[0]));
+  assert.deepEqual(respostas(partidas[6]), respostas(partidas[1]));
+});
+
+test("com poucas novas, elas vêm na frente e o resto é o mais antigo", () => {
+  const filmes = respostas(PERGUNTAS.filter((p) => p.categoria === "filmes"));
+  const vistas = filmes.slice(0, 46).reverse();
+  const escolhidas = respostas(Jogo.escolherPerguntas(PERGUNTAS, "filmes", vistas, sorteio()));
+  assert.deepEqual(escolhidas.slice(0, 4).sort(), filmes.slice(46).sort());
+  assert.deepEqual(escolhidas.slice(4), vistas.slice(0, 6));
+});
+
+test("o que foi visto em filmes também conta em tudo misturado", () => {
+  const [filmes] = partidasSeguidas("filmes", 1);
+  const escolhidas = Jogo.escolherPerguntas(PERGUNTAS, "tudo", respostas(filmes), () => 0);
+  assert.ok(escolhidas.every((p) => !respostas(filmes).includes(p.resposta)));
+});
+
+// Perguntas vistas
+
+test("as vistas continuam ao abrir de novo, sem nome repetido e da antiga à recente", () => {
+  const celular = armazem();
+  const vistas = Vistas.criar(() => celular);
+  assert.deepEqual(vistas.ler(), []);
+  for (const resposta of ["Shrek", "Frozen", "Shrek"]) vistas.marcar(resposta);
+  assert.deepEqual(celular.guardado, { "decifra-rapido.vistas": '["Frozen","Shrek"]' });
+  assert.deepEqual(Vistas.criar(() => celular).ler(), ["Frozen", "Shrek"]);
+});
+
+test("duas abas abertas não apagam as vistas uma da outra", () => {
+  const celular = armazem();
+  const uma = Vistas.criar(() => celular);
+  const outra = Vistas.criar(() => celular);
+  uma.marcar("Shrek");
+  outra.marcar("Frozen");
+  uma.marcar("Duna");
+  assert.deepEqual(outra.ler(), ["Shrek", "Frozen", "Duna"]);
+});
+
+test("lista de vistas estragada vale como vazia", () => {
+  for (const valor of ["", "abc", "{}", "12", "null", '"Shrek"']) {
+    const celular = armazem({ "decifra-rapido.vistas": valor });
+    assert.deepEqual(Vistas.criar(() => celular).ler(), [], `"${valor}"`);
+  }
+  const celular = armazem({ "decifra-rapido.vistas": '[1,null,"Shrek"]' });
+  assert.deepEqual(Vistas.criar(() => celular).ler(), ["Shrek"]);
+});
+
+test("se o navegador não deixar guardar, as vistas valem até fechar", () => {
+  const recusar = () => {
+    throw new Error("bloqueado");
+  };
+  const semAcesso = Vistas.criar(recusar);
+  const semGravar = Vistas.criar(() => ({ getItem: () => null, setItem: recusar }));
+  for (const vistas of [semAcesso, semGravar]) {
+    vistas.marcar("Shrek");
+    vistas.marcar("Frozen");
+    assert.deepEqual(vistas.ler(), ["Shrek", "Frozen"]);
+  }
+});
+
+// Um recorde por categoria
+
+test("cada categoria tem o seu recorde, e o antigo continua valendo", () => {
+  const celular = armazem({ [CHAVE]: "70" });
+  const de = (categoria) => Recorde.criar(() => celular, Jogo.PONTUACAO_MAXIMA, categoria);
+  assert.equal(de("tudo").ler(), 70);
+  assert.equal(de("filmes").ler(), 0);
+  de("filmes").guardar(40);
+  de("jogos").guardar(56);
+  de("series").guardar(12);
+  assert.deepEqual(
+    ["filmes", "jogos", "series", "tudo"].map((c) => de(c).ler()),
+    [40, 56, 12, 70]
+  );
+  assert.deepEqual(Object.keys(celular.guardado).sort(), [
+    "decifra-rapido.recorde.filmes",
+    "decifra-rapido.recorde.jogos",
+    "decifra-rapido.recorde.series",
+    "decifra-rapido.recorde.tudo",
+  ]);
 });

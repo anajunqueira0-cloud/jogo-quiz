@@ -14,6 +14,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 18/12/2026: visual escolhido entre 3 direções: "O viciado em tela", o personagem com cabeça de TV que mostra as pistas e reage à resposta. Letra Caprasimo, gratuita, com download autorizado.
 - 18/12/2026: visual da etapa 1 aprovado pela Ana, com o jogo aberto.
 - 19/12/2026: na partida, o placar (pergunta, sequência e pontuação) ocupa a linha do nome do jogo, que passa a aparecer no fim. Depois da 10ª pergunta, a TV mostra os pontos e o botão "Joga de novo", até a etapa 3 completar essa tela.
+- 19/12/2026: banco da etapa 4 com 150 perguntas, 50 por categoria.
+- 19/12/2026: a tela de escolha mostra o recorde no botão de cada categoria.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -39,6 +41,12 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026, Claude (Sonnet): etapa 3 construída na branch `etapa-3-o-final`, com PR aberto. O fim mostra pontos, título, recorde e "Joga de novo"; o recorde fica guardado no celular e a TV comemora quando é novo. Ao chegar em 92, a etiqueta já diz "Recorde máximo: 92". Conferido: 26 testes passando; partidas jogadas no Chrome em 5 tamanhos de tela e com dois cliques, também com o navegador sem deixar guardar, 963 checagens sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
 - 19/12/2026: a Ana fez o merge do PR 6 e testou no celular: título, pontos, "Novo recorde!" e a comemoração apareceram. A etapa 3 está na versão principal. Ainda não relatou o teste de fechar, abrir de novo e ver o recorde.
 - 19/12/2026, Claude (Sonnet): etapa 3 registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho), que entram pelo [PR 7](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/7), só de documentos.
+- 19/12/2026, Claude (Sonnet): plano da etapa 4 aprovado pela Ana e salvo em `docs/planos/etapa-4-categorias.md`, na branch `etapa-4-categorias`, criada a partir de `registro-etapa-3` porque o PR 7 ainda não tinha merge. O plano está sem commit: entra no primeiro da construção. Nada do jogo mudou.
+- 19/12/2026: a Ana fez o merge do PR 7 (registro da etapa 3). Não há PR aberto.
+- 19/12/2026, Claude (Opus), passagem: encerrada a conversa que criou o PRD, o diagrama e o plano da etapa 1. Nenhum arquivo do jogo reservado por ela. A etapa 4 segue na conversa "Construir a etapa 4 do Decifra rápido".
+- 19/12/2026, Claude (Sonnet, com o banco escrito por um ajudante no Opus): etapa 4 construída na branch `etapa-4-categorias` e aberta no [PR 8](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/8). São 150 perguntas, 50 por categoria; tela de escolha com o recorde no botão; "Joga de novo" volta para a escolha; sem repetir pergunta enquanto houver nova. Conferido: 40 testes passando; prova cega das perguntas (um ajudante sem as respostas acertou tudo, e as ambíguas foram reescritas e testadas de novo); 1854 checagens no Chrome em 5 tamanhos de tela, com dois cliques e sem o navegador deixar guardar, sem falha; revisor aprovou. Aguarda o teste e o merge da Ana. Falta ver num celular de verdade.
+- Sobra conhecida da etapa 4: em celular estreito, "Tudo misturado" ocupa duas linhas no botão. Depois de ver todas as perguntas de uma categoria, as partidas voltam na mesma ordem.
+- 19/12/2026: a Ana testou a etapa 4 no celular, por um link na rede de casa: "deu tudo certo". Falta o merge do PR 8.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -51,10 +59,12 @@ Nada reservado.
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
 - Plano da etapa 2: `docs/planos/etapa-2-partida-completa.md`
 - Plano da etapa 3: `docs/planos/etapa-3-o-final.md`
+- Plano da etapa 4: `docs/planos/etapa-4-categorias.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
 - Roteiro que confere o fim da partida e o recorde no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_4f14d67c-e70a-402a-9be3-1b22f68fda80\conferir-etapa-3.cjs`. Para comparar a tela da partida, recebe em `ANTES` uma pasta com a versão anterior.
+- Roteiro que confere a escolha de categoria, os recordes e o que cabe na tela, no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_f063995a-c88d-43fc-8ffe-f52d0560f76c\conferir-etapa-4.cjs`. Substitui os das etapas 2 e 3, que esperam o jogo abrir direto na pergunta. Recebe em `ANTES` uma pasta com a versão anterior.
 - Original do curso: `C:\Users\Ana Junqueira\Meu Drive\05 RECURSOS\Cursos\Hangar Dev\JOGO-QUIZ`
 - Skill do PRD: `.claude/skills/criar-prd` (Claude) e `.agents/skills/criar-prd` (Codex)
 - Exemplo de PRD preenchido: `PRD-exemplo-jogo.md`
@@ -62,8 +72,7 @@ Nada reservado.
 
 ## Pendências [A DEFINIR]
 - Nome definitivo do app.
-- Tamanho do banco de perguntas (sugestão da IA: 50 por categoria, 150 no total).
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: aprovar o merge do PR 7. Depois, planejar a etapa 4 (categorias e banco de perguntas) com o Opus, em conversa nova, porque pede decisões.
+Ana: fazer o merge do PR 8. Depois do merge: `@agent-registro` e o plano da etapa 5 (visual e som).
