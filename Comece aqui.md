@@ -34,7 +34,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
-Nada reservado. A branch `etapa-2-partida-completa` está pronta para a construção.
+19/12/2026, Claude (Sonnet): construção da etapa 2 na branch `etapa-2-partida-completa`. Reservados `jogo.js`, `perguntas.js`, `testes/jogo.test.js`, `index.html`, `tela.js`, `estilo.css` e este registro.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz

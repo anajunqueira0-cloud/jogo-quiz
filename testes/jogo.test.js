@@ -76,3 +76,121 @@ test("embaralhar muda a ordem sem alterar a lista original", () => {
   assert.notDeepEqual(embaralhada, original);
   assert.deepEqual([...embaralhada].sort(), original);
 });
+
+// Partida completa
+
+// Responde a pergunta atual, certo ou errado, pedindo as pistas antes.
+function jogar(partida, acertar = true, pistas = 1) {
+  for (let i = 1; i < pistas; i++) partida = Jogo.pedirPistaNaPartida(partida);
+  const { resposta, outras } = partida.atual.pergunta;
+  return Jogo.responderNaPartida(partida, acertar ? resposta : outras[0]);
+}
+
+function jogarEAvancar(partida, vezes) {
+  for (let i = 0; i < vezes; i++) partida = Jogo.avancar(jogar(partida));
+  return partida;
+}
+
+test("a partida tem 10 perguntas diferentes, em ordem sorteada", () => {
+  const banco = [...PERGUNTAS];
+  let partida = Jogo.novaPartida(PERGUNTAS, () => 0);
+  const vistas = [];
+  while (!partida.fim) {
+    vistas.push(partida.atual.pergunta.resposta);
+    partida = Jogo.avancar(jogar(partida));
+  }
+  assert.equal(vistas.length, 10);
+  assert.equal(new Set(vistas).size, 10);
+  assert.notDeepEqual(vistas, banco.map((p) => p.resposta));
+  assert.deepEqual(PERGUNTAS, banco);
+});
+
+test("as perguntas de teste são 4 filmes, 3 jogos e 3 séries", () => {
+  const total = (categoria) => PERGUNTAS.filter((p) => p.categoria === categoria).length;
+  assert.deepEqual([total("filmes"), total("jogos"), total("series")], [4, 3, 3]);
+});
+
+test("10 acertos sem pista somam 92", () => {
+  const partida = jogarEAvancar(Jogo.novaPartida(PERGUNTAS), 10);
+  assert.equal(partida.pontuacao, 92);
+  assert.equal(partida.fim, true);
+});
+
+test("o 3º ao 5º acerto valem o dobro e do 6º em diante o triplo", () => {
+  let partida = Jogo.novaPartida(PERGUNTAS);
+  const ganhos = [];
+  const vale = [];
+  for (let i = 0; i < 10; i++) {
+    vale.push(Jogo.valendo(partida));
+    partida = jogar(partida);
+    ganhos.push(partida.ganhos);
+    partida = Jogo.avancar(partida);
+  }
+  assert.deepEqual(ganhos, [4, 4, 8, 8, 8, 12, 12, 12, 12, 12]);
+  assert.deepEqual(vale, ganhos);
+});
+
+test("errar só a 5ª soma 56 e o bônus recomeça do normal", () => {
+  let partida = jogarEAvancar(Jogo.novaPartida(PERGUNTAS), 4);
+  partida = jogar(partida, false);
+  assert.equal(partida.sequencia, 0);
+  assert.equal(partida.ganhos, 0);
+  assert.equal(partida.pontuacao, 24);
+  assert.equal(Jogo.bonus(partida), 1);
+  partida = Jogo.avancar(partida);
+  assert.equal(Jogo.valendo(partida), 4);
+  partida = jogarEAvancar(partida, 5);
+  assert.equal(partida.pontuacao, 56);
+});
+
+test("pista não quebra a sequência, e no 3º acerto 2 pistas valem 6", () => {
+  let partida = jogarEAvancar(Jogo.novaPartida(PERGUNTAS), 2);
+  assert.equal(Jogo.custoDaPista(partida), 2);
+  partida = Jogo.pedirPistaNaPartida(partida);
+  assert.equal(partida.sequencia, 2);
+  assert.equal(Jogo.valendo(partida), 6);
+  partida = jogar(partida);
+  assert.equal(partida.ganhos, 6);
+  assert.equal(partida.sequencia, 3);
+  assert.equal(partida.pontuacao, 14);
+});
+
+test("o custo da pista é 1, 2 ou 3 pontos conforme o bônus", () => {
+  const inicio = Jogo.novaPartida(PERGUNTAS);
+  assert.equal(Jogo.custoDaPista(inicio), 1);
+  assert.equal(Jogo.custoDaPista(jogarEAvancar(inicio, 2)), 2);
+  assert.equal(Jogo.custoDaPista(jogarEAvancar(inicio, 5)), 3);
+});
+
+test("resposta repetida não soma de novo", () => {
+  const primeira = jogar(Jogo.novaPartida(PERGUNTAS));
+  const segunda = Jogo.responderNaPartida(primeira, primeira.atual.pergunta.resposta);
+  assert.equal(segunda.pontuacao, 4);
+  assert.equal(segunda.sequencia, 1);
+});
+
+test("não avança sem responder", () => {
+  const partida = Jogo.novaPartida(PERGUNTAS);
+  assert.equal(Jogo.avancar(partida).posicao, 0);
+});
+
+test("a 10ª pergunta encerra a partida", () => {
+  let partida = jogarEAvancar(Jogo.novaPartida(PERGUNTAS), 9);
+  assert.equal(Jogo.ultimaPergunta(partida), true);
+  assert.equal(partida.fim, false);
+  partida = Jogo.avancar(jogar(partida));
+  assert.equal(partida.fim, true);
+  assert.equal(partida.posicao, 9);
+  assert.equal(Jogo.avancar(partida), partida);
+});
+
+test("a partida nova começa do zero", () => {
+  jogarEAvancar(Jogo.novaPartida(PERGUNTAS), 10);
+  const nova = Jogo.novaPartida(PERGUNTAS);
+  assert.deepEqual(
+    [nova.posicao, nova.sequencia, nova.ganhos, nova.pontuacao, nova.fim],
+    [0, 0, 0, 0, false]
+  );
+  assert.equal(nova.atual.pistasNaTela, 1);
+  assert.equal(Jogo.respondida(nova.atual), false);
+});

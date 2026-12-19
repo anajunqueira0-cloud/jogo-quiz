@@ -1,8 +1,9 @@
-// Regras de uma pergunta. Este arquivo não mexe na tela.
+// Regras da pergunta e da partida. Este arquivo não mexe na tela.
 // Cada jogada devolve um estado novo, sem alterar o anterior.
 const Jogo = (function () {
   // Posição 0 = 1 pista na tela, posição 3 = 4 pistas (tabela do PRD).
   const PONTOS = [4, 3, 2, 1];
+  const PERGUNTAS_POR_PARTIDA = 10;
 
   // Embaralha uma cópia (Fisher-Yates). A lista original fica como está.
   function embaralhar(lista, sortear = Math.random) {
@@ -54,6 +55,69 @@ const Jogo = (function () {
     return { ...estado, escolha: opcao, acertou, pontos: acertou ? pontosPossiveis(estado) : 0 };
   }
 
+  // Bônus da sequência (tabela do PRD). Recebe os acertos seguidos já com o atual.
+  function multiplicador(acertosSeguidos) {
+    if (acertosSeguidos >= 6) return 3;
+    if (acertosSeguidos >= 3) return 2;
+    return 1;
+  }
+
+  // A partida é um estado só: perguntas sorteadas, posição, pergunta atual,
+  // sequência, pontos ganhos na pergunta e pontuação.
+  function novaPartida(banco, sortear) {
+    const perguntas = embaralhar(banco, sortear).slice(0, PERGUNTAS_POR_PARTIDA);
+    return {
+      perguntas,
+      posicao: 0,
+      atual: novaPergunta(perguntas[0], sortear),
+      sequencia: 0,
+      ganhos: 0,
+      pontuacao: 0,
+      fim: false,
+    };
+  }
+
+  // Quanto o próximo acerto multiplica os pontos.
+  function bonus(partida) {
+    return multiplicador(partida.sequencia + 1);
+  }
+
+  // Quanto vale acertar agora, já com o bônus.
+  function valendo(partida) {
+    return pontosPossiveis(partida.atual) * bonus(partida);
+  }
+
+  // Cada pista tira 1 ponto, que o bônus também multiplica.
+  function custoDaPista(partida) {
+    return bonus(partida);
+  }
+
+  function pedirPistaNaPartida(partida) {
+    const atual = pedirPista(partida.atual);
+    return atual === partida.atual ? partida : { ...partida, atual };
+  }
+
+  function responderNaPartida(partida, opcao) {
+    const atual = responder(partida.atual, opcao);
+    if (atual === partida.atual) return partida;
+    const sequencia = atual.acertou ? partida.sequencia + 1 : 0;
+    const ganhos = atual.pontos * multiplicador(sequencia);
+    return { ...partida, atual, sequencia, ganhos, pontuacao: partida.pontuacao + ganhos };
+  }
+
+  function ultimaPergunta(partida) {
+    return partida.posicao === partida.perguntas.length - 1;
+  }
+
+  // Só avança com a pergunta respondida. Depois da última, a partida acaba.
+  function avancar(partida, sortear) {
+    if (partida.fim || !respondida(partida.atual)) return partida;
+    if (ultimaPergunta(partida)) return { ...partida, fim: true };
+    const posicao = partida.posicao + 1;
+    const atual = novaPergunta(partida.perguntas[posicao], sortear);
+    return { ...partida, posicao, atual, ganhos: 0 };
+  }
+
   return {
     embaralhar,
     novaPergunta,
@@ -63,6 +127,14 @@ const Jogo = (function () {
     podePedirPista,
     pedirPista,
     responder,
+    novaPartida,
+    bonus,
+    valendo,
+    custoDaPista,
+    pedirPistaNaPartida,
+    responderNaPartida,
+    ultimaPergunta,
+    avancar,
   };
 })();
 
