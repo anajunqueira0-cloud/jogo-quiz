@@ -20,6 +20,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
 - 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos foi feita na etapa 5. As chaves guardadas no celular continuam `decifra-rapido.*`, para os recordes não se perderem.
 - 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`. Publicado no Cloudflare Pages.
+- 24/12/2026: o código será mostrado em um repositório público novo, só com o jogo, os testes e um README. Este repositório continua privado e é o que publica o site.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -69,6 +70,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026: a Ana fez o merge do PR 11 e começou a publicar. A Cloudflare abriu o Workers, que não tem campo para a pasta. O Claude (Opus) criou o `wrangler.jsonc`, que define a pasta `publico`. Conferido no servidor da Cloudflare rodando localmente: partidas completas em 5 tamanhos de tela e documentos fora do ar. O jogo ainda não está publicado.
 - 24/12/2026: o jogo está no ar em https://semspoiler.anajunqueiradigital.com.br. A Ana fez o merge do PR 12 e publicou pelo Cloudflare Pages, como no plano original. Ela confirmou que o jogo abre e que os documentos do projeto não. O `wrangler.jsonc`, feito para o Workers, não foi usado e saiu do projeto. Falta conferir: Android, prévia no WhatsApp, e recorde e som depois de fechar e abrir.
 - 24/12/2026: a Ana fez o merge do PR 13, testou o link e disse que deu tudo certo, sem detalhar item por item. Ela confirmou que um jogador começou outra partida sem ninguém sugerir. A etapa 6 está encerrada, e com ela o plano do PRD.
+- 24/12/2026, Claude (Opus): conteúdo do repositório público preparado fora do projeto, sem o histórico, o kit do curso e os documentos internos. Só mudaram 3 comentários e o nome de um teste, que citavam o PRD. Conferido: 51 testes passando e uma partida completa no Chrome, sem erro. O repositório ainda não foi criado.
+- 24/12/2026, Claude (Opus): a Ana criou o repositório público https://github.com/anajunqueira0-cloud/sem-spoiler e o Claude enviou os 20 arquivos, na branch `versao-publica`. Conferido no GitHub: arquivos iguais aos preparados e nenhum e-mail pessoal no histórico. Mudança no jogo precisa ser copiada para lá.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `publico/visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -76,6 +79,7 @@ Nada em andamento. Nenhum arquivo reservado.
 
 ## Materiais
 - Código no GitHub, privado: https://github.com/anajunqueira0-cloud/jogo-quiz
+- Código público, só com o jogo: https://github.com/anajunqueira0-cloud/sem-spoiler
 - PRD, a fonte da verdade: `docs/PRD.md`
 - Diagrama: `docs/diagrama.md`
 - Plano da etapa 1: `docs/planos/etapa-1-uma-pergunta.md`
