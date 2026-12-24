@@ -6,7 +6,7 @@ Roteiro para a Ana. Uma pessoa por vez, menino de 18 a 23 anos, no celular dele.
 Ele começa outra partida logo em seguida, sem ninguém sugerir?
 
 ## Antes
-- Faça as conferências do passo 5 em `publicar-o-jogo.md`.
+- Faça as conferências do passo 4 em `publicar-o-jogo.md`.
 - Mande só o link `https://semspoiler.anajunqueiradigital.com.br`.
 
 ## O que dizer

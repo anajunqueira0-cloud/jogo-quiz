@@ -19,7 +19,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: som de videogame antigo, escolhido entre 3 estilos que a Ana ouviu. O jogo já abre com som.
 - 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
 - 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos foi feita na etapa 5. As chaves guardadas no celular continuam `decifra-rapido.*`, para os recordes não se perderem.
-- 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`. A publicação será no Cloudflare Pages, na etapa 6.
+- 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`. A publicação será na Cloudflare, pelo Workers, na etapa 6.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -66,6 +66,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026: a Ana aprovou o plano da etapa 6, salvo em `docs/planos/etapa-6-link-publico.md`, na branch `claude/friendly-knuth-b1zc0h`. A construção começa depois do merge do PR 10. Nada do jogo mudou.
 - 24/12/2026: a Ana fez o merge do PR 10. A etapa 5 está na versão principal e registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho). Ela não relatou se testou de novo no iPhone depois dos ajustes.
 - 24/12/2026, Claude (Opus): etapa 6 construída na branch `claude/friendly-knuth-b1zc0h`. Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Entraram o ícone, a imagem e o texto do link no WhatsApp, a página de endereço errado, o passo a passo da publicação e o roteiro de observação. Telas, pontos e perguntas não mudaram. Conferido: 51 testes passando e partidas completas no Chrome em 5 tamanhos de tela, servindo só a pasta `publico`. O revisor aprovou, com dois ajustes pequenos, já feitos.
+- 24/12/2026: a Ana fez o merge do PR 11 e começou a publicar. A Cloudflare abriu o Workers, que não tem campo para a pasta. O Claude (Opus) criou o `wrangler.jsonc`, que define a pasta `publico`. Conferido no servidor da Cloudflare rodando localmente: partidas completas em 5 tamanhos de tela e documentos fora do ar. O jogo ainda não está publicado.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `publico/visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -98,4 +99,4 @@ Nada em andamento. Nenhum arquivo reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: fazer o merge do PR da etapa 6, publicar com `docs/tutoriais/publicar-o-jogo.md` e observar o jogador com `docs/tutoriais/observar-o-jogador.md`. Depois da publicação, todo merge na versão principal vai para o ar sozinho.
+Ana: fazer o merge do PR do `wrangler.jsonc`, tocar em **Deploy** na Cloudflare e seguir `docs/tutoriais/publicar-o-jogo.md`. Depois, observar o jogador com `docs/tutoriais/observar-o-jogador.md`. Com a publicação ligada, todo merge na versão principal vai para o ar sozinho.
