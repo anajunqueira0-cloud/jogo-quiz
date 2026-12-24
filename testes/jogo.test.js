@@ -1,10 +1,10 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const Jogo = require("../jogo.js");
-const PERGUNTAS = require("../perguntas.js");
-const Recorde = require("../recorde.js");
-const Vistas = require("../vistas.js");
-const Som = require("../som.js");
+const Jogo = require("../publico/jogo.js");
+const PERGUNTAS = require("../publico/perguntas.js");
+const Recorde = require("../publico/recorde.js");
+const Vistas = require("../publico/vistas.js");
+const Som = require("../publico/som.js");
 
 const pergunta = PERGUNTAS[0];
 const errada = pergunta.outras[0];
@@ -636,4 +636,40 @@ test("a contagem tem no máximo 15 bipes que sobem, dentro de 1 segundo", () => 
     assert.ok(audio.notas.every((n, i) => !i || n.hertz > audio.notas[i - 1].hertz));
     assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1, `${pontos} pontos`);
   }
+});
+
+test("a pasta pública só tem arquivos do jogo, e tudo que a página usa está nela", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const pasta = path.join(__dirname, "../publico");
+  const arquivos = fs
+    .readdirSync(pasta, { recursive: true, withFileTypes: true })
+    .filter((item) => item.isFile())
+    .map((item) => path.relative(pasta, path.join(item.parentPath, item.name)).replaceAll("\\", "/"))
+    .sort();
+  assert.deepEqual(arquivos, [
+    "404.html",
+    "estilo.css",
+    "index.html",
+    "jogo.js",
+    "perguntas.js",
+    "recorde.js",
+    "som.js",
+    "tela.js",
+    "vistas.js",
+    "visual/Caprasimo-Regular.ttf",
+    "visual/Caprasimo-licenca.txt",
+    "visual/icone-180.png",
+    "visual/icone-48.png",
+    "visual/link.jpg",
+    "visual/tv-acerto.webp",
+    "visual/tv-erro.webp",
+    "visual/tv-neutra.webp",
+  ]);
+
+  const site = "https://semspoiler.anajunqueiradigital.com.br/";
+  const pagina = fs.readFileSync(path.join(pasta, "index.html"), "utf8");
+  const usados = [...pagina.matchAll(/(?:src|href)="([^"]+)"/g)].map((achado) => achado[1]);
+  usados.push(pagina.match(/og:image" content="([^"]+)"/)[1].replace(site, ""));
+  for (const usado of usados) assert.ok(arquivos.includes(usado), usado);
 });

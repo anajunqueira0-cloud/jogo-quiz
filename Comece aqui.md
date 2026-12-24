@@ -64,6 +64,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026, Claude (Opus): ajustes feitos na branch `claude/friendly-knuth-b1zc0h`, criada a partir da etapa 5. Causa: o iPhone dela amplia as letras da página, e o emoji, que é letra, crescia junto. O jogo agora mede essa ampliação e a desfaz nos emojis e nos títulos. Os botões ficaram mais baixos e com letra menor, e a altura que sobrou foi para a TV. Conferido no Chrome, com letra normal e ampliada: 50 testes passando e partidas completas em 5 tamanhos de tela. O revisor achou a faixa de erro cobrindo os emojis em tela pequena com letra ampliada; corrigido e medido de novo. Falta a Ana testar de novo no iPhone.
 - 24/12/2026: a Ana autorizou, e os ajustes do iPhone entraram no PR 10.
 - 24/12/2026: a Ana aprovou o plano da etapa 6, salvo em `docs/planos/etapa-6-link-publico.md`, na branch `claude/friendly-knuth-b1zc0h`. A construção começa depois do merge do PR 10. Nada do jogo mudou.
+- 24/12/2026: a Ana fez o merge do PR 10. A etapa 5 está na versão principal e registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho). Ela não relatou se testou de novo no iPhone depois dos ajustes.
+- 24/12/2026, Claude (Opus): etapa 6 construída na branch `claude/friendly-knuth-b1zc0h`. Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Entraram o ícone, a imagem e o texto do link no WhatsApp, a página de endereço errado, o passo a passo da publicação e o roteiro de observação. Telas, pontos e perguntas não mudaram. Conferido: 51 testes passando e partidas completas no Chrome em 5 tamanhos de tela, servindo só a pasta `publico`.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -81,6 +83,7 @@ Nada em andamento. Nenhum arquivo reservado.
 - Rascunhos da etapa 5 (sons de teste, telas e nomes), fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_523c1371-902e-4fa6-b5b8-5a28d675845c`
 - Roteiro da etapa 5, que confere som, telas e movimento no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_fd8d07de-a94e-4c98-924d-3cb0243e9c86\conferir-etapa-5.cjs`. Substitui o da etapa 4. Recebe em `ANTES` uma pasta com a versão anterior.
 - Plano da etapa 6: `docs/planos/etapa-6-link-publico.md`
+- Publicação: `docs/tutoriais/publicar-o-jogo.md`. Observação do jogador: `docs/tutoriais/observar-o-jogador.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
@@ -95,4 +98,4 @@ Nada em andamento. Nenhum arquivo reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: testar de novo no iPhone, pelo mesmo link, e fazer o merge do [PR 10](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/10). Depois do merge, Claude: `@agent-registro` e etapa 6 (link público), pelo plano aprovado.
+Ana: fazer o merge do PR da etapa 6, publicar com `docs/tutoriais/publicar-o-jogo.md` e observar o jogador com `docs/tutoriais/observar-o-jogador.md`. Depois da publicação, todo merge na versão principal vai para o ar sozinho.

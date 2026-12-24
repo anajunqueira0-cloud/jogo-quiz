@@ -1,13 +1,13 @@
-# Como jogar
+# Como jogar Sem spoiler
 
-> RASCUNHO. Escrito a partir da etapa 4. Vai mudar quando o jogo ganhar as próximas etapas.
+> RASCUNHO. Escrito a partir da etapa 5. Vai mudar quando o jogo ganhar as próximas etapas. Os sons ainda não têm confirmação de teste no celular.
 
 ## O que você faz
 Decifrar os emojis e descobrir qual é o filme, o jogo ou a série. Cada partida tem 10 perguntas. No fim, você ganha um título e tenta superar o seu recorde.
 
 ## Passo a passo
 1. Abra o jogo.
-2. Escolha: "Filmes", "Jogos", "Séries" ou "Tudo misturado". Aparece 1 emoji e 5 opções.
+2. Em "Escolha a categoria", toque em "Filmes", "Jogos", "Séries" ou "Tudo misturado". Aparece 1 emoji e 5 opções.
 3. Sabe a resposta? Toque na opção.
 4. Não sabe? Toque em "Pedir pista". Aparece mais um emoji, mas a pergunta passa a valer menos.
 5. Você pode pedir até 3 pistas. Com 4 emojis na tela, o botão de pista some.
@@ -21,15 +21,24 @@ Decifrar os emojis e descobrir qual é o filme, o jogo ou a série. Cada partida
 - Se errou, aparecem 0 ponto e a resposta certa.
 - Não dá mais para escolher outra opção nem pedir pista.
 
+## Som
+- O jogo já abre com som. O primeiro som sai no seu primeiro toque.
+- Há sons para escolher, pedir pista, acertar, errar, subir o bônus, avançar e terminar.
+- Para silenciar, toque no botão do alto-falante, na TV. Toque de novo para ligar.
+- O desenho do botão mostra se o som está ligado ou desligado.
+- O celular lembra a sua escolha. Silenciar não muda nada na partida.
+- Não saiu som? Veja o volume. No iPhone, veja também a chave de silencioso.
+
 ## Perguntas novas
 - São 50 perguntas de filmes, 50 de jogos e 50 de séries.
 - Elas não se repetem enquanto houver nova. São 5 partidas em uma categoria ou 15 em "Tudo misturado".
 - A pergunta vista em "Tudo misturado" também conta como vista na categoria dela, e o contrário também.
 - A pergunta conta como vista quando aparece na tela, mesmo sem resposta.
-- Quando acabam as novas, voltam as que você viu há mais tempo. Aí as partidas se repetem na mesma ordem.
+- Quando acabam as novas, o jogo sorteia 10 entre as 20 que você viu há mais tempo. As perguntas voltam, mas não na mesma ordem de antes.
+- Se sobrarem menos de 10 novas, elas vêm primeiro. A partida é completada com as vistas há mais tempo.
 
 ## O placar
-No topo você vê a pergunta atual, a sequência de acertos e a sua pontuação.
+No topo você vê a pergunta atual, a sequência de acertos e a sua pontuação. Quando o bônus sobe, a sequência pulsa e toca um som.
 
 ## Pontos e bônus
 Sem bônus, a pergunta vale 4 pontos com 1 emoji, 3 com 2, 2 com 3 e 1 com 4.
@@ -48,6 +57,13 @@ Acertos seguidos aumentam o valor:
 - Pedir pista não quebra a sequência.
 - Errar zera a sequência. Os pontos que você já fez continuam.
 
+## O fim da partida
+- Os pontos sobem de 0 até o total, em menos de 1 segundo, com bipes. Com 0 ponto, não há contagem.
+- Se bateu o recorde, toca uma melodia e cai uma chuva de pipoca.
+- Se não bateu, tocam três notas curtas.
+- Você pode tocar em "Joga de novo" sem esperar a contagem acabar.
+- Se o seu celular estiver com "menos movimento" ligado, o total aparece direto, sem pipoca.
+
 ## O título
 No fim, o título depende da sua pontuação. O máximo é 92.
 
@@ -62,7 +78,7 @@ No fim, o título depende da sua pontuação. O máximo é 92.
 ## O recorde
 É a sua maior pontuação. Cada categoria tem o seu, inclusive "Tudo misturado". São quatro.
 
-Na tela de escolha, o número aparece no botão. No fim da partida, aparece na etiqueta, abaixo da TV.
+Na tela de escolha, o botão mostra o número, por exemplo "recorde 40". No fim da partida, ele aparece na etiqueta, abaixo da TV.
 
 | O que aparece no fim | O que quer dizer |
 |---|---|
@@ -72,8 +88,8 @@ Na tela de escolha, o número aparece no botão. No fim da partida, aparece na e
 
 - Na primeira partida de cada categoria, 1 ponto já é recorde.
 - O recorde só é guardado quando você toca em "Ver pontuação". Sair antes disso não muda nada.
-- Os recordes e as perguntas vistas ficam só no seu celular. Jogue sempre no mesmo navegador e pelo mesmo link, senão eles não aparecem.
+- Os recordes, as perguntas vistas e a escolha do som ficam só no seu celular. Jogue sempre no mesmo navegador e pelo mesmo link, senão eles não aparecem.
 - Em aba anônima, ou se o navegador não deixar guardar, eles podem se perder ao fechar.
 
 ## O que ainda não existe
-Ainda não há som. Se fechar o jogo no meio, a partida se perde.
+Não há música de fundo. Se fechar o jogo no meio, a partida se perde.
