@@ -1,4 +1,4 @@
-# Regras do projeto · Decifra rápido
+# Regras do projeto · Sem spoiler
 
 1. Antes de qualquer tarefa, leia `docs/PRD.md`, a fonte da verdade sobre o app, e `Comece aqui.md`, o registro único do andamento. Atualize o `Comece aqui.md` ao começar e ao terminar.
 2. Tarefa principal: o jogador entra para decifrar os emojis e sai com a pontuação, um título engraçado e o recorde dele para superar. Toda decisão serve a ela.

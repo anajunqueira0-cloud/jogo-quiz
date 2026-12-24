@@ -1,6 +1,6 @@
 /* O viciado em tela: um personagem com cabeça de TV mostra as pistas e reage
    à resposta. As opções ficam no controle remoto, embaixo.
-   O som e o acabamento final vêm na etapa 5. */
+   O silenciar fica na própria TV. */
 @font-face {
   font-family: "Caprasimo";
   src: url("visual/Caprasimo-Regular.ttf") format("truetype");
@@ -29,6 +29,8 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: var(--mostarda);
 }
 
@@ -99,7 +101,7 @@ h1 {
 }
 
 #chamada {
-  font-size: clamp(1.75rem, 9vw, 2.2rem);
+  font-size: calc(clamp(1.75rem, 9vw, 2.2rem) * var(--escala, 1));
   line-height: 1.05;
 }
 
@@ -191,19 +193,21 @@ h1 {
   place-items: center;
   width: 51%;
   height: 40%;
+  /* --escala (tela.js) desfaz a ampliação de letra do celular, para o emoji
+     não sair da TV. */
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: calc(var(--lado) * 0.18);
+  font-size: calc(var(--lado) * 0.15 * var(--escala, 1));
   line-height: 1.06;
 }
 
 /* Quanto menos pistas, maior cada uma. */
 #pistas[data-total="1"] {
   grid-template-columns: auto;
-  font-size: calc(var(--lado) * 0.35);
+  font-size: calc(var(--lado) * 0.28 * var(--escala, 1));
 }
 
 #pistas[data-total="2"] {
-  font-size: calc(var(--lado) * 0.185);
+  font-size: calc(var(--lado) * 0.165 * var(--escala, 1));
 }
 
 /* Com 3 pistas, a última fica centralizada embaixo. */
@@ -211,8 +215,59 @@ h1 {
   grid-column: 1 / -1;
 }
 
+/* Silenciar: fica na TV, no lugar do botão giratório de cima. */
+#som {
+  position: absolute;
+  top: 18.2%;
+  left: 73.2%;
+  display: grid;
+  place-items: center;
+  width: 11%;
+  height: 11%;
+  min-height: 0;
+  padding: 0;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* Na reação a TV encolhe: a área de toque segue com pelo menos 44 pontos. */
+#som::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 54px);
+  height: max(100%, 54px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#som svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#som .caixa {
+  fill: currentColor;
+}
+
+#som .corte,
+#som[data-ligado="nao"] .ondas {
+  display: none;
+}
+
+#som[data-ligado="nao"] .corte {
+  display: inline;
+}
+
 /* Cada pista entra como uma TV antiga ligando. */
-#pistas span {
+#pistas > span {
   position: relative; /* tela.js desloca cada emoji para o centro exato */
   animation: ligar 0.35s ease-out both;
 }
@@ -270,7 +325,7 @@ h1 {
 }
 
 #situacao {
-  font-size: clamp(1.1rem, 5.6vw, 1.3rem);
+  font-size: calc(clamp(1.1rem, 5.6vw, 1.3rem) * var(--escala, 1));
   line-height: 1.15;
 }
 
@@ -283,17 +338,17 @@ h1 {
 }
 
 #jogo[data-reacao="erro"] #situacao {
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--escala, 1));
 }
 
 #opcoes {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 button {
   width: 100%;
-  min-height: 48px;
+  min-height: 44px;
   padding: 4px 12px 8px;
   border: 0;
   border-radius: 16px;
@@ -301,7 +356,7 @@ button {
   box-shadow: inset 0 -5px 0 var(--creme-baixo);
   color: var(--tinta);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1.1;
   cursor: pointer;
   touch-action: manipulation;
@@ -348,12 +403,28 @@ button:disabled {
 /* Os botões de categoria só aparecem na tela de escolha. */
 #categorias {
   display: none;
-  gap: 8px;
+  gap: 6px;
+}
+
+/* O nome em cima e o recorde embaixo, cada um numa linha só. */
+#categorias button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding-inline: 4px;
+  font-size: min(1rem, 4.5vw);
+  white-space: nowrap;
 }
 
 #categorias small {
-  font-size: 0.95rem;
-  white-space: nowrap;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+#categorias small:empty {
+  display: none;
 }
 
 /* Espaço reservado: a lista de opções não se mexe quando o botão some. */
@@ -396,10 +467,9 @@ button:disabled {
     grid-column: 1 / -1;
   }
 
-  .opcao,
-  #categorias button {
+  .opcao {
     padding-inline: 6px;
-    font-size: 1.02rem;
+    font-size: 0.95rem;
   }
 
   #controle {
@@ -408,9 +478,16 @@ button:disabled {
   }
 }
 
-/* Escolha da categoria: nome do jogo, a TV com os quatro desenhos e os botões. */
+/* Escolha da categoria: nome grande, a TV com os quatro desenhos e os botões. */
 #jogo[data-tela="escolha"] h1 {
   opacity: 1;
+  font-size: calc(clamp(2rem, 11vw, 2.7rem) * var(--escala, 1));
+  line-height: 1;
+}
+
+#jogo[data-tela="escolha"] #chamada {
+  font-size: 1.05rem;
+  line-height: 1.2;
 }
 
 #jogo[data-tela="escolha"] #andamento,
@@ -439,8 +516,10 @@ button:disabled {
   display: none;
 }
 
-/* O título mais comprido quebra em duas linhas parecidas. */
+/* O título em destaque. O mais comprido quebra em duas linhas parecidas. */
 #jogo[data-tela="fim"] #chamada {
+  font-size: calc(clamp(2.1rem, 12vw, 3.1rem) * var(--escala, 1));
+  line-height: 0.98;
   text-wrap: balance;
 }
 
@@ -448,10 +527,35 @@ button:disabled {
   margin-top: 0;
 }
 
-/* Sem as opções sobra altura: a TV fica no meio. */
-#jogo[data-tela="escolha"] #personagem,
-#jogo[data-tela="fim"] #personagem {
+/* Sem as opções sobra altura: na escolha, a TV fica no meio. */
+#jogo[data-tela="escolha"] #personagem {
   top: max(0px, calc(50% - var(--lado) * 0.48));
+}
+
+/* Uma folga, para a antena não passar por cima do título. O título fica na
+   frente da pipoca. */
+#jogo[data-tela="fim"] header {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 6px;
+}
+
+/* No fim, o sofá encosta no painel. O tamanho respeita também a altura, para a
+   TV não cobrir o título. */
+#jogo[data-tela="fim"] #personagem {
+  --lado: min(128cqw, 104cqh);
+  top: auto;
+  bottom: calc(var(--lado) * -0.03);
+  transform-origin: 48.5% 96%;
+}
+
+#pistas .so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #jogo[data-tela="fim"] #pistas {
@@ -467,18 +571,59 @@ button:disabled {
 }
 
 #pistas strong {
-  font-size: calc(var(--lado) * 0.2);
+  font-size: calc(var(--lado) * 0.2 * var(--escala, 1));
 }
 
 #pistas small {
-  font-size: calc(var(--lado) * 0.07);
+  font-size: calc(var(--lado) * 0.07 * var(--escala, 1));
 }
 
 /* Celular: o sofá não passa da tela e o controle encosta embaixo. */
 @media (max-width: 479px) {
   #jogo {
     overflow: hidden;
+    max-width: none;
     max-height: none;
+  }
+}
+
+/* A sequência pulsa quando o bônus sobe, junto com o som dele. */
+#sequencia.pulsa {
+  animation: pulsar 0.35s ease-in-out 0.5s 2;
+}
+
+@keyframes pulsar {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* Chuva de pipoca: cai uma vez, por trás da TV, sem atrapalhar os toques. */
+#chuva {
+  position: absolute;
+  inset: -130px 0 0; /* começa lá no alto, por trás do título */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#chuva i {
+  position: absolute;
+  top: -40px;
+  aspect-ratio: 40 / 36;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M9 22C2 21 2 11 10 11 11 3 22 2 24 9c8-3 14 6 8 12 3 8-7 13-12 8-5 5-13 1-11-7z' fill='%23fdeccb' stroke='%232b1030' stroke-width='3'/%3E%3Cpath d='M15 17c2 3 6 3 8 0M25 16c1 2 3 3 5 2' fill='none' stroke='%23e0a83a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0; /* só aparece enquanto cai */
+  animation: cair linear;
+}
+
+@keyframes cair {
+  from {
+    opacity: 1;
+    transform: rotate(var(--giro));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(calc(100cqh + 210px)) rotate(calc(var(--giro) + 200deg));
   }
 }
 
@@ -495,7 +640,8 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   #jogo #personagem,
-  #pistas span {
+  #sequencia.pulsa,
+  #pistas > span {
     animation: none;
   }
 }

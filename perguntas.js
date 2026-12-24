@@ -1,4 +1,4 @@
-// Banco de perguntas do Decifra rápido: 50 de filmes, 50 de jogos e 50 de séries.
+// Banco de perguntas do Sem spoiler: 50 de filmes, 50 de jogos e 50 de séries.
 // As pistas de cada pergunta vão da mais difícil à mais óbvia.
 const PERGUNTAS = [
   {

@@ -1,4 +1,4 @@
-# PRD: Decifra rápido
+# PRD: Sem spoiler
 
 > **PRD = Documento de Requisitos do Produto.** É a ficha do app, com as regras escritas antes do código.
 > A IA lê este arquivo antes de qualquer tarefa. O que não estiver decidido está marcado como **[A DEFINIR]**: não inventar.
@@ -127,5 +127,4 @@ As etapas 1 a 3 usam poucas perguntas de teste. O banco inteiro só é criado na
 
 ## Pontos [A DEFINIR]
 
-- Nome definitivo do app ("Decifra rápido" é provisório).
 - As faixas de pontuação dos títulos são estimativa: conferir no primeiro teste com jogador.

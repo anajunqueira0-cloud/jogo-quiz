@@ -4,6 +4,7 @@ const Jogo = require("../jogo.js");
 const PERGUNTAS = require("../perguntas.js");
 const Recorde = require("../recorde.js");
 const Vistas = require("../vistas.js");
+const Som = require("../som.js");
 
 const pergunta = PERGUNTAS[0];
 const errada = pergunta.outras[0];
@@ -354,10 +355,27 @@ test("5 partidas por categoria e 15 em tudo misturado sem repetir", () => {
   }
 });
 
-test("sem perguntas novas, volta a partida vista há mais tempo, sem repetir dentro dela", () => {
-  const partidas = partidasSeguidas("filmes", 7);
-  assert.deepEqual(respostas(partidas[5]), respostas(partidas[0]));
-  assert.deepEqual(respostas(partidas[6]), respostas(partidas[1]));
+test("sem perguntas novas, sorteia 10 entre as 20 vistas há mais tempo", () => {
+  const filmes = respostas(PERGUNTAS.filter((p) => p.categoria === "filmes"));
+  const sortear = sorteio();
+  for (let i = 0; i < 20; i++) {
+    const escolhidas = respostas(Jogo.escolherPerguntas(PERGUNTAS, "filmes", filmes, sortear));
+    assert.equal(new Set(escolhidas).size, 10);
+    assert.ok(escolhidas.every((nome) => filmes.slice(0, 20).includes(nome)), "as 30 recentes ficam de fora");
+  }
+});
+
+test("com todas vistas, duas partidas seguidas não vêm na mesma ordem", () => {
+  for (const [categoria, quantas] of [["filmes", 5], ["jogos", 5], ["series", 5], ["tudo", 15]]) {
+    const partidas = partidasSeguidas(categoria, quantas * 4).map(respostas);
+    for (let i = quantas; i < partidas.length; i++) {
+      assert.equal(new Set(partidas[i]).size, 10, categoria);
+      assert.notDeepEqual(partidas[i], partidas[i - 1], categoria);
+      // A volta seguinte também não repete a ordem da volta anterior.
+      assert.notDeepEqual(partidas[i], partidas[i - quantas], categoria);
+      assert.ok(partidas[i].every((nome) => !partidas[i - 1].includes(nome)), categoria);
+    }
+  }
 });
 
 test("com poucas novas, elas vêm na frente e o resto é o mais antigo", () => {
@@ -437,4 +455,185 @@ test("cada categoria tem o seu recorde, e o antigo continua valendo", () => {
     "decifra-rapido.recorde.series",
     "decifra-rapido.recorde.tudo",
   ]);
+});
+
+// Som
+
+// Imita o áudio do navegador e anota cada nota marcada para tocar.
+function audioFalso(estado = "suspended") {
+  const audio = {
+    state: estado,
+    currentTime: 0,
+    destination: {},
+    retomadas: 0,
+    notas: [],
+    saidas: [],
+    resume() {
+      audio.retomadas++;
+      audio.state = "running";
+      return Promise.resolve();
+    },
+    createGain() {
+      const no = {
+        cortado: false,
+        gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+        connect(destino) {
+          if (destino === audio.destination) audio.saidas.push(no);
+        },
+        disconnect() {
+          no.cortado = true;
+        },
+      };
+      return no;
+    },
+    createOscillator() {
+      const nota = {
+        frequency: {
+          setValueAtTime(valor) {
+            nota.hertz = valor;
+          },
+        },
+        connect() {},
+        start(quando) {
+          nota.inicio = quando;
+          audio.notas.push(nota);
+        },
+        stop(quando) {
+          nota.fim = quando;
+        },
+      };
+      return nota;
+    },
+  };
+  return audio;
+}
+
+// Um som ligado a um celular e a um áudio de mentira.
+function somDeTeste(celular = armazem()) {
+  const audio = audioFalso();
+  let criados = 0;
+  const som = Som.criar(
+    () => celular,
+    () => {
+      criados++;
+      return audio;
+    }
+  );
+  return { som, audio, celular, criados: () => criados };
+}
+
+const CHAVE_DO_SOM = "decifra-rapido.som";
+const EFEITOS = ["pista", "acerto", "erro", "bonus", "recorde", "toque", "fim"];
+
+test("o jogo abre com som, e a escolha continua depois de fechar", () => {
+  const celular = armazem();
+  const { som } = somDeTeste(celular);
+  assert.equal(som.ligado(), true);
+  assert.equal(som.alternar(), false);
+  assert.deepEqual(celular.guardado, { [CHAVE_DO_SOM]: "desligado" });
+  const reaberto = somDeTeste(celular).som;
+  assert.equal(reaberto.ligado(), false);
+  assert.equal(reaberto.alternar(), true);
+  assert.equal(somDeTeste(celular).som.ligado(), true);
+});
+
+test("cada momento do jogo tem o seu som, curto", () => {
+  for (const efeito of EFEITOS) {
+    const { som, audio } = somDeTeste();
+    som.tocar(efeito);
+    assert.ok(audio.notas.length > 0, efeito);
+    assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1.4, efeito);
+  }
+  const notas = {
+    pista: [330, 494],
+    acerto: [587, 740, 880, 1175],
+    erro: [311, 262, 208, 156],
+    bonus: [440, 554, 659, 880, 1109, 1319],
+    recorde: [523, 523, 698, 587, 698, 880, 261.5, 261.5, 349, 293.5, 349, 440],
+    toque: [660],
+    fim: [523, 659, 587],
+  };
+  for (const efeito of EFEITOS) {
+    const { som, audio } = somDeTeste();
+    som.tocar(efeito);
+    assert.deepEqual(audio.notas.map((n) => n.hertz), notas[efeito], efeito);
+  }
+});
+
+test("com o áudio parado, um toque novo descarta o que ficou marcado", () => {
+  const { som, audio } = somDeTeste();
+  som.tocar("erro");
+  audio.state = "interrupted";
+  som.acordar();
+  assert.equal(audio.saidas[0].cortado, true);
+});
+
+test("o som do bônus vem depois do som do acerto, sem embolar", () => {
+  const { som, audio } = somDeTeste();
+  som.tocar("acerto");
+  const fimDoAcerto = Math.max(...audio.notas.map((n) => n.fim));
+  const doAcerto = audio.notas.length;
+  som.tocar("bonus", Som.DEPOIS_DO_ACERTO);
+  assert.ok(audio.notas[doAcerto].inicio >= fimDoAcerto);
+});
+
+test("sem som, nada é criado nem toca", () => {
+  const { som, audio, criados } = somDeTeste(armazem({ [CHAVE_DO_SOM]: "desligado" }));
+  som.acordar();
+  for (const efeito of EFEITOS) som.tocar(efeito);
+  assert.equal(criados(), 0);
+  assert.equal(audio.notas.length, 0);
+});
+
+test("silenciar corta na hora, e religar dá um bipe", () => {
+  const { som, audio } = somDeTeste();
+  som.tocar("recorde");
+  const tocando = audio.notas.length;
+  som.alternar();
+  assert.equal(audio.saidas[0].cortado, true);
+  assert.equal(audio.notas.length, tocando);
+  som.alternar();
+  assert.equal(audio.notas.length, tocando + 1);
+  assert.equal(audio.saidas[1].cortado, false);
+});
+
+test("o áudio é retomado se o celular pausar, e refeito se fechar", () => {
+  const { som, audio, criados } = somDeTeste();
+  som.tocar("toque");
+  assert.equal(audio.retomadas, 1);
+  audio.state = "interrupted";
+  som.acordar();
+  assert.equal(audio.retomadas, 2);
+  audio.state = "closed";
+  som.tocar("toque");
+  assert.equal(criados(), 2);
+});
+
+test("se o celular não deixar tocar ou guardar, não dá erro", async () => {
+  const recusar = () => {
+    throw new Error("bloqueado");
+  };
+  const semAudio = Som.criar(recusar, recusar);
+  const semRetomar = Som.criar(recusar, () => ({ state: "suspended", resume: () => Promise.reject(new Error("não")) }));
+  const semGravar = somDeTeste({ getItem: () => null, setItem: recusar }).som;
+  for (const som of [semAudio, semRetomar, semGravar]) {
+    assert.equal(som.ligado(), true);
+    som.acordar();
+    som.tocar("acerto");
+    som.calar();
+    assert.equal(som.alternar(), false);
+    assert.equal(som.alternar(), true);
+  }
+  await new Promise((pronto) => setImmediate(pronto));
+});
+
+test("a contagem tem no máximo 15 bipes que sobem, dentro de 1 segundo", () => {
+  for (const pontos of [1, 4, 15, 31, 92]) {
+    const { som, audio } = somDeTeste();
+    const segundos = 0.9; // o mesmo tempo da tela
+    som.tocar("contagem", 0, pontos, segundos);
+    assert.equal(audio.notas.length, Math.min(15, pontos), `${pontos} pontos`);
+    assert.ok(audio.notas.every((n, i) => !i || n.hertz > audio.notas[i - 1].hertz));
+    assert.ok(Math.max(...audio.notas.map((n) => n.fim)) <= 1, `${pontos} pontos`);
+  }
 });

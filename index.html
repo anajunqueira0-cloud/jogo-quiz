@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdaa0e">
-  <title>Decifra rápido</title>
+  <title>Sem spoiler</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
 </head>
@@ -13,7 +13,7 @@
     <header>
       <!-- O placar fica por cima do nome e ocupa a mesma altura dele. -->
       <div id="topo">
-        <h1>Decifra rápido</h1>
+        <h1>Sem spoiler</h1>
         <p id="andamento">
           <span id="numero"></span>
           <b id="sequencia"></b>
@@ -25,11 +25,21 @@
 
     <!-- O personagem: uma TV viciada em tela. As pistas aparecem na tela dele. -->
     <div id="palco">
+      <!-- Chuva de pipoca do recorde novo. Fica antes da TV, para cair por trás. -->
+      <div id="chuva" aria-hidden="true"></div>
       <div id="personagem">
         <img class="neutra" src="visual/tv-neutra.webp" alt="">
         <img class="acerto" src="visual/tv-acerto.webp" alt="">
         <img class="erro" src="visual/tv-erro.webp" alt="">
         <div id="pistas" aria-live="polite"></div>
+        <!-- Silenciar: o botão na TV. O desenho muda entre ligado e desligado. -->
+        <button type="button" id="som">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="caixa" d="M4 9.5v5h3.5l5 4v-13l-5 4z"/>
+            <path class="ondas" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/>
+            <path class="corte" d="M16 9.5l5 5m0-5l-5 5"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -59,6 +69,7 @@
   <script src="jogo.js"></script>
   <script src="recorde.js"></script>
   <script src="vistas.js"></script>
+  <script src="som.js"></script>
   <script src="tela.js"></script>
 </body>
 </html>
