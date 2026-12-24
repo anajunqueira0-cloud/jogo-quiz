@@ -127,4 +127,4 @@ As etapas 1 a 3 usam poucas perguntas de teste. O banco inteiro só é criado na
 
 ## Pontos [A DEFINIR]
 
-- As faixas de pontuação dos títulos são estimativa: conferir no primeiro teste com jogador.
+Nenhum. As faixas de pontuação dos títulos foram mantidas depois do primeiro teste com jogador, em 24/12/2026.

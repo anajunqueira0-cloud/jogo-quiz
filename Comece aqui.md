@@ -68,6 +68,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026, Claude (Opus): etapa 6 construída na branch `claude/friendly-knuth-b1zc0h`. Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Entraram o ícone, a imagem e o texto do link no WhatsApp, a página de endereço errado, o passo a passo da publicação e o roteiro de observação. Telas, pontos e perguntas não mudaram. Conferido: 51 testes passando e partidas completas no Chrome em 5 tamanhos de tela, servindo só a pasta `publico`. O revisor aprovou, com dois ajustes pequenos, já feitos.
 - 24/12/2026: a Ana fez o merge do PR 11 e começou a publicar. A Cloudflare abriu o Workers, que não tem campo para a pasta. O Claude (Opus) criou o `wrangler.jsonc`, que define a pasta `publico`. Conferido no servidor da Cloudflare rodando localmente: partidas completas em 5 tamanhos de tela e documentos fora do ar. O jogo ainda não está publicado.
 - 24/12/2026: o jogo está no ar em https://semspoiler.anajunqueiradigital.com.br. A Ana fez o merge do PR 12 e publicou pelo Cloudflare Pages, como no plano original. Ela confirmou que o jogo abre e que os documentos do projeto não. O `wrangler.jsonc`, feito para o Workers, não foi usado e saiu do projeto. Falta conferir: Android, prévia no WhatsApp, e recorde e som depois de fechar e abrir.
+- 24/12/2026: a Ana fez o merge do PR 13, testou o link e disse que deu tudo certo, sem detalhar item por item. Ela confirmou que um jogador começou outra partida sem ninguém sugerir. A etapa 6 está encerrada, e com ela o plano do PRD.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `publico/visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -97,7 +98,7 @@ Nada em andamento. Nenhum arquivo reservado.
 - Regras da tripulação: `kit-tripulacao-claude-code/CLAUDE-tripulacao.md`
 
 ## Pendências [A DEFINIR]
-- Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
+Nenhuma. As faixas dos títulos ficam como estão. Se mais jogadores testarem, vale conferir se elas combinam com as pontuações.
 
 ## Próxima ação
-Ana: terminar a lista do passo 4 em `docs/tutoriais/publicar-o-jogo.md` e observar o primeiro jogador com `docs/tutoriais/observar-o-jogador.md`. Trazer as anotações para o Claude, que confere com elas as faixas dos títulos e encerra a etapa 6. Atenção: todo merge na versão principal vai para o ar sozinho.
+Nenhuma obrigatória: o jogo está no ar em https://semspoiler.anajunqueiradigital.com.br. Ideias novas começam por um plano. As da lista "Fica pra depois" do PRD só entram se a Ana decidir. Todo merge na versão principal vai para o ar sozinho.

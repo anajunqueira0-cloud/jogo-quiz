@@ -2,9 +2,9 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
-## 24/12/2026 · Etapa 6: o jogo no ar (publicada, falta observar o jogador)
+## 24/12/2026 · Etapa 6: o jogo no ar
 
-PR 11 (merge 0bc77da) e PR 12 (merge 646e3dc), na versão principal em 24/12/2026. O jogo está publicado na Cloudflare Pages, em https://semspoiler.anajunqueiradigital.com.br. **A etapa 6 ainda não está encerrada:** falta observar o primeiro jogador.
+PR 11 (merge 0bc77da) e PR 12 (merge 646e3dc), na versão principal em 24/12/2026. O jogo está publicado na Cloudflare Pages, em https://semspoiler.anajunqueiradigital.com.br. **Etapa encerrada:** um jogador começou outra partida sem ninguém sugerir, que é o sinal de sucesso do PRD.
 
 **O que mudou**
 - O jogo agora abre por um link, sem instalar nada.
@@ -23,12 +23,12 @@ PR 11 (merge 0bc77da) e PR 12 (merge 646e3dc), na versão principal em 24/12/202
 
 **Conferido**
 - Antes de publicar: 51 testes, partidas completas no Chrome em 5 tamanhos de tela e revisor aprovou a construção, com dois ajustes pequenos já feitos.
-- No link publicado, pela Ana: o jogo abre, e `/docs/PRD.md` mostra "Esta página não existe".
+- No link publicado, pela Ana: o jogo abre, e `/docs/PRD.md` mostra "Esta página não existe". Depois ela testou de novo e disse que deu tudo certo.
+- Com um jogador: ele jogou de novo sozinho, segundo a Ana. As faixas dos títulos ficam como estão.
 
-**Não confirmado**
-- Se o link abre num Android.
-- Se a prévia com nome e imagem aparece no WhatsApp.
-- Se o recorde e o som continuam depois de fechar e abrir pelo link definitivo.
+**Sem detalhe registrado**
+- A Ana não informou item por item o Android, a prévia no WhatsApp, e o recorde e o som depois de fechar e abrir.
+- Não há anotações de pontuação nem de títulos. Foi um jogador só.
 
 ## 24/12/2026 · Etapa 5: visual e som (Sem spoiler)
 
