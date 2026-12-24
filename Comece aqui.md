@@ -19,6 +19,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: som de videogame antigo, escolhido entre 3 estilos que a Ana ouviu. O jogo já abre com som.
 - 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
 - 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos foi feita na etapa 5. As chaves guardadas no celular continuam `decifra-rapido.*`, para os recordes não se perderem.
+- 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`, publicado no Cloudflare Pages.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
@@ -62,6 +63,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026: a Ana testou a etapa 5 no iPhone, por um link privado: emojis grandes demais, saindo da TV. Pediu TV maior, nomes das opções menores e "Escolha a categoria" na abertura.
 - 24/12/2026, Claude (Opus): ajustes feitos na branch `claude/friendly-knuth-b1zc0h`, criada a partir da etapa 5. Causa: o iPhone dela amplia as letras da página, e o emoji, que é letra, crescia junto. O jogo agora mede essa ampliação e a desfaz nos emojis e nos títulos. Os botões ficaram mais baixos e com letra menor, e a altura que sobrou foi para a TV. Conferido no Chrome, com letra normal e ampliada: 50 testes passando e partidas completas em 5 tamanhos de tela. O revisor achou a faixa de erro cobrindo os emojis em tela pequena com letra ampliada; corrigido e medido de novo. Falta a Ana testar de novo no iPhone.
 - 24/12/2026: a Ana autorizou, e os ajustes do iPhone entraram no PR 10.
+- 24/12/2026: a Ana aprovou o plano da etapa 6, salvo em `docs/planos/etapa-6-link-publico.md`, na branch `claude/friendly-knuth-b1zc0h`. A construção começa depois do merge do PR 10. Nada do jogo mudou.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -78,6 +80,7 @@ Nada em andamento. Nenhum arquivo reservado.
 - Plano da etapa 5: `docs/planos/etapa-5-visual-e-som.md`, com a imagem aprovada em `docs/planos/etapa-5-visual-aprovado.webp`
 - Rascunhos da etapa 5 (sons de teste, telas e nomes), fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_523c1371-902e-4fa6-b5b8-5a28d675845c`
 - Roteiro da etapa 5, que confere som, telas e movimento no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_fd8d07de-a94e-4c98-924d-3cb0243e9c86\conferir-etapa-5.cjs`. Substitui o da etapa 4. Recebe em `ANTES` uma pasta com a versão anterior.
+- Plano da etapa 6: `docs/planos/etapa-6-link-publico.md`
 - Histórico e lições: `docs/HISTORICO.md` e `docs/LICOES.md`
 - Regras para as IAs: `AGENTS.md` e `CLAUDE.md`
 - Roteiro que joga a partida e mede as telas no Chrome, fora do repositório: `C:\Users\Ana Junqueira\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_8ad8442f-809b-426f-aab9-719492d6bcff\conferir-etapa-2.cjs`. Para comparar o tamanho da TV, ele lê a versão anterior numa pasta `hoje` ao lado dele. As fotos saem na mesma pasta.
@@ -92,4 +95,4 @@ Nada em andamento. Nenhum arquivo reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: testar de novo no iPhone, pelo mesmo link, e fazer o merge do [PR 10](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/10). Depois do merge, Claude: `@agent-registro` e etapa 6 (link público), com plano já apresentado e aguardando a aprovação da Ana.
+Ana: testar de novo no iPhone, pelo mesmo link, e fazer o merge do [PR 10](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/10). Depois do merge, Claude: `@agent-registro` e etapa 6 (link público), pelo plano aprovado.
