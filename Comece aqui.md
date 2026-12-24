@@ -19,7 +19,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 19/12/2026: som de videogame antigo, escolhido entre 3 estilos que a Ana ouviu. O jogo já abre com som.
 - 19/12/2026: acabamento da etapa 5 aprovado em imagem (`docs/planos/etapa-5-visual-aprovado.webp`): silenciar na TV, nome grande na abertura, "recorde 40" no botão, título maior no fim e chuva de pipoca no recorde novo.
 - 19/12/2026: nome definitivo do jogo: "Sem spoiler". A troca nos arquivos foi feita na etapa 5. As chaves guardadas no celular continuam `decifra-rapido.*`, para os recordes não se perderem.
-- 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`, publicado no Cloudflare Pages.
+- 24/12/2026: endereço definitivo do jogo: `semspoiler.anajunqueiradigital.com.br`. A publicação será no Cloudflare Pages, na etapa 6.
 
 ## Situação atual
 - 18/12/2026, Claude (Opus), concluído: kit do curso copiado do Drive, 19 arquivos idênticos ao original. Trava testada com pedidos simulados: bloqueia `git merge` e libera `git status` e `npm run dev`.
