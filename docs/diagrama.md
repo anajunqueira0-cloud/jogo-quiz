@@ -8,7 +8,7 @@ Roxo é o que o jogador faz. Verde é o que o jogo faz.
 
 ```mermaid
 flowchart TD
-    CAT["Escolhe a categoria<br/>filmes, jogos, séries ou tudo misturado"]:::jogador
+    CAT["Escolha a categoria<br/>filmes, jogos, séries ou tudo misturado"]:::jogador
     CAT --> MOSTRA
 
     subgraph PERGUNTA["Pergunta: repete 10 vezes por partida"]

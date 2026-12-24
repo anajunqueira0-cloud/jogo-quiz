@@ -29,6 +29,8 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: var(--mostarda);
 }
 
@@ -99,7 +101,7 @@ h1 {
 }
 
 #chamada {
-  font-size: clamp(1.75rem, 9vw, 2.2rem);
+  font-size: calc(clamp(1.75rem, 9vw, 2.2rem) * var(--escala, 1));
   line-height: 1.05;
 }
 
@@ -191,19 +193,21 @@ h1 {
   place-items: center;
   width: 51%;
   height: 40%;
+  /* --escala (tela.js) desfaz a ampliação de letra do celular, para o emoji
+     não sair da TV. */
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: calc(var(--lado) * 0.18);
+  font-size: calc(var(--lado) * 0.15 * var(--escala, 1));
   line-height: 1.06;
 }
 
 /* Quanto menos pistas, maior cada uma. */
 #pistas[data-total="1"] {
   grid-template-columns: auto;
-  font-size: calc(var(--lado) * 0.35);
+  font-size: calc(var(--lado) * 0.28 * var(--escala, 1));
 }
 
 #pistas[data-total="2"] {
-  font-size: calc(var(--lado) * 0.185);
+  font-size: calc(var(--lado) * 0.165 * var(--escala, 1));
 }
 
 /* Com 3 pistas, a última fica centralizada embaixo. */
@@ -321,7 +325,7 @@ h1 {
 }
 
 #situacao {
-  font-size: clamp(1.1rem, 5.6vw, 1.3rem);
+  font-size: calc(clamp(1.1rem, 5.6vw, 1.3rem) * var(--escala, 1));
   line-height: 1.15;
 }
 
@@ -334,17 +338,17 @@ h1 {
 }
 
 #jogo[data-reacao="erro"] #situacao {
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--escala, 1));
 }
 
 #opcoes {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 button {
   width: 100%;
-  min-height: 48px;
+  min-height: 44px;
   padding: 4px 12px 8px;
   border: 0;
   border-radius: 16px;
@@ -352,7 +356,7 @@ button {
   box-shadow: inset 0 -5px 0 var(--creme-baixo);
   color: var(--tinta);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1.1;
   cursor: pointer;
   touch-action: manipulation;
@@ -399,7 +403,7 @@ button:disabled {
 /* Os botões de categoria só aparecem na tela de escolha. */
 #categorias {
   display: none;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* O nome em cima e o recorde embaixo, cada um numa linha só. */
@@ -410,7 +414,7 @@ button:disabled {
   justify-content: center;
   gap: 1px;
   padding-inline: 4px;
-  font-size: min(1.15rem, 4.5vw);
+  font-size: min(1rem, 4.5vw);
   white-space: nowrap;
 }
 
@@ -465,7 +469,7 @@ button:disabled {
 
   .opcao {
     padding-inline: 6px;
-    font-size: 1.02rem;
+    font-size: 0.95rem;
   }
 
   #controle {
@@ -477,7 +481,7 @@ button:disabled {
 /* Escolha da categoria: nome grande, a TV com os quatro desenhos e os botões. */
 #jogo[data-tela="escolha"] h1 {
   opacity: 1;
-  font-size: clamp(2rem, 11vw, 2.7rem);
+  font-size: calc(clamp(2rem, 11vw, 2.7rem) * var(--escala, 1));
   line-height: 1;
 }
 
@@ -514,7 +518,7 @@ button:disabled {
 
 /* O título em destaque. O mais comprido quebra em duas linhas parecidas. */
 #jogo[data-tela="fim"] #chamada {
-  font-size: clamp(2.1rem, 12vw, 3.1rem);
+  font-size: calc(clamp(2.1rem, 12vw, 3.1rem) * var(--escala, 1));
   line-height: 0.98;
   text-wrap: balance;
 }
@@ -567,17 +571,18 @@ button:disabled {
 }
 
 #pistas strong {
-  font-size: calc(var(--lado) * 0.2);
+  font-size: calc(var(--lado) * 0.2 * var(--escala, 1));
 }
 
 #pistas small {
-  font-size: calc(var(--lado) * 0.07);
+  font-size: calc(var(--lado) * 0.07 * var(--escala, 1));
 }
 
 /* Celular: o sofá não passa da tela e o controle encosta embaixo. */
 @media (max-width: 479px) {
   #jogo {
     overflow: hidden;
+    max-width: none;
     max-height: none;
   }
 }

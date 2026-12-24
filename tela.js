@@ -72,6 +72,18 @@
     return "Errou. 0 ponto. A resposta certa é " + estado.pergunta.resposta + ".";
   }
 
+  // Alguns celulares ampliam as letras da página, e o emoji, que é letra, sairia
+  // da TV. Mede quanto uma letra de 100 pontos ocupa e guarda a correção.
+  function corrigirEscala() {
+    const prova = document.createElement("div");
+    prova.style.cssText = "position:absolute;visibility:hidden;font-size:100px;line-height:1";
+    prova.textContent = "A";
+    jogo.append(prova);
+    const altura = prova.getBoundingClientRect().height;
+    prova.remove();
+    if (altura > 0) jogo.style.setProperty("--escala", 100 / altura);
+  }
+
   // Cada emoji tem uma sobra diferente em volta, que muda também entre celulares.
   // Mede o desenho e devolve quanto falta, em "em", para ele ficar no centro.
   const regua = document.createElement("canvas").getContext("2d");
@@ -287,7 +299,7 @@
     partida = undefined;
     jogo.dataset.tela = "escolha";
     jogo.dataset.reacao = "nenhuma";
-    chamada.textContent = "Escolhe a categoria";
+    chamada.textContent = "Escolha a categoria";
 
     pistas.textContent = "";
     pistas.dataset.total = EMOJIS_DA_ESCOLHA.length;
@@ -354,6 +366,10 @@
     if (document.hidden) som.calar();
   });
 
+  corrigirEscala();
+  // O celular pode mudar o tamanho da letra com o jogo aberto.
+  window.addEventListener("resize", corrigirEscala);
+  document.addEventListener("visibilitychange", corrigirEscala);
   mostrarSom();
   mostrarEscolha();
 })();
