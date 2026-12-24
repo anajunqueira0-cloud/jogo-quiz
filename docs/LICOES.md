@@ -2,6 +2,21 @@
 
 Só aprendizados reais. O mais novo fica no topo.
 
+## Etapa 6 (24/12/2026)
+
+**Guia escrito só pela documentação não basta: peça print a cada tela**
+- Na Cloudflare, o botão "Create application" abre primeiro o Workers, que não tem campo para escolher a pasta.
+- O Pages fica num link no fim da página.
+- Ao guiar alguém por um painel, peça um print de cada tela antes do próximo passo.
+
+**Separe o que vai para a internet e confira pelo link**
+- Os arquivos do jogo ficam numa pasta própria, a `publico`. Só ela é publicada.
+- Depois de publicar, tente abrir um documento do projeto pelo link, como `/docs/PRD.md`. Tem que aparecer "Esta página não existe".
+
+**A sessão na nuvem não abre o site publicado**
+- A rede dela não chega ao site. A conferência do link é da Ana.
+- O resultado da publicação aparece nas checagens do commit, no GitHub.
+
 ## Etapa 5 (24/12/2026)
 
 **O celular pode ampliar as letras, e o emoji cresce junto**
