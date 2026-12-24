@@ -2,6 +2,34 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
+## 24/12/2026 · Etapa 6: o jogo no ar (publicada, falta observar o jogador)
+
+PR 11 (merge 0bc77da) e PR 12 (merge 646e3dc), na versão principal em 24/12/2026. O jogo está publicado na Cloudflare Pages, em https://semspoiler.anajunqueiradigital.com.br. **A etapa 6 ainda não está encerrada:** falta observar o primeiro jogador.
+
+**O que mudou**
+- O jogo agora abre por um link, sem instalar nada.
+- Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Documentos, testes e regras ficam fora dela.
+- Para abrir no computador, os dois cliques agora são em `publico/index.html`.
+- A página ganhou ícone, além de imagem e texto para quando o link é enviado.
+- Um endereço errado mostra "Esta página não existe", com um link para o jogo.
+- Há dois guias novos: publicar o jogo e observar o primeiro jogador.
+- O PR 12 criou o `wrangler.jsonc`, para publicar pelo Workers, outro serviço da Cloudflare. Esse caminho não foi usado e o arquivo foi removido em seguida.
+- Os testes passaram de 50 para 51.
+- Telas, pontos e perguntas não mudaram.
+
+**Por quê**
+- Para um jogador de verdade testar no celular dele.
+- O endereço definitivo vale desde o primeiro jogador, porque os recordes ficam presos ao endereço.
+
+**Conferido**
+- Antes de publicar: 51 testes, partidas completas no Chrome em 5 tamanhos de tela e revisor aprovou a construção, com dois ajustes pequenos já feitos.
+- No link publicado, pela Ana: o jogo abre, e `/docs/PRD.md` mostra "Esta página não existe".
+
+**Não confirmado**
+- Se o link abre num Android.
+- Se a prévia com nome e imagem aparece no WhatsApp.
+- Se o recorde e o som continuam depois de fechar e abrir pelo link definitivo.
+
 ## 24/12/2026 · Etapa 5: visual e som (Sem spoiler)
 
 PR 10, na versão principal em 24/12/2026 (merge 4ca04ff). A Ana testou num iPhone antes do merge, por um link privado, e reclamou dos emojis grandes demais, saindo da TV. Os ajustes entraram antes do merge. **Não confirmado:** se ela testou de novo no iPhone depois dos ajustes e se ouviu os sons.

@@ -1,12 +1,15 @@
 # Como jogar Sem spoiler
 
-> RASCUNHO. Escrito a partir da etapa 5. Vai mudar quando o jogo ganhar as próximas etapas. Os sons ainda não têm confirmação de teste no celular.
+> RASCUNHO. Escrito a partir da etapa 6. Vai mudar quando o jogo ganhar as próximas etapas. Os sons ainda não têm confirmação de teste no celular.
+
+## Onde abrir
+Abra https://semspoiler.anajunqueiradigital.com.br no navegador do celular. Não precisa instalar nada nem criar conta.
 
 ## O que você faz
 Decifrar os emojis e descobrir qual é o filme, o jogo ou a série. Cada partida tem 10 perguntas. No fim, você ganha um título e tenta superar o seu recorde.
 
 ## Passo a passo
-1. Abra o jogo.
+1. Abra o jogo pelo link acima.
 2. Em "Escolha a categoria", toque em "Filmes", "Jogos", "Séries" ou "Tudo misturado". Aparece 1 emoji e 5 opções.
 3. Sabe a resposta? Toque na opção.
 4. Não sabe? Toque em "Pedir pista". Aparece mais um emoji, mas a pergunta passa a valer menos.

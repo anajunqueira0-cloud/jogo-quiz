@@ -8,7 +8,6 @@ O jogador abre um link e joga, sem instalar nada. A Ana observa e vê se ele com
 ## Decisões da Ana (24/12/2026)
 - Endereço definitivo: `semspoiler.anajunqueiradigital.com.br`. Precisa valer desde o primeiro jogador, porque os recordes ficam presos ao endereço.
 - Publicação no Cloudflare Pages: o DNS do domínio já está na Cloudflare e o repositório continua privado.
-- Mudança durante a publicação, em 24/12/2026: a tela da Cloudflare abriu o Workers, formato que ela indica para sites novos. O jogo vai por ele, com a pasta definida no `wrangler.jsonc`. Endereço e repositório privado continuam como planejado.
 
 ## Quando começa
 Depois do merge do PR 10 e do registro da etapa 5.
