@@ -61,6 +61,7 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - Escolhas feitas na construção, para a Ana saber: no fim, o "Joga de novo" ignora toques por 0,4 s (antes 0,6 s), para funcionar durante a contagem, que dura 0,9 s. O bônus que sobe na última pergunta ainda toca, porque o placar mostra o aumento.
 - 24/12/2026: a Ana testou a etapa 5 no iPhone, por um link privado: emojis grandes demais, saindo da TV. Pediu TV maior, nomes das opções menores e "Escolha a categoria" na abertura.
 - 24/12/2026, Claude (Opus): ajustes feitos na branch `claude/friendly-knuth-b1zc0h`, criada a partir da etapa 5. Causa: o iPhone dela amplia as letras da página, e o emoji, que é letra, crescia junto. O jogo agora mede essa ampliação e a desfaz nos emojis e nos títulos. Os botões ficaram mais baixos e com letra menor, e a altura que sobrou foi para a TV. Conferido no Chrome, com letra normal e ampliada: 50 testes passando e partidas completas em 5 tamanhos de tela. O revisor achou a faixa de erro cobrindo os emojis em tela pequena com letra ampliada; corrigido e medido de novo. Falta a Ana testar de novo no iPhone.
+- 24/12/2026: a Ana autorizou, e os ajustes do iPhone entraram no PR 10.
 - Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
@@ -91,4 +92,4 @@ Nada em andamento. Nenhum arquivo reservado.
 - Faixas de pontuação dos títulos: conferir no primeiro teste com jogador.
 
 ## Próxima ação
-Ana: testar de novo no iPhone, pelo mesmo link, e autorizar que os ajustes entrem no [PR 10](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/10). Depois, fazer o merge. Depois do merge, Claude: `@agent-registro` e etapa 6 (link público), com plano já apresentado e aguardando a aprovação da Ana.
+Ana: testar de novo no iPhone, pelo mesmo link, e fazer o merge do [PR 10](https://github.com/anajunqueira0-cloud/jogo-quiz/pull/10). Depois do merge, Claude: `@agent-registro` e etapa 6 (link público), com plano já apresentado e aguardando a aprovação da Ana.
