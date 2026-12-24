@@ -2,6 +2,34 @@
 
 Uma entrada por entrega. A mais nova fica no topo.
 
+## 24/12/2026 · Etapa 5: visual e som (Sem spoiler)
+
+PR 10, na versão principal em 24/12/2026 (merge 4ca04ff). A Ana testou num iPhone antes do merge, por um link privado, e reclamou dos emojis grandes demais, saindo da TV. Os ajustes entraram antes do merge. **Não confirmado:** se ela testou de novo no iPhone depois dos ajustes e se ouviu os sons.
+
+**O que mudou**
+- O jogo passa a se chamar "Sem spoiler". Antes era "Decifra rápido".
+- Há sons de videogame antigo, criados pelo próprio celular: escolher, pista, acerto, erro, bônus, avançar, contagem, fim e recorde novo. Não há música de fundo.
+- O jogo abre com som. Um botão na TV silencia, e a escolha fica guardada no celular.
+- A abertura tem o nome grande e a frase "Escolha a categoria".
+- O botão da categoria diz "recorde 40", na linha de baixo.
+- No fim, o título é maior e o sofá encosta no painel.
+- Os pontos do fim sobem de 0 até o total. No recorde novo cai uma chuva de pipoca. Quando o bônus sobe, a sequência pulsa.
+- Quem pede menos movimento no celular não vê a contagem, a pipoca nem o pulso.
+- Sem perguntas novas, o jogo sorteia 10 entre as 20 vistas há mais tempo. Antes elas voltavam na mesma ordem.
+- "Joga de novo" passa a ignorar toques por 0,4 segundo (antes 0,6), para funcionar durante a contagem.
+- Depois do teste no iPhone: TV maior, botões mais baixos e com letra menor. O jogo desfaz nos emojis e nos títulos a ampliação de letra do celular.
+- Arquivo novo: `som.js`, que toca os efeitos e guarda se o som está ligado.
+- Os recordes guardados continuam valendo, mesmo com o nome novo.
+- Os testes passaram de 40 para 50.
+
+**Por quê**
+- Faltava o jogo responder com som e movimento a cada jogada.
+- O nome pequeno, o número sem explicação no botão e o vazio na tela do fim pareciam provisórios.
+
+**Conferido**
+- Antes do teste no iPhone: 50 testes, 3242 checagens no Chrome e revisor aprovou, depois de pedir correções.
+- Depois dos ajustes: 50 testes e partidas completas no Chrome em 5 tamanhos de tela, com letra normal e ampliada. O revisor achou a faixa de erro cobrindo os emojis em tela pequena. Foi corrigido e medido de novo.
+
 ## 19/12/2026 · Etapa 4: categorias e banco de perguntas
 
 PR 8, na versão principal em 19/12/2026 (merge b3ddd92). A Ana testou no celular antes do merge: "deu tudo certo".

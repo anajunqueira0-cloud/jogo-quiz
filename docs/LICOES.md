@@ -2,6 +2,23 @@
 
 Só aprendizados reais. O mais novo fica no topo.
 
+## Etapa 5 (24/12/2026)
+
+**O celular pode ampliar as letras, e o emoji cresce junto**
+- No iPhone da Ana, os emojis saíram da TV. Emoji é letra, então a ampliação (`text-size-adjust`) vale para ele também.
+- Os testes no Chrome não pegaram, porque não simulavam a ampliação.
+- O que resolveu: travar o `text-size-adjust` em 100% e medir a ampliação na tela para desfazer (`corrigirEscala`, em `tela.js`).
+- Mexeu no tamanho de letra ou de emoji? Teste também com a letra ampliada.
+
+**Som marcado para depois precisa ser cortado**
+- A revisão pediu correção nos sons entre uma tela e outra.
+- Agora o jogo corta os sons ao avançar e ao sair dele.
+
+**A trava confunde `git commit -F` com envio forçado**
+- Acontece quando há `git push` na mesma linha. Ela lê o `-F` como `-f`.
+- Ela também barra um comando que só escreve esse texto num documento.
+- Fazer o commit e o envio em comandos separados. Para escrever sobre isso, usar o editor de arquivos.
+
 ## Etapa 4 (19/12/2026)
 
 **Na prova cega, acertar não basta: peça que marque a dúvida**

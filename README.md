@@ -4,9 +4,13 @@ O jogador entra para decifrar os emojis e sai com a pontuação, um título engr
 
 ## Como abrir
 
-Dê dois cliques em `index.html`. O jogo abre no navegador, sem instalar nada.
+Dê dois cliques em `publico/index.html`. O jogo abre no navegador, sem instalar nada.
 
 Os testes das regras rodam com `node --test`.
+
+## O que vai para a internet
+
+Só a pasta `publico`. Documentos, testes e regras ficam fora dela. O passo a passo está em `docs/tutoriais/publicar-o-jogo.md`.
 
 ## Documentação
 
