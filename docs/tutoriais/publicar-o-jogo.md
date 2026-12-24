@@ -49,4 +49,4 @@ Por padrão, a Cloudflare publica também uma cópia aberta de cada branch.
 - **Merge passa a ser publicação.** Depois disso, tudo que entrar na versão principal vai para o ar sozinho.
 - **Mande só o endereço definitivo.** O jogo também abre no endereço que termina em `pages.dev`, mas os recordes de um não aparecem no outro.
 - **Não ligue o Web Analytics** da Cloudflare. A regra do projeto é não coletar nada do jogador.
-- **Recordes no iPhone:** o Safari pode apagar o que o jogo guardou depois de 7 dias de uso do navegador sem a pessoa entrar no jogo. Segundo a equipe do Safari, essa regra não vale para o site salvo na tela de início.
+- **Recordes no iPhone:** o Safari pode apagar o que o jogo guardou depois de 7 dias de uso do navegador sem a pessoa entrar no jogo. Segundo a equipe do Safari, essa regra não vale para o site salvo na tela de início. Se for sugerir o atalho, sugira antes da primeira partida: ele pode não mostrar os recordes já feitos no Safari.

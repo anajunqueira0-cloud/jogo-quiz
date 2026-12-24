@@ -65,8 +65,8 @@ Projeto do curso Hangar Dev. Quiz de decifrar emojis de filmes, jogos e séries,
 - 24/12/2026: a Ana autorizou, e os ajustes do iPhone entraram no PR 10.
 - 24/12/2026: a Ana aprovou o plano da etapa 6, salvo em `docs/planos/etapa-6-link-publico.md`, na branch `claude/friendly-knuth-b1zc0h`. A construção começa depois do merge do PR 10. Nada do jogo mudou.
 - 24/12/2026: a Ana fez o merge do PR 10. A etapa 5 está na versão principal e registrada em `docs/HISTORICO.md`, `docs/LICOES.md` e `docs/tutoriais/como-jogar.md` (rascunho). Ela não relatou se testou de novo no iPhone depois dos ajustes.
-- 24/12/2026, Claude (Opus): etapa 6 construída na branch `claude/friendly-knuth-b1zc0h`. Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Entraram o ícone, a imagem e o texto do link no WhatsApp, a página de endereço errado, o passo a passo da publicação e o roteiro de observação. Telas, pontos e perguntas não mudaram. Conferido: 51 testes passando e partidas completas no Chrome em 5 tamanhos de tela, servindo só a pasta `publico`.
-- Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `visual/tv-neutra.webp` como referência.
+- 24/12/2026, Claude (Opus): etapa 6 construída na branch `claude/friendly-knuth-b1zc0h`. Os arquivos do jogo foram para a pasta `publico`, a única que vai para a internet. Entraram o ícone, a imagem e o texto do link no WhatsApp, a página de endereço errado, o passo a passo da publicação e o roteiro de observação. Telas, pontos e perguntas não mudaram. Conferido: 51 testes passando e partidas completas no Chrome em 5 tamanhos de tela, servindo só a pasta `publico`. O revisor aprovou, com dois ajustes pequenos, já feitos.
+- Arte: as 3 poses do personagem foram criadas com IA, no conector GPT Imagens. Para uma pose nova, usar a `publico/visual/tv-neutra.webp` como referência.
 
 ## Trabalho em andamento
 Nada em andamento. Nenhum arquivo reservado.
